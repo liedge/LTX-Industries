@@ -29,8 +29,6 @@ import java.util.function.Function;
 public class ArcTurretBlockEntity extends TurretBlockEntity
 {
     public @Nullable EnergyBoltData primaryBolt;
-    public @Nullable Vec3 chainOffset;
-    public @Nullable Vec3 chainOffset0;
     public final List<EnergyBoltData> boltChains = new ObjectArrayList<>();
 
     public ArcTurretBlockEntity(BlockPos pos, BlockState state)
@@ -127,20 +125,15 @@ public class ArcTurretBlockEntity extends TurretBlockEntity
             Entity currentTarget = getClientTarget();
             if (targetStillValid(currentTarget))
             {
-                primaryBolt = EnergyBoltData.create(traceStart, traceStart.add(0, 0, -getTargetDistance() + 0.875f), 0.015625f, 0.375f, random);
+                primaryBolt = EnergyBoltData.fromEndpoints(0.5d, 1.65625d, 0.5d, traceStart, traceStart.add(0, 0, -getTargetDistance() + 0.875d), 0.015625f, 0.375f, random);
 
                 Vec3 chainStart = currentTarget.getBoundingBox().getCenter();
-                this.chainOffset0 = chainOffset;
-                this.chainOffset = chainStart.subtract(pos.getX(), pos.getY(), pos.getZ());
-                if (chainOffset0 == null) chainOffset0 = chainOffset;
-
                 for (Entity chained : getTargetQueue())
                 {
                     if (targetStillValid(chained))
                     {
                         Vec3 end = chained.getBoundingBox().getCenter();
-
-                        EnergyBoltData bolt = EnergyBoltData.create(chainStart, end, 0.015625f, 0.25f, random);
+                        EnergyBoltData bolt = EnergyBoltData.fromEndpoints(0, 0, 0, chainStart, end, 0.0078125f, 0.375f, random);
                         boltChains.add(bolt);
                     }
                 }
@@ -148,15 +141,11 @@ public class ArcTurretBlockEntity extends TurretBlockEntity
             else
             {
                 primaryBolt = null;
-                chainOffset0 = null;
-                chainOffset = null;
             }
         }
         else
         {
             primaryBolt = null;
-            chainOffset0 = null;
-            chainOffset = null;
         }
     }
 }

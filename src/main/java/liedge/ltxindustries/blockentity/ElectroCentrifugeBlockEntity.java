@@ -46,7 +46,7 @@ public class ElectroCentrifugeBlockEntity extends LTXIRecipeMachineBlockEntity<E
 
             tubesYRot0 = tubesYRot;
             tubesYRot = (tubesYRot + spinSpeed) % 360;
-            tubeBolt = EnergyBoltData.create(0, 0, 0, 0, 0.3125d, 0, 0.0078125f, 0.0375f, level.getRandom());
+            tubeBolt = EnergyBoltData.create(0, 0, 0.3125d, 0.0078125f, 0.0375f, level.getRandom());
         }
         else
         {

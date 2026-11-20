@@ -25,13 +25,9 @@ public final class VoltaicInjectorRenderer extends SimpleMachineRenderer<Voltaic
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState camera)
     {
-        if (state.machineBolt == null) return;
-
-        poseStack.pushPose();
-
-        poseStack.translate(0.5f, 0.375f, 0.5f);
-        LTXIRenderer.submitEnergyBolt(poseStack, nodeCollector, RenderTypes.lightning(), state.machineBolt, LTXIConstants.ELECTRIC_GREEN, 0.9f);
-
-        poseStack.popPose();
+        if (state.machineBolt != null)
+        {
+            LTXIRenderer.submitEnergyBolt(poseStack, nodeCollector, RenderTypes.lightning(), state.machineBolt, LTXIConstants.ELECTRIC_GREEN, 0.9f);
+        }
     }
 }

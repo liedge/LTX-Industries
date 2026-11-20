@@ -15,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 public final class LTXIRenderer
 {
@@ -207,17 +208,17 @@ public final class LTXIRenderer
         return new Vector3f((float) x, (float) y, (float) z);
     }
 
-    private static void submitBoltQuad(PoseStack.Pose pose, VertexConsumer buffer, Vector3f a, Vector3f b, Vector3f c, Vector3f d, int argb32)
+    private static void submitBoltQuad(PoseStack.Pose pose, VertexConsumer buffer, Vector3fc a, Vector3fc b, Vector3fc c, Vector3fc d, int argb32)
     {
-        buffer.addVertex(pose, a.x, a.y, a.z).setColor(argb32);
-        buffer.addVertex(pose, b.x, b.y, b.z).setColor(argb32);
-        buffer.addVertex(pose, c.x, c.y, c.z).setColor(argb32);
-        buffer.addVertex(pose, d.x, d.y, d.z).setColor(argb32);
+        buffer.addVertex(pose, a.x(), a.y(), a.z()).setColor(argb32);
+        buffer.addVertex(pose, b.x(), b.y(), b.z()).setColor(argb32);
+        buffer.addVertex(pose, c.x(), c.y(), c.z()).setColor(argb32);
+        buffer.addVertex(pose, d.x(), d.y(), d.z()).setColor(argb32);
     }
 
     public static void submitEnergyBolt(PoseStack.Pose pose, VertexConsumer buffer, EnergyBoltData model, int color, float alpha)
     {
-        for (Vector3f[] v : model.segments())
+        for (Vector3fc[] v : model.getSegments())
         {
             int argb32 = ARGB.color(alpha, color);
             submitBoltQuad(pose, buffer, v[2], v[1], v[0], v[3], argb32);

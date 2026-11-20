@@ -1,6 +1,5 @@
 package liedge.ltxindustries.client.model.custom;
 
-import com.mojang.math.Axis;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import liedge.limacore.lib.math.LimaCoreMath;
 import net.minecraft.util.Mth;
@@ -9,41 +8,52 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 import java.util.List;
 
-public record EnergyBoltData(List<Vector3f[]> segments)
+public final class EnergyBoltData
 {
     private static final double MIN_LENGTH = 0.0625d;
-    private static final double MAX_LENGTH = 64d;
+    public static final double MAX_LENGTH = 64d;
 
-    public static EnergyBoltData create(double x1, double y1, double z1, double x2, double y2, double z2, float thickness, float amplitude, RandomSource random)
+    private final List<Vector3fc[]> segments;
+
+    private EnergyBoltData(List<Vector3fc[]> segments)
     {
-        // General bolt data
-        final float boltLength = (float) Mth.clamp(LimaCoreMath.distanceBetween(x1, y1, z1, x2, y2, z2), MIN_LENGTH, MAX_LENGTH);
-        final int arcs = Mth.clamp(Mth.ceil(boltLength), 4, 32);
-        final float arcPointDistance = LimaCoreMath.divideFloat(boltLength, arcs);
-        Vector2f boltDirection = LimaCoreMath.xyRotBetweenPoints(x1, y1, z1, x2, y2, z2);
+        this.segments = segments;
+    }
 
-        // Normalized points
+    public List<Vector3fc[]> getSegments()
+    {
+        return segments;
+    }
+
+    // Factories
+
+    public static EnergyBoltData create(double x, double y, double z, float xRot, float yRot, double length, float thickness, float amplitude, RandomSource random)
+    {
+        float boltLength = (float) Math.clamp(length, MIN_LENGTH, MAX_LENGTH);
+        int arcs = Math.clamp(Mth.ceil(boltLength), 4, 32);
+        float distBetweenArcs = boltLength / arcs;
+
+        // Pre-transform arc points
         List<Vector3f> arcPoints = new ObjectArrayList<>();
         arcPoints.add(new Vector3f());
         amplitude = Mth.clamp(amplitude, 0f, 0.75f);
         for (int i = 1; i < arcs; i++)
         {
             float dx = (random.nextFloat() - random.nextFloat()) * amplitude;
-            float dy = arcPointDistance * i;
+            float dy = distBetweenArcs * i;
             float dz = (random.nextFloat() - random.nextFloat()) * amplitude;
             arcPoints.add(new Vector3f(dx, dy, dz));
         }
         arcPoints.add(new Vector3f(0, boltLength, 0));
 
-        // Geometry
-        Matrix4f origin = new Matrix4f();
-        origin.rotate(Axis.YP.rotationDegrees(-boltDirection.y));
-        origin.rotate(Axis.XP.rotationDegrees(boltDirection.x + 90f));
+        // Segment geometry
+        Matrix4f origin = new Matrix4f().translate((float) x, (float) y, (float) z).rotateYXZ(yRot, xRot, 0);
 
-        List<Vector3f[]> segments = new ObjectArrayList<>();
+        List<Vector3fc[]> segments = new ObjectArrayList<>();
         Matrix4f pointMatrix = new Matrix4f();
         for (int i = 0; i < (arcPoints.size() - 1); i++)
         {
@@ -55,18 +65,24 @@ public record EnergyBoltData(List<Vector3f[]> segments)
             float arcLength = (float) LimaCoreMath.distanceBetween(a.x, a.y, a.z, b.x, b.y, b.z);
 
             pointMatrix.translate(a);
-            pointMatrix.rotate(Axis.YP.rotationDegrees(-arcDirection.y));
-            pointMatrix.rotate(Axis.XP.rotationDegrees(arcDirection.x + 90f));
-
+            pointMatrix.rotateYXZ(LimaCoreMath.toRad(-arcDirection.y), LimaCoreMath.toRad(arcDirection.x + 90f), 0);
             segments.add(vertices(pointMatrix, thickness, arcLength));
         }
 
         return new EnergyBoltData(segments);
     }
 
-    public static EnergyBoltData create(Vec3 start, Vec3 end, float thickness, float amplitude, RandomSource random)
+    public static EnergyBoltData create(float xRot, float yRot, double length, float thickness, float amplitude, RandomSource random)
     {
-        return create(start.x, start.y, start.z, end.x, end.y, end.z, thickness, amplitude, random);
+        return create(0, 0, 0, xRot, yRot, length, thickness, amplitude, random);
+    }
+
+    public static EnergyBoltData fromEndpoints(double x, double y, double z, Vec3 start, Vec3 end, float thickness, float amplitude, RandomSource random)
+    {
+        double dist = start.distanceTo(end);
+        Vector2f ang = LimaCoreMath.xyRotBetweenPoints(start, end);
+
+        return create(x, y, z, LimaCoreMath.toRad(ang.x + 90f), LimaCoreMath.toRad(-ang.y), dist, thickness, amplitude, random);
     }
 
     private static Vector3f vertex(Matrix4f mx4, float x, float y, float z)

@@ -38,7 +38,7 @@ public class VoltaicInjectorBlockEntity extends LTXIRecipeMachineBlockEntity<Ene
     {
         if (LTXIBlockProperties.isMachineActive(state))
         {
-            platformBolt = EnergyBoltData.create(0, 0, 0, 0, 0.5625d, 0, 0.0104167f, 0.05f, level.getRandom());
+            platformBolt = EnergyBoltData.create(0.5d, 0.375d, 0.5d, 0f, 0f, 0.5625d, 0.0078125f, 0.05f, level.getRandom());
         }
         else
         {
