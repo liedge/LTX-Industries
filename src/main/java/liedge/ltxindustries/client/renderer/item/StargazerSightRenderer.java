@@ -43,7 +43,7 @@ public final class StargazerSightRenderer implements LimaSpecialModelRenderer<Bo
 
         poseStack.translate(pos.x(), pos.y(), pos.z());
 
-        nodeCollector.submitCustomGeometry(poseStack, LTXIRenderTypes.WONDERLAND_EPHEMERA, (pose, buffer) ->
+        nodeCollector.submitCustomGeometry(poseStack, LTXIRenderTypes.WEAPON_SIGHTS, (pose, buffer) ->
         {
             int tint = argument.rightInt();
 

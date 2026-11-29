@@ -9,7 +9,7 @@ public enum TurretState implements StringRepresentable
     SEARCHING("searching", false),
     CHARGING("charging", true),
     FIRING("firing", true),
-    COOLDOWN("cooldown", false);
+    COOLDOWN("cooldown", true);
 
     public static final LimaEnumCodec<TurretState> CODEC = LimaEnumCodec.create(TurretState.class);
 

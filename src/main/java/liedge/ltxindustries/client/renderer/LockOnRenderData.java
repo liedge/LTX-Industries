@@ -2,8 +2,8 @@ package liedge.ltxindustries.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Axis;
 import liedge.limacore.lib.math.LimaCoreMath;
+import liedge.limacore.util.LimaEntityUtil;
 import liedge.ltxindustries.LTXIConstants;
 import liedge.ltxindustries.client.LTXIRenderer;
 import net.minecraft.client.Camera;
@@ -12,18 +12,19 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+import org.joml.Vector3fc;
 
-public record LockOnRenderData(float x, float y, float z, float xRot, float yRot, float size, float progress) implements SubmitNodeCollector.CustomGeometryRenderer
+public record LockOnRenderData(Vector3fc pos, float xRot, float yRot, float size, float progress) implements SubmitNodeCollector.CustomGeometryRenderer
 {
     public static LockOnRenderData of(Entity entity, double originX, double originY, double originZ, Camera camera, float progress, float partialTick)
     {
-        double[] pos = LTXIRenderer.lerpEntityCenter(entity, originX, originY, originZ, partialTick);
-        float size = (float) entity.getBoundingBox().getSize();
-
+        Vector3fc pos = LTXIRenderer.lerpEntityCenter(entity, originX, originY, originZ, partialTick);
+        float size = (float) LimaEntityUtil.getLargestBBDimension(entity);
         float xRot = camera.xRot();
         float yRot = -camera.yRot();
 
-        return new LockOnRenderData((float) pos[0], (float) pos[1], (float) pos[2], xRot, yRot, size, progress);
+        return new LockOnRenderData(pos, xRot, yRot, size, progress);
     }
 
     public static LockOnRenderData of(Entity entity, Camera camera, float progress, float partialTick)
@@ -35,52 +36,25 @@ public record LockOnRenderData(float x, float y, float z, float xRot, float yRot
     @Override
     public void render(PoseStack.Pose pose, VertexConsumer consumer)
     {
-        pose.translate(x, y, z);
-        pose.rotate(Axis.YP.rotationDegrees(yRot));
-        pose.rotate(Axis.XP.rotationDegrees(xRot));
+        pose.translate(pos.x(), pos.y(), pos.z());
+
+        Quaternionf q = new Quaternionf().rotationYXZ(LimaCoreMath.toRad(yRot), LimaCoreMath.toRad(xRot - 180f), -Mth.HALF_PI);
+        pose.rotate(q);
 
         pose.scale(size, size, size);
 
-        float spin = (Util.getMillis() % 5000L) / 5000f;
-        pose.rotate(Axis.ZP.rotationDegrees(Mth.wrapDegrees(spin * 360f)));
-
-        float spread = -0.6875f - (2f * (1f - progress));
+        float progress = Math.clamp(this.progress, 0f, 1f);
         int color = progress >= 1 ? LTXIConstants.LIME_GREEN : LTXIConstants.HOSTILE_ORANGE;
+        float spin = (Util.getMillis() % 4000L) / 4000f * 360f;
 
-        drawQuad(pose, consumer, spread, 0, color);
-        drawQuad(pose, consumer, spread, 120, color);
-        drawQuad(pose, consumer, spread, 240, color);
-    }
+        float arcEnd = progress * 360f;
+        int segments = Math.max(4, (int) arcEnd / 10);
+        LTXIRenderer.submitArcRing(pose, consumer, 0.875f, 0.0625f, 0f, arcEnd, segments, color);
 
-    private void drawQuad(PoseStack.Pose pose, VertexConsumer buffer, float spread, int angle, int color)
-    {
-        float angleRad = LimaCoreMath.toRad(angle);
+        LTXIRenderer.submitSplitArcsRing(pose, consumer, spin, 9, 26f, 0.0625f, 0.984375f, 4, 0xff000000);
+        LTXIRenderer.submitSplitArcsRing(pose, consumer, spin, 9, 25f, 0.03125f, 1, 4, color);
 
-        float centerX = spread * Mth.cos(angleRad);
-        float centerY = spread * Mth.sin(angleRad);
-
-        float[] vtx = {
-                -0.5f, -0.5f,
-                -0.5f, 0.5f,
-                0.5f, 0.5f,
-                0.5f, -0.5f
-        };
-
-        float cos = Mth.cos(angleRad - Mth.HALF_PI);
-        float sin = Mth.sin(angleRad - Mth.HALF_PI);
-
-        for (int i = 0; i < vtx.length; i += 2)
-        {
-            float x = vtx[i] ;
-            float y = vtx[i + 1];
-
-            vtx[i] = (x * cos - y * sin) + centerX;
-            vtx[i + 1] = (x * sin + y * cos) + centerY;
-        }
-
-        buffer.addVertex(pose, vtx[0], vtx[1], 0).setColor(color).setUv(0, 0);
-        buffer.addVertex(pose, vtx[2], vtx[3], 0).setColor(color).setUv(0, 1);
-        buffer.addVertex(pose, vtx[4], vtx[5], 0).setColor(color).setUv(1, 1);
-        buffer.addVertex(pose, vtx[6], vtx[7], 0).setColor(color).setUv(1, 0);
+        LTXIRenderer.submitSplitArcsRing(pose, consumer, 0, 3, 48f, 0.0625f, 0.296875f, 4, 0xff000000);
+        LTXIRenderer.submitSplitArcsRing(pose, consumer, 0, 3, 45f, 0.03125f, 0.3125f, 4, color);
     }
 }

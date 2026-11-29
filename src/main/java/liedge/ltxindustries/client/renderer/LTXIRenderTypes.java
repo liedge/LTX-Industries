@@ -2,10 +2,7 @@ package liedge.ltxindustries.client.renderer;
 
 import liedge.ltxindustries.LTXIndustries;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.TextureTransform;
+import net.minecraft.client.renderer.rendertype.*;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.util.Util;
 import org.joml.Matrix4f;
@@ -35,10 +32,13 @@ public final class LTXIRenderTypes
             .setOutline(RenderSetup.OutlineProperty.NONE)
             .setOutputTarget(OutputTarget.WEATHER_TARGET));
 
+    public static final RenderType WEAPON_SIGHTS = simpleType("weapon_sights", RenderSetup.builder(LTXIRenderPipelines.WEAPON_SIGHTS)
+            .setOutline(RenderSetup.OutlineProperty.NONE)
+            .setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET));
+
     public static final RenderType LOCK_ON_INDICATOR = simpleType("lock_on_indicator", RenderSetup.builder(LTXIRenderPipelines.LOCK_ON_INDICATOR)
-            .withTexture("Sampler0", LTXIndustries.RESOURCES.textureLocation("entity", "target_triangle"))
-            .bufferSize(512)
-            .setOutline(RenderSetup.OutlineProperty.NONE));
+            .setOutline(RenderSetup.OutlineProperty.NONE)
+            .setOutputTarget(OutputTarget.WEATHER_TARGET));
 
     public static final RenderType WIREFRAME = simpleType("wireframe", RenderSetup.builder(LTXIRenderPipelines.WIREFRAME)
             .withTexture("Sampler0", LTXIndustries.RESOURCES.textureLocation("entity", "wireframe"))

@@ -14,11 +14,14 @@ public final class LTXIRenderPipelines
 {
     private LTXIRenderPipelines() {}
 
-    private static final RenderPipeline.Snippet TRANSLUCENT_ENERGY_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+    private static final RenderPipeline.Snippet SOLID_ENERGY_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
             .withVertexShader("core/position_color")
             .withFragmentShader("core/position_color")
-            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
             .withDepthStencilState(DepthStencilState.DEFAULT)
+            .buildSnippet();
+
+    private static final RenderPipeline.Snippet TRANSLUCENT_ENERGY_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, SOLID_ENERGY_SNIPPET)
+            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
             .buildSnippet();
 
     public static final RenderPipeline ENERGY_FILL = RenderPipeline.builder(TRANSLUCENT_ENERGY_SNIPPET)
@@ -37,14 +40,17 @@ public final class LTXIRenderPipelines
             .withCull(false)
             .build();
 
-    public static final RenderPipeline LOCK_ON_INDICATOR = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+    public static final RenderPipeline WEAPON_SIGHTS = RenderPipeline.builder(SOLID_ENERGY_SNIPPET)
+            .withLocation(LTXIndustries.RESOURCES.id("pipeline/weapon_sights"))
+            .withCull(false)
+            .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
+            .build();
+
+    public static final RenderPipeline LOCK_ON_INDICATOR = RenderPipeline.builder(SOLID_ENERGY_SNIPPET)
             .withLocation(LTXIndustries.RESOURCES.id("pipeline/lock_on_indicator"))
-            .withVertexShader("core/position_tex_color")
-            .withFragmentShader("core/position_tex_color")
-            .withSampler("Sampler0")
             .withCull(false)
             .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, true))
-            .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
+            .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.TRIANGLES)
             .build();
 
     public static final RenderPipeline WIREFRAME = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
