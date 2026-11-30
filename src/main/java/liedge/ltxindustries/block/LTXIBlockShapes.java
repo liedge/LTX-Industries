@@ -176,10 +176,10 @@ public final class LTXIBlockShapes
             .build();
 
     public static final VoxelShape GEO_SYNTHESIZER = VoxelShapeBuilder.create()
-            .box(0, 0, 1, 16, 2, 14)
-            .box(0.5d, 2, 1.5d, 15, 6, 13)
-            .box(0, 8, 1, 16, 2, 14)
-            .box(4, 5, 0.5d, 8, 11, 15)
+            .box(0, 0, 1, 16, 4, 14)
+            .box(5, 4, 1, 6, 12, 14)
+            .box(1, 4, 2, 14, 11, 12)
+            .box(5, 3, 0, 6, 4, 1)
             .build();
 
     public static final VoxelShape PORTABLE_GENERATOR = VoxelShapeBuilder.create()

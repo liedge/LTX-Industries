@@ -7,6 +7,7 @@
 		"frame": {
 			"textures": {
 				"frame": "ltxi:block/gas_turbine",
+				"port_base": "ltxi:block/machine_port_base",
 				"base": "ltxi:block/smooth_slatesteel_panel"
 			},
 			"elements": [
@@ -143,9 +144,9 @@
 					"from": [-5, 3, 10],
 					"to": [21, 29, 16],
 					"faces": {
-						"north": { "uv": [8, 2.5, 14.5, 9], "texture": "#frame" },
+						"north": { "uv": [8, 0, 14.5, 6.5], "texture": "#frame" },
 						"east": { "uv": [7.5, 9.5, 6, 16], "texture": "#frame" },
-						"south": { "uv": [8, 2.5, 14.5, 9], "texture": "#frame" },
+						"south": { "uv": [8, 0, 14.5, 6.5], "texture": "#frame" },
 						"west": { "uv": [6, 9.5, 7.5, 16], "texture": "#frame" },
 						"up": { "uv": [13.5, 9.5, 15, 16], "rotation": 90, "texture": "#frame" }
 					}
@@ -154,9 +155,9 @@
 					"from": [-5, 3, -14],
 					"to": [21, 29, 4],
 					"faces": {
-						"north": { "uv": [8, 2.5, 14.5, 9], "texture": "#frame" },
+						"north": { "uv": [8, 0, 14.5, 6.5], "texture": "#frame" },
 						"east": { "uv": [4.5, 9.5, 0, 16], "texture": "#frame" },
-						"south": { "uv": [8, 2.5, 14.5, 9], "texture": "#frame" },
+						"south": { "uv": [8, 0, 14.5, 6.5], "texture": "#frame" },
 						"west": { "uv": [0, 9.5, 4.5, 16], "texture": "#frame" },
 						"up": { "uv": [7.5, 9.5, 12, 16], "rotation": 90, "texture": "#frame" }
 					}
@@ -174,22 +175,22 @@
 					"from": [3, 3, -16],
 					"to": [13, 13, -14],
 					"faces": {
-						"north": { "uv": [10.5, 0, 13, 2.5], "texture": "#frame" },
-						"east": { "uv": [8, 0, 10.5, 0.5], "rotation": 90, "texture": "#frame" },
-						"west": { "uv": [8, 0.5, 10.5, 0], "rotation": 90, "texture": "#frame" },
-						"up": { "uv": [8, 0, 10.5, 0.5], "texture": "#frame" },
-						"down": { "uv": [8, 0.5, 10.5, 0], "texture": "#frame" }
+						"north": { "uv": [3, 3, 13, 13], "texture": "#port_base" },
+						"east": { "uv": [1, 3, 3, 13], "texture": "#port_base" },
+						"west": { "uv": [13, 3, 15, 13], "texture": "#port_base" },
+						"up": { "uv": [3, 13, 13, 15], "texture": "#port_base" },
+						"down": { "uv": [3, 1, 13, 3], "texture": "#port_base" }
 					}
 				},
 				{
 					"from": [3, 29, -13],
 					"to": [13, 32, -3],
 					"faces": {
-						"north": { "uv": [8, 0, 10.5, 0.75], "texture": "#frame" },
-						"east": { "uv": [8, 0, 10.5, 0.75], "texture": "#frame" },
-						"south": { "uv": [8, 0, 10.5, 0.75], "texture": "#frame" },
-						"west": { "uv": [8, 0, 10.5, 0.75], "texture": "#frame" },
-						"up": { "uv": [10.5, 0, 13, 2.5], "texture": "#frame" }
+						"north": { "uv": [3, 0, 13, 3], "texture": "#port_base" },
+						"east": { "uv": [13, 3, 16, 13], "rotation": 90, "texture": "#port_base" },
+						"south": { "uv": [3, 13, 13, 16], "texture": "#port_base" },
+						"west": { "uv": [0, 3, 3, 13], "rotation": 90, "texture": "#port_base" },
+						"up": { "uv": [3, 3, 13, 13], "texture": "#port_base" }
 					}
 				},
 				{
@@ -242,7 +243,7 @@
 		"emissive_idle": {
 			"textures": {
 				"lights": "ltxi:block/solid_lime",
-				"frame": "ltxi:block/gas_turbine"
+				"port_emissive": "ltxi:block/machine_port_emissive"
 			},
 			"elements": [
 				{
@@ -769,7 +770,7 @@
 					"shade": false,
 					"light_emission": 15,
 					"faces": {
-						"north": { "uv": [13, 0, 15, 2], "texture": "#frame" }
+						"north": { "uv": [0, 0, 8, 8], "texture": "#port_emissive" }
 					}
 				},
 				{
@@ -778,7 +779,7 @@
 					"shade": false,
 					"light_emission": 15,
 					"faces": {
-						"up": { "uv": [13, 0, 15, 2], "texture": "#frame" }
+						"up": { "uv": [0, 0, 8, 8], "texture": "#port_emissive" }
 					}
 				},
 				{

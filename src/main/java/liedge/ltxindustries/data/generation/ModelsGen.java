@@ -373,7 +373,7 @@ class ModelsGen extends ModelProvider
         createCompositeBinaryMachine(models, LTXIBlocks.VOLTAIC_INJECTOR, List.of(Parts.EMISSIVE_ACTIVE), List.of(), List.of(Parts.EMISSIVE_ACTIVE));
         createCompositeBinaryMachine(models, LTXIBlocks.CHEM_LAB, List.of(Parts.EMISSIVE_ACTIVE, "fluid"), List.of(), List.of("fluid", Parts.EMISSIVE_ACTIVE));
         createCompositeBinaryMachine(models, LTXIBlocks.ASSEMBLER, List.of(Parts.EMISSIVE_ACTIVE, "belt_active"), List.of("belt_idle"), List.of(Parts.EMISSIVE_ACTIVE, "belt_active"));
-        createCompositeBinaryMachine(models, LTXIBlocks.GEO_SYNTHESIZER, List.of(Parts.EMISSIVE_ACTIVE), List.of(), List.of(), null, id -> ItemModelUtils.tintedModel(id, ItemModelUtils.constantTint(waterTint)));
+        createCompositeBinaryMachine(models, LTXIBlocks.GEO_SYNTHESIZER, List.of(Parts.EMISSIVE_ACTIVE), List.of(), List.of(Parts.EMISSIVE_ACTIVE), null, id -> ItemModelUtils.tintedModel(id, ItemModelUtils.constantTint(waterTint)));
         createIdentityMachine(models, LTXIBlocks.FABRICATOR);
         createIdentityMachine(models, LTXIBlocks.AUTO_FABRICATOR);
         createCompositeBinaryMachine(models, LTXIBlocks.ATMOSPHERIC_SCRUBBER, List.of(Parts.EMISSIVE_ACTIVE, Parts.IMPELLER), List.of(Parts.IMPELLER), List.of(Parts.EMISSIVE_ACTIVE));
