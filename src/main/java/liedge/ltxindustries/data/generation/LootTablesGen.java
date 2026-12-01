@@ -44,6 +44,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.loot.CanItemPerformAbility;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
@@ -56,17 +57,13 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 
 class LootTablesGen extends LimaLootTableProvider
 {
-    LootTablesGen(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries)
+    LootTablesGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries)
     {
-        super(packOutput, registries);
-    }
-
-    @Override
-    protected void createSubProviders()
-    {
-        addSubProvider(EntityBonusDrops::new, LootContextParamSets.ENTITY);
-        addSubProvider(BlockDrops::new, LootContextParamSets.BLOCK);
-        addSubProvider(BlockInteractDrops::new, LootContextParamSets.BLOCK_INTERACT);
+        super(output, registries, List.of(
+                new SubProviderEntry(EntityBonusDrops::new, LootContextParamSets.ENTITY),
+                new SubProviderEntry(BlockDrops::new, LootContextParamSets.BLOCK),
+                new SubProviderEntry(BlockInteractDrops::new, LootContextParamSets.BLOCK_INTERACT)
+        ));
     }
 
     private static class EntityBonusDrops extends LimaLootSubProvider

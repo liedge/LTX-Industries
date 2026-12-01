@@ -9,7 +9,7 @@ public class TurretScreen extends MachineBaseScreen<TurretMenu<?>>
 {
     public TurretScreen(TurretMenu<?> menu, Inventory inventory, Component title)
     {
-        super(menu, inventory, title, DEFAULT_WIDTH, 188);
+        super(menu, inventory, title, 180, 170);
     }
 
     @Override
@@ -17,7 +17,7 @@ public class TurretScreen extends MachineBaseScreen<TurretMenu<?>>
     {
         super.extractBackground(graphics, mouseX, mouseY, partialTick);
 
-        blitSlotGrid(graphics, 79, 22, 5, 4);
+        blitSlotGrid(graphics, 27, 21, 8, 3);
         blitPowerInSlot(graphics, 7, 52);
     }
 }

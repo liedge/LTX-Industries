@@ -82,7 +82,7 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
 
     protected TurretBlockEntity(LimaBlockEntityType<?> type, BlockPos pos, BlockState state, double traceY, double horizontalSearchRadius, double verticalSearchRadius)
     {
-        super(type, pos, state, 2, 0, 20);
+        super(type, pos, state, 2, 0, 24);
         this.traceStart = new Vec3(pos.getX() + 0.5d, pos.getY() + traceY, pos.getZ() + 0.5d);
         this.searchArea = AABB.ofSize(traceStart, horizontalSearchRadius * 2d, verticalSearchRadius * 2d, horizontalSearchRadius * 2d);
         this.attackArea = searchArea.inflate(3d);
