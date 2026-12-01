@@ -12,7 +12,7 @@ public class TurretMenu<BE extends TurretBlockEntity> extends LTXIMachineMenu<BE
         super(type, containerId, inventory, menuContext);
 
         addSlotsGrid(BlockContentsType.OUTPUT, 0, 80, 23, 5, 4, slot -> slot.allowPlacement(false));
-        addPlayerInventoryAndHotbar(8, 106);
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, 188);
 
         menuContext.getEnergy().syncAllProperties(this);
         addDataWatcher(menuContext.syncOwner());

@@ -61,10 +61,10 @@ public abstract class LTXIScreen<M extends LimaMenu> extends LimaMenuScreen<M>
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CONTAINER_SPRITE, leftPos, topPos, primaryWidth, primaryHeight, -1);
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TITLE_BAR_SPRITE, leftPos + titleBarX, topPos - topPadding, titleBarWidth, TITLE_BAR_HEIGHT, -1);
 
-        int invX = (primaryWidth - 162) / 2;
-        int invY = primaryHeight - 83;
+        int invX = LimaMenu.defaultScreenPlayerSlotsX(primaryWidth);
+        int invY = LimaMenu.defaultScreenPlayerSlotsY(primaryHeight);
         blitSlotGrid(graphics, invX, invY, 9, 3);
-        blitSlotGrid(graphics, invX, invY + LimaMenu.DEFAULT_INV_HOTBAR_OFFSET, 9, 1);
+        blitSlotGrid(graphics, invX, invY + LimaMenu.DEFAULT_HOTBAR_OFFSET, 9, 1);
     }
 
     protected void blitSlotGrid(GuiGraphicsExtractor graphics, int x, int y, int width, int height)

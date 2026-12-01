@@ -23,8 +23,6 @@ public class MachineUpgradeMenu extends UpgradesConfigMenu<UpgradesHolderBlockEn
     public MachineUpgradeMenu(MenuType<?> type, int containerId, Inventory inventory, UpgradesHolderBlockEntity menuContext)
     {
         super(type, containerId, inventory, menuContext, menuContext.getItemsOrThrow(BlockContentsType.AUXILIARY), UpgradableBaseBlockEntity.AUX_MODULE_ITEM_SLOT);
-
-        addPlayerInventoryAndHotbar(15, 118);
     }
 
     @Override

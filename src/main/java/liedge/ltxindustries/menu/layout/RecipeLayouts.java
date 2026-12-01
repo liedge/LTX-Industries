@@ -1,5 +1,7 @@
 package liedge.ltxindustries.menu.layout;
 
+import liedge.limacore.menu.LimaMenu;
+
 public final class RecipeLayouts
 {
     public static final RecipeLayout COOKING_LAYOUT = RecipeLayout.builder().itemIn(54, 35).itemOut(112, 35).build(79, 40);
@@ -42,7 +44,7 @@ public final class RecipeLayouts
             .itemIn(43, 35)
             .itemsOut(101, 35, 3, 1)
             .build(68, 40);
-    public static final RecipeLayout CHEMICAL_REACTING = RecipeLayout.builder(190, RecipeLayout.DEFAULT_HEIGHT)
+    public static final RecipeLayout CHEMICAL_REACTING = RecipeLayout.builder(190, LimaMenu.DEFAULT_SCREEN_HEIGHT)
             .modeSlot(15, 35)
             .itemsIn(33, 26, 3, 1)
             .fluidsIn(33, 44, 3, 1)

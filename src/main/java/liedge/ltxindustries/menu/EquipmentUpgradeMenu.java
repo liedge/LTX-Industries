@@ -29,8 +29,6 @@ public class EquipmentUpgradeMenu extends UpgradesConfigMenu<UpgradeStationBlock
     public EquipmentUpgradeMenu(MenuType<?> type, int containerId, Inventory inventory, UpgradeStationBlockEntity menuContext)
     {
         super(type, containerId, inventory, menuContext, menuContext.getItemsOrThrow(BlockContentsType.GENERAL), UPGRADE_MODULE_SLOT);
-
-        addPlayerInventoryAndHotbar(15, 118);
     }
 
     @Override

@@ -5,6 +5,7 @@ import com.google.common.collect.ImmutableMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectList;
 import it.unimi.dsi.fastutil.objects.ObjectLists;
+import liedge.limacore.menu.LimaMenu;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -13,9 +14,6 @@ import java.util.stream.Stream;
 
 public final class RecipeLayout
 {
-    static final int DEFAULT_WIDTH = 176;
-    static final int DEFAULT_HEIGHT = 166;
-
     static Builder builder(int width, int height)
     {
         return new Builder(width, height);
@@ -23,32 +21,32 @@ public final class RecipeLayout
 
     static Builder builder()
     {
-        return builder(DEFAULT_WIDTH, DEFAULT_HEIGHT);
+        return builder(LimaMenu.DEFAULT_SCREEN_WIDTH, LimaMenu.DEFAULT_SCREEN_HEIGHT);
     }
 
-    private final int width;
-    private final int height;
+    private final int screenWidth;
+    private final int screenHeight;
     private final Map<LayoutSlot.Type, List<LayoutSlot>> slots;
     private final int progressBarX;
     private final int progressBarY;
 
-    private RecipeLayout(int width, int height, Map<LayoutSlot.Type, List<LayoutSlot>> slots, int progressBarX, int progressBarY)
+    private RecipeLayout(int screenWidth, int screenHeight, Map<LayoutSlot.Type, List<LayoutSlot>> slots, int progressBarX, int progressBarY)
     {
-        this.width = width;
-        this.height = height;
+        this.screenWidth = screenWidth;
+        this.screenHeight = screenHeight;
         this.slots = slots;
         this.progressBarX = progressBarX;
         this.progressBarY = progressBarY;
     }
 
-    public int getWidth()
+    public int getScreenWidth()
     {
-        return width;
+        return screenWidth;
     }
 
-    public int getHeight()
+    public int getScreenHeight()
     {
-        return height;
+        return screenHeight;
     }
 
     public int getProgressBarX()

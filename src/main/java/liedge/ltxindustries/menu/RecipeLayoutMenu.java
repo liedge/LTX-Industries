@@ -27,10 +27,7 @@ public final class RecipeLayoutMenu<BE extends BaseRecipeMachineBlockEntity<?, ?
         this.layout = layout;
 
         initLayout(layout);
-
-        int playerInvX = (layout.getWidth() - 162) / 2 + 1;
-        int playerInvY = layout.getHeight() - 82;
-        addPlayerInventoryAndHotbar(playerInvX, playerInvY);
+        addDefaultPlayerSlots(layout.getScreenWidth(), layout.getScreenHeight());
 
         menuContext.getEnergy().syncAllProperties(this);
         menuContext.keepTimedProcessSynced(this);

@@ -13,7 +13,7 @@ public class EnergyCellArrayMenu extends LTXIMachineMenu<BaseECABlockEntity>
 
         addSlotsGrid(BlockContentsType.GENERAL, 0, 56, 37, 4, 1);
 
-        addDefaultPlayerInventoryAndHotbar();
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
 
         menuContext.getEnergy().syncAllProperties(this);
     }

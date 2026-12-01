@@ -29,7 +29,7 @@ public class LightColorsMenu extends BlockEntityMenu<UpgradeStationBlockEntity>
 
         this.generalInventory = menuContext.getItemsOrThrow(BlockContentsType.GENERAL);
 
-        addPlayerInventoryAndHotbar(DEFAULT_INV_X, 88);
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, 170);
 
         addDataWatcher(SimpleValueTracker.create(LTXINetworkSerializers.LIGHT_COLORS, this::updateLightColors, this::setLightColors).setAutomatic());
         addDataWatcher(SimpleValueTracker.create(LTXINetworkSerializers.LIGHT_CHANNELS, this::updateLightChannels, this::setLightChannels).setAutomatic());

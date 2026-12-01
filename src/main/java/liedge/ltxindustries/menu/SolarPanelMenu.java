@@ -10,7 +10,7 @@ public class SolarPanelMenu extends MachineBaseMenu<SolarPanelBlockEntity>
     {
         super(type, containerId, inventory, menuContext);
 
-        addPlayerInventoryAndHotbar(DEFAULT_INV_X, 66);
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, 148);
 
         menuContext.getEnergy().syncAllProperties(this);
         menuContext.syncEnergyGeneration(this);

@@ -11,8 +11,9 @@ public class PortableTankMenu extends MachineBaseMenu<PortableTankBlockEntity>
     public PortableTankMenu(MenuType<?> type, int containerId, Inventory inventory, PortableTankBlockEntity menuContext)
     {
         super(type, containerId, inventory, menuContext);
+
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
         addFluidSlot(BlockContentsType.GENERAL, 0, 80, 36);
-        addDefaultPlayerInventoryAndHotbar();
 
         getTank().syncAllProperties(this);
     }

@@ -11,8 +11,8 @@ public class PortableGeneratorMenu extends MachineBaseMenu<PortableGeneratorBloc
     {
         super(type, containerId, inventory, menuContext);
 
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, 148);
         addSlot(BlockContentsType.INPUT, 0, 80, 26);
-        addPlayerInventoryAndHotbar(DEFAULT_INV_X, 66);
 
         menuContext.getEnergy().syncAllProperties(this);
         menuContext.syncEnergyGeneration(this);

@@ -35,7 +35,7 @@ public class FabricatorMenu extends LTXIMachineMenu<FabricatorBlockEntity>
         addRecipeOutputSlot(0, 42, 86, LTXIRecipeTypes.FABRICATING);
         addSlot(BlockContentsType.AUXILIARY, BaseFabricatorBlockEntity.AUX_BLUEPRINT_SLOT, 43, 61);
 
-        addPlayerInventoryAndHotbar(15, 118);
+        addDefaultPlayerSlots(190, 200);
 
         menuContext.getEnergy().syncAllProperties(this);
         menuContext.keepEnergyConsumerPropertiesSynced(this);

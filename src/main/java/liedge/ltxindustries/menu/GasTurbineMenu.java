@@ -12,7 +12,7 @@ public class GasTurbineMenu extends MachineBaseMenu<GasTurbineBlockEntity>
         super(type, containerId, inventory, menuContext);
 
         addFluidSlot(BlockContentsType.INPUT, 0, 80, 26);
-        addPlayerInventoryAndHotbar(DEFAULT_INV_X, 66);
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, 148);
 
         menuContext.getEnergy().syncAllProperties(this);
         menuContext.syncEnergyGeneration(this);

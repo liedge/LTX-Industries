@@ -57,7 +57,7 @@ public final class RecipeLayoutScreen extends MachineBaseScreen<RecipeLayoutMenu
 
     private RecipeLayoutScreen(RecipeLayoutMenu<?> menu, RecipeLayout layout, Inventory inventory, Component title)
     {
-        super(menu, inventory, title, layout.getWidth(), layout.getHeight());
+        super(menu, inventory, title, layout.getScreenWidth(), layout.getScreenHeight());
         this.layout = layout;
         this.modeHolder = LimaCoreObjects.tryCast(RecipeModeHolderBlockEntity.class, menu.getMenuContext());
 

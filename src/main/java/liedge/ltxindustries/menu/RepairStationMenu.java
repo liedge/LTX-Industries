@@ -14,7 +14,7 @@ public class RepairStationMenu extends LTXIMachineMenu<RepairStationBlockEntity>
         addSlot(BlockContentsType.INPUT, 0, 56, 34);
         addOutputSlot(0, 104, 34);
 
-        addDefaultPlayerInventoryAndHotbar();
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
 
         menuContext.getEnergy().syncAllProperties(this);
         menuContext.keepEnergyConsumerPropertiesSynced(this);

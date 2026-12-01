@@ -16,7 +16,7 @@ public final class SpecialInfiniteTankMenu extends MachineBaseMenu<SpecialInfini
     public SpecialInfiniteTankMenu(MenuType<?> type, int containerId, Inventory inventory, SpecialInfiniteTankBlockEntity menuContext)
     {
         super(type, containerId, inventory, menuContext);
-        addDefaultPlayerInventoryAndHotbar();
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
         addFluidSlot(si -> new FluidSlot(80, 36, si, menuContext.getInfiniteFluids()));
     }
 

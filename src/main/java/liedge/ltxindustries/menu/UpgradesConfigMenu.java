@@ -45,6 +45,8 @@ public abstract class UpgradesConfigMenu<CTX extends ItemHolderBlockEntity & Sub
         this.moduleSlot = moduleSlot;
         addSlot(new InsertSlot(24, 87));
 
+        addDefaultPlayerSlots(190, 200);
+
         LimaDataWatcher<Upgrades> upgradesTracker = SimpleValueTracker.create(LTXINetworkSerializers.UPGRADES, this::getUpgrades, upgrades -> {
             this.remoteUpgrades.clear();
             this.remoteUpgrades.addAll(upgrades.toEntrySet());

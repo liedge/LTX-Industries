@@ -12,7 +12,7 @@ public class UpgradeStationMenu extends BlockEntityMenu<UpgradeStationBlockEntit
     {
         super(type, containerId, inventory, menuContext);
         addSlot(BlockContentsType.GENERAL, UpgradeStationBlockEntity.EQUIPMENT_ITEM_SLOT, 17, 22);
-        addPlayerInventoryAndHotbar(DEFAULT_INV_X, 66);
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, 148);
 
         handleUnitButton(0, menuContext::openUpgradesSubMenu);
         handleUnitButton(1, menuContext::openColorConfigMenu);

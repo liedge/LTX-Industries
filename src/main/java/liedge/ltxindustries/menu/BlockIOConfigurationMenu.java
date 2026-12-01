@@ -31,7 +31,7 @@ public class BlockIOConfigurationMenu extends BlockEntityMenu<ConfigurableIOBloc
         super(LTXIMenus.BLOCK_IO_CONFIGURATION.get(), containerId, inventory, blockEntity);
         this.resourceType = resourceType;
 
-        addDefaultPlayerInventoryAndHotbar();
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
 
         addDataWatcher(SimpleValueTracker.create(LTXINetworkSerializers.BLOCK_IO_CONFIG, this::getIOConfiguration, this::setConfig).setAutomatic());
 

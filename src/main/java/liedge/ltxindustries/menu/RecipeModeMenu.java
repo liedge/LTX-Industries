@@ -24,7 +24,7 @@ public class RecipeModeMenu extends BlockEntityMenu<RecipeModeHolderBlockEntity>
     public RecipeModeMenu(MenuType<?> type, int containerId, Inventory inventory, RecipeModeHolderBlockEntity menuContext)
     {
         super(type, containerId, inventory, menuContext);
-        addDefaultPlayerInventoryAndHotbar();
+        addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
 
         addDataWatcher(menuContext.keepRecipeModeSynced());
 
