@@ -1,7 +1,7 @@
 package liedge.ltxindustries.lib.upgrades;
 
-import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
@@ -15,7 +15,7 @@ public final class MutableUpgrades
         return new MutableUpgrades(Upgrades.EMPTY);
     }
 
-    private final Object2IntMap<Holder<Upgrade>> map = new Object2IntLinkedOpenHashMap<>();
+    private final Object2IntMap<Holder<Upgrade>> map = new Object2IntOpenHashMap<>();
 
     MutableUpgrades(Upgrades source)
     {

@@ -1,11 +1,7 @@
 package liedge.ltxindustries.lib.upgrades;
 
 import com.mojang.serialization.Codec;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntMaps;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import liedge.limacore.data.LimaCoreCodecs;
+import it.unimi.dsi.fastutil.objects.*;
 import liedge.limacore.data.MapLikeData;
 import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.limacore.network.LimaStreamCodecs;
@@ -42,14 +38,20 @@ import java.util.stream.Stream;
 
 public final class Upgrades extends MapLikeData<Holder<Upgrade>, Integer>
 {
-    public static final Codec<Upgrades> CODEC = LimaCoreCodecs.object2IntLinkedHashMap(Upgrade.CODEC, Upgrade.RANK_CODEC).xmap(Upgrades::new, Upgrades::getMap);
+    // TODO: Change to list-like structure sometime in the future (maybe 27.1)
+    public static final Codec<Upgrades> CODEC = Codec.unboundedMap(Upgrade.CODEC, Upgrade.RANK_CODEC).xmap(Upgrades::unbox, Upgrades::getMap);
     public static final StreamCodec<RegistryFriendlyByteBuf, Upgrades> STREAM_CODEC = LimaStreamCodecs.object2IntMap(Upgrade.STREAM_CODEC, Upgrade.RANK_STREAM_CODEC).map(Upgrades::new, Upgrades::getMap);
 
-    public static final Upgrades EMPTY = new Upgrades(new Object2IntOpenHashMap<>());
+    public static final Upgrades EMPTY = new Upgrades(Object2IntMaps.emptyMap());
 
     public static Upgrades read(ValueInput input)
     {
         return input.read(LTXIConstants.KEY_UPGRADES_CONTAINER, Upgrades.CODEC).orElse(EMPTY);
+    }
+
+    private static Upgrades unbox(Map<Holder<Upgrade>, Integer> map)
+    {
+        return new Upgrades(new Object2IntOpenHashMap<>(map));
     }
 
     private final Object2IntMap<Holder<Upgrade>> upgradeMap;
