@@ -93,7 +93,7 @@ public final class UpgradesConfigScreen extends LTXIScreen<UpgradesConfigMenu<?>
     {
         if (selectorList != null && scrollbar != null && selectorList.isMouseOver(mouseX, mouseY))
         {
-            if (scrollbar.moveScrollBar(scrollY)) return true;
+            if (scrollbar.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) return true;
         }
 
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

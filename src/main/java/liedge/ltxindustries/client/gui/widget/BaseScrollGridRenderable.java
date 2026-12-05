@@ -1,12 +1,10 @@
 package liedge.ltxindustries.client.gui.widget;
 
 import liedge.limacore.util.LimaCollectionsUtil;
-import net.minecraft.util.Mth;
 
 public abstract class BaseScrollGridRenderable<T> extends BaseGridRenderable<T> implements ScrollableGUIElement
 {
-    private int scrollRows;
-    private int scrollDelta = 1;
+    private int maxScrollRows;
     private int currentScrollRow;
 
     protected BaseScrollGridRenderable(int x, int y, int elementWidth, int elementHeight, int gridWidth, int gridHeight)
@@ -16,8 +14,8 @@ public abstract class BaseScrollGridRenderable<T> extends BaseGridRenderable<T> 
 
     public void reset()
     {
-        this.scrollRows = LimaCollectionsUtil.splitCollectionToSegments(getElements(), gridWidth());
-        this.scrollDelta = canScroll() ? (getHeight() - ScrollbarWidget.SCROLLER_HEIGHT) / scrollRows : 1;
+        int maxRows = LimaCollectionsUtil.splitCollectionToSegments(getElements(), gridWidth()) - gridHeight() + 1;
+        this.maxScrollRows = Math.max(0, maxRows);
     }
 
     @Override
@@ -27,26 +25,27 @@ public abstract class BaseScrollGridRenderable<T> extends BaseGridRenderable<T> 
     }
 
     @Override
-    public int getScrollDelta()
-    {
-        return scrollDelta;
-    }
-
-    @Override
     public boolean canScroll()
     {
-        return scrollRows > gridHeight();
+        return maxScrollRows > 1;
     }
 
     @Override
-    public void scrollUpdated(int scrollPosition)
+    public int getMaxScrollRows()
     {
-        int newScrollRow = Mth.clamp(scrollPosition / scrollDelta, 0, Math.max(0, scrollRows - 1));
-        if (newScrollRow != currentScrollRow) onScrollRowChanged(newScrollRow);
+        return maxScrollRows;
     }
 
-    protected void onScrollRowChanged(int newScrollRow)
+    @Override
+    public void setScrollRow(int scrollRow)
     {
-        this.currentScrollRow = newScrollRow;
+        scrollRow = clampScrollRow(scrollRow);
+        if (this.currentScrollRow != scrollRow)
+        {
+            this.currentScrollRow = scrollRow;
+            onScrollRowChanged(scrollRow);
+        }
     }
+
+    protected void onScrollRowChanged(int newScrollRow) { }
 }

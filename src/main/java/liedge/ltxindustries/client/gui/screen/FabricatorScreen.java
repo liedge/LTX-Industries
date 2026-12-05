@@ -156,7 +156,7 @@ public class FabricatorScreen extends MachineBaseScreen<FabricatorMenu>
     {
         if (selectorGrid != null && scrollbar != null && selectorGrid.isMouseOver(mouseX, mouseY))
         {
-            if (scrollbar.moveScrollBar(scrollY)) return true;
+            if (scrollbar.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) return true;
         }
 
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
@@ -190,7 +190,6 @@ public class FabricatorScreen extends MachineBaseScreen<FabricatorMenu>
         @Override
         protected void onScrollRowChanged(int newScrollRow)
         {
-            super.onScrollRowChanged(newScrollRow);
             this.selectedRecipe = -1;
         }
 

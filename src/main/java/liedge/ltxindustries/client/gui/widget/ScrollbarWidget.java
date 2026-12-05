@@ -2,6 +2,7 @@ package liedge.ltxindustries.client.gui.widget;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import liedge.limacore.client.gui.BaseLimaRenderable;
+import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.client.gui.screen.LTXIScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -16,64 +17,65 @@ import net.minecraft.util.Mth;
 public class ScrollbarWidget extends BaseLimaRenderable implements NarratableEntry, GuiEventListener
 {
     private static final int SCROLLER_WIDTH = 8;
-    static final int SCROLLER_HEIGHT = 13;
+    private static final int SCROLLER_HEIGHT = 13;
+    private static final double HALF_SCROLLER_HEIGHT = SCROLLER_HEIGHT * 0.5d;
     private static final Identifier SCROLLER_SPRITE = LTXIndustries.RESOURCES.id("widget/scroller");
 
-    private final int scrollRange;
     private final ScrollableGUIElement element;
+    private final double scrollRange;
+    private final int visualScrollRange;
 
     private boolean scrolling;
     private boolean focused;
-    private int scrollPosition = 0;
+    private int currentScrollRow;
 
     public ScrollbarWidget(int x, int y, int height, ScrollableGUIElement element)
     {
         super(x, y, SCROLLER_WIDTH, height);
-        this.scrollRange = height - SCROLLER_HEIGHT;
+
         this.element = element;
+        this.scrollRange = height - HALF_SCROLLER_HEIGHT;
+        this.visualScrollRange = height - SCROLLER_HEIGHT;
     }
 
-    private void setPositionFromMouse(double mouseY)
+    private void setScrollRow(int scrollRow, boolean forceUpdate)
     {
-        int relativeMouseY = ((int) mouseY - getY()) - (SCROLLER_HEIGHT / 2);
-        setScrollPosition(relativeMouseY, false);
-    }
-
-    private void setScrollPosition(int scrollPosition, boolean forceUpdate)
-    {
-        scrollPosition = Mth.clamp(scrollPosition, 0, scrollRange);
-        if (this.scrollPosition != scrollPosition || forceUpdate)
+        scrollRow = element.clampScrollRow(scrollRow);
+        if (this.currentScrollRow != scrollRow || forceUpdate)
         {
-            this.scrollPosition = scrollPosition;
-            element.scrollUpdated(scrollPosition);
+            this.currentScrollRow = scrollRow;
+            element.setScrollRow(scrollRow);
         }
+    }
+
+    private void setScrollRowFromMouse(double mouseY)
+    {
+        double adjustedY = mouseY - getY() - HALF_SCROLLER_HEIGHT;
+        double delta = LimaCoreMath.divideDouble(scrollRange, element.getMaxScrollRows());
+
+        int newRow = LimaCoreMath.roundInt(LimaCoreMath.divideDouble(adjustedY, delta));
+
+        setScrollRow(newRow, false);
     }
 
     public void reset()
     {
-        setScrollPosition(0, true);
+        this.scrolling = false;
+        setScrollRow(0, true);
         setFocused(false);
     }
 
-    @Deprecated(forRemoval = true)
-    public void moveScrollbar(int delta)
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY)
     {
         if (!scrolling && element.canScroll())
         {
-            setScrollPosition(scrollPosition + delta, false);
-        }
-    }
-
-    public boolean moveScrollBar(double scrollWheelY)
-    {
-        if (!scrolling && element.canScroll())
-        {
-            int delta = element.getScrollDelta() * (int) -Math.signum(scrollWheelY);
-            setScrollPosition(scrollPosition + delta, false);
+            int delta = (int) -Math.signum(scrollY);
+            setScrollRow(currentScrollRow + delta, false);
             return true;
         }
 
-        return false;
+        return GuiEventListener.super.mouseScrolled(x, y, scrollX, scrollY);
     }
 
     @Override
@@ -83,7 +85,10 @@ public class ScrollbarWidget extends BaseLimaRenderable implements NarratableEnt
         int y = getY();
 
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LTXIScreen.LIGHT_PANEL, x - 1, y - 1, getWidth() + 2, getHeight() + 2);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_SPRITE, x, y + scrollPosition, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+
+        double dist = LimaCoreMath.divideDouble(currentScrollRow, element.getMaxScrollRows() - 1);
+        int scrollerY = Mth.ceil(visualScrollRange * dist);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_SPRITE, x, y + scrollerY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
     }
 
     @Override
@@ -112,7 +117,7 @@ public class ScrollbarWidget extends BaseLimaRenderable implements NarratableEnt
     {
         if (isMouseOver(event.x(), event.y()) && event.button() == InputConstants.MOUSE_BUTTON_LEFT && element.canScroll())
         {
-            setPositionFromMouse(event.y());
+            setScrollRowFromMouse(event.y());
             this.scrolling = true;
             return true;
         }
@@ -130,9 +135,9 @@ public class ScrollbarWidget extends BaseLimaRenderable implements NarratableEnt
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dx, double dy)
     {
-        if (scrolling)
+        if (scrolling && element.canScroll())
         {
-            setPositionFromMouse(event.y());
+            setScrollRowFromMouse(event.y());
             return true;
         }
 
