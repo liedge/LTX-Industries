@@ -7,7 +7,8 @@ import liedge.limacore.client.gui.TooltipLineConsumer;
 import liedge.ltxindustries.blockentity.base.RecipeModeHolderBlockEntity;
 import liedge.ltxindustries.client.LTXILangKeys;
 import liedge.ltxindustries.client.gui.ItemLikeIconsRenderer;
-import liedge.ltxindustries.client.gui.widget.BaseGridRenderable;
+import liedge.ltxindustries.client.gui.widget.BaseScrollGridRenderable;
+import liedge.ltxindustries.client.gui.widget.ScrollbarWidget;
 import liedge.ltxindustries.client.gui.widget.SubMenuBackButton;
 import liedge.ltxindustries.lib.icon.ItemIcon;
 import liedge.ltxindustries.lib.icon.ItemLikeIcon;
@@ -25,14 +26,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Items;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
 public class RecipeModeScreen extends LTXIScreen<RecipeModeMenu>
 {
     private final List<SelectorOption> options;
+
     private @Nullable SelectorGrid selectorGrid;
+    private @Nullable ScrollbarWidget scrollbar;
 
     public RecipeModeScreen(RecipeModeMenu menu, Inventory inventory, Component title)
     {
@@ -56,6 +59,9 @@ public class RecipeModeScreen extends LTXIScreen<RecipeModeMenu>
             {
                 options.add(new SelectorOption(mode));
             }
+
+            if (scrollbar != null) scrollbar.reset();
+            if (selectorGrid != null) selectorGrid.reset();
         }
     }
 
@@ -63,7 +69,12 @@ public class RecipeModeScreen extends LTXIScreen<RecipeModeMenu>
     protected void addWidgets()
     {
         addRenderableWidget(new SubMenuBackButton(leftPos - leftPadding, topPos + 3, this));
-        this.selectorGrid = addRenderableOnly(new SelectorGrid(leftPos + 15, topPos + 12, this));
+
+        this.selectorGrid = addRenderableOnly(new SelectorGrid(leftPos + 10, topPos + 12, this));
+        this.scrollbar = addRenderableWidget(new ScrollbarWidget(leftPos + 156, topPos + 12, 54, selectorGrid));
+
+        scrollbar.reset();
+        selectorGrid.reset();
     }
 
     @Override
@@ -77,6 +88,17 @@ public class RecipeModeScreen extends LTXIScreen<RecipeModeMenu>
         return super.mouseClicked(event, isDoubleClick);
     }
 
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY)
+    {
+        if (selectorGrid != null && scrollbar != null && selectorGrid.isMouseOver(x, y))
+        {
+            if (scrollbar.mouseScrolled(x, y, scrollX, scrollY)) return true;
+        }
+
+        return super.mouseScrolled(x, y, scrollX, scrollY);
+    }
+
     private record SelectorOption(@Nullable Holder<RecipeMode> mode, ItemLikeIcon icon)
     {
         private SelectorOption(@Nullable Holder<RecipeMode> mode)
@@ -85,7 +107,7 @@ public class RecipeModeScreen extends LTXIScreen<RecipeModeMenu>
         }
     }
 
-    private static class SelectorGrid extends BaseGridRenderable<SelectorOption>
+    private static class SelectorGrid extends BaseScrollGridRenderable<SelectorOption>
     {
         private final RecipeModeScreen parent;
         private final RecipeModeHolderBlockEntity blockEntity;

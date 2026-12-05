@@ -31,7 +31,7 @@ public interface RecipeModeHolderBlockEntity extends ItemHolderBlockEntity, SubM
     {
         HolderSet<RecipeMode> defaultModes = blockEntity.getDefaultRecipeModes();
         List<Holder<RecipeMode>> upgradeModes = Stream.concat(defaultModes.stream(), upgrades.effectStream(LTXIUpgradeEffectComponents.UNLOCK_RECIPE_MODE).map(UnlockRecipeMode::mode))
-                .limit(23)
+                .distinct()
                 .toList();
 
         HolderSet<RecipeMode> availableModes = upgradeModes.isEmpty() ? HolderSet.empty() : HolderSet.direct(upgradeModes);
