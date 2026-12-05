@@ -299,11 +299,10 @@ public final class LTXIEventHandler
         if (!(hurtEntity.level() instanceof ServerLevel level)) return;
 
         EntityBubbleShield shield = hurtEntity.getCapability(LTXICapabilities.ENTITY_BUBBLE_SHIELD);
-        if (shield != null)
+        if (shield != null && shield.getShieldHealth(hurtEntity) > 0f)
         {
             float newDamage = shield.blockDamage(hurtEntity, level, event.getSource(), event.getAmount());
-            event.setAmount(newDamage);
-            if (newDamage <= 0) event.setCanceled(true);
+            if (newDamage <= 0f) event.setCanceled(true);
         }
     }
 
