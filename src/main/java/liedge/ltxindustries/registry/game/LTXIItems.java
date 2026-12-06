@@ -9,6 +9,7 @@ import liedge.limacore.util.LimaCollectionsUtil;
 import liedge.limacore.util.LimaRegistryUtil;
 import liedge.ltxindustries.LTXIIdentifiers;
 import liedge.ltxindustries.block.NeonLightColor;
+import liedge.ltxindustries.block.PrimaryMeshBlock;
 import liedge.ltxindustries.blockentity.base.ResourceType;
 import liedge.ltxindustries.client.LTXILangKeys;
 import liedge.ltxindustries.data.LightChannels;
@@ -160,13 +161,13 @@ public final class LTXIItems
     public static final DeferredItem<BlockItem> CHEM_LAB = registerMachineBlockItem(LTXIBlocks.CHEM_LAB);
     public static final DeferredItem<BlockItem> ASSEMBLER = registerMachineBlockItem(LTXIBlocks.ASSEMBLER);
     public static final DeferredItem<BlockItem> GEO_SYNTHESIZER = registerMachineBlockItem(LTXIBlocks.GEO_SYNTHESIZER);
-    public static final DeferredItem<BlockItem> FABRICATOR = registerMachineBlockItem(LTXIBlocks.FABRICATOR);
+    public static final DeferredItem<BlockItem> FABRICATOR = registerMeshMachine(LTXIBlocks.FABRICATOR);
     public static final DeferredItem<BlockItem> AUTO_FABRICATOR = registerMachineBlockItem(LTXIBlocks.AUTO_FABRICATOR);
     public static final DeferredItem<BlockItem> ATMOSPHERIC_SCRUBBER = registerMachineBlockItem(LTXIBlocks.ATMOSPHERIC_SCRUBBER);
-    public static final DeferredItem<BlockItem> DIGITAL_GARDEN = registerMachineBlockItem(LTXIBlocks.DIGITAL_GARDEN);
+    public static final DeferredItem<BlockItem> DIGITAL_GARDEN = registerMeshMachine(LTXIBlocks.DIGITAL_GARDEN);
     public static final DeferredItem<BlockItem> PORTABLE_GENERATOR = registerMachineBlockItem(LTXIBlocks.PORTABLE_GENERATOR);
     public static final DeferredItem<BlockItem> SOLAR_PANEL = registerMachineBlockItem(LTXIBlocks.SOLAR_PANEL);
-    public static final DeferredItem<BlockItem> GAS_TURBINE = registerMachineBlockItem(LTXIBlocks.GAS_TURBINE);
+    public static final DeferredItem<BlockItem> GAS_TURBINE = registerMeshMachine(LTXIBlocks.GAS_TURBINE);
     public static final DeferredItem<BlockItem> REPAIR_STATION = registerMachineBlockItem(LTXIBlocks.REPAIR_STATION);
     public static final DeferredItem<BlockItem> ARC_TURRET = registerTurretBlockItem(LTXIBlocks.ARC_TURRET);
     public static final DeferredItem<BlockItem> ROCKET_TURRET = registerTurretBlockItem(LTXIBlocks.ROCKET_TURRET);
@@ -388,12 +389,17 @@ public final class LTXIItems
 
     private static DeferredItem<BlockItem> registerMachineBlockItem(Holder<Block> holder)
     {
-        return ITEMS.registerCustomBlockItem(holder, ContentsTooltipBlockItem::energyTooltipItem, properties -> properties.stacksTo(1));
+        return ITEMS.registerCustomBlockItem(holder, (block, properties) -> new MachineBlockItem(block, properties, false), properties -> properties.stacksTo(1));
+    }
+
+    private static DeferredItem<BlockItem> registerMeshMachine(DeferredHolder<Block, ? extends PrimaryMeshBlock> holder)
+    {
+        return ITEMS.registerCustomBlockItem(holder.getId().getPath(), holder, MeshMachineBlockItem::new, properties -> properties.stacksTo(1));
     }
 
     private static DeferredItem<BlockItem> registerTurretBlockItem(Holder<Block> holder)
     {
-        return ITEMS.registerCustomBlockItem(holder, ContentsTooltipBlockItem::energyOwnerTooltipItem, properties -> properties.stacksTo(1).rarity(LTXIItemRarities.ltxGearRarity()));
+        return ITEMS.registerCustomBlockItem(holder, (block, properties) -> new MachineBlockItem(block, properties, true), properties -> properties.stacksTo(1).rarity(LTXIItemRarities.ltxGearRarity()));
     }
 
     private static DeferredItem<Item> registerSimpleLore(String name, UnaryOperator<Item.Properties> properties)

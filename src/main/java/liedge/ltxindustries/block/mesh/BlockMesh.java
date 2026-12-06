@@ -2,44 +2,35 @@ package liedge.ltxindustries.block.mesh;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.AbstractIterator;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import it.unimi.dsi.fastutil.objects.ObjectList;
-import it.unimi.dsi.fastutil.objects.ObjectLists;
-import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
-import liedge.ltxindustries.LTXIndustries;
+import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import liedge.ltxindustries.blockentity.base.IORuleSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
+import java.util.Objects;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 public final class BlockMesh
 {
-    public static BlockMesh.Builder builder(String name)
+    public static Builder builder()
     {
-        return new Builder(LTXIndustries.RESOURCES.id(name));
+        return new Builder();
     }
 
-    private final Identifier id;
     private final List<MeshPosition> meshPositions;
+    private final MeshPosition placementOrigin;
 
-    private BlockMesh(Identifier id, List<MeshPosition> meshPositions)
+    private BlockMesh(List<MeshPosition> meshPositions, MeshPosition placementOrigin)
     {
-        this.id = id;
         this.meshPositions = meshPositions;
-    }
-
-    public Identifier getId()
-    {
-        return id;
+        this.placementOrigin = placementOrigin;
     }
 
     public List<MeshPosition> getMeshPositions()
@@ -51,6 +42,11 @@ public final class BlockMesh
     {
         Preconditions.checkElementIndex(index, meshPositions.size(), "Mesh Positions");
         return meshPositions.get(index);
+    }
+
+    public MeshPosition getPlacementOrigin()
+    {
+        return placementOrigin;
     }
 
     public boolean canPlaceMesh(Level level, BlockPos origin, MeshPosition meshPosition, Direction zAxis)
@@ -143,25 +139,29 @@ public final class BlockMesh
 
     public static final class Builder
     {
-        private final Identifier id;
-        private final ObjectList<MeshPosition> meshPositions = new ObjectArrayList<>();
-        private final Set<Vec3i> usedPos = new ObjectOpenHashSet<>();
+        private final Map<Vec3i, MeshPosition> meshPositions = new Object2ObjectLinkedOpenHashMap<>();
 
-        private Builder(Identifier id)
+        private @Nullable MeshPosition placementOrigin;
+
+        private Builder()
         {
-            this.id = id;
-            meshPositions.add(MeshPosition.PRIMARY);
-            usedPos.add(Vec3i.ZERO);
+            meshPositions.put(Vec3i.ZERO, MeshPosition.PRIMARY);
         }
 
         public Builder add(int x, int y, int z, @Nullable IORuleSet portRules)
         {
-            Vec3i pos = new Vec3i(x, y, z);
-            if (!usedPos.add(pos)) throw new IllegalArgumentException("Mesh position " + pos + " already used.");
+            Vec3i key = new Vec3i(x, y, z);
+            if (meshPositions.containsKey(key)) throw new IllegalArgumentException("Mesh position " + key + " already used.");
 
-            MeshPosition position = new MeshPosition.SecondaryPos(meshPositions.size(), pos, portRules);
-            meshPositions.add(position);
+            MeshPosition position = new MeshPosition.SecondaryPos(meshPositions.size(), key, portRules);
+            meshPositions.put(key, position);
 
+            return this;
+        }
+
+        public Builder remove(int x, int y, int z)
+        {
+            meshPositions.remove(new Vec3i(x, y, z));
             return this;
         }
 
@@ -175,13 +175,21 @@ public final class BlockMesh
             return add(x, y, z, builder.apply(IORuleSet.builder()).build());
         }
 
+        public Builder placement(int x, int y, int z)
+        {
+            Vec3i key = new Vec3i(x, y, z);
+            this.placementOrigin = Objects.requireNonNull(meshPositions.get(key), "Mesh position " + key + " not defined.");
+
+            return this;
+        }
+
         public Builder fill(int minX, int minY, int minZ, int maxX, int maxY, int maxZ)
         {
             Iterable<BlockPos> iterable = BlockPos.betweenClosed(minX, minY, minZ, maxX, maxY, maxZ);
 
             for (BlockPos c : iterable)
             {
-                if (!usedPos.contains(c)) add(c.getX(), c.getY(), c.getZ());
+                if (!meshPositions.containsKey(c)) add(c.getX(), c.getY(), c.getZ());
             }
 
             return this;
@@ -190,7 +198,7 @@ public final class BlockMesh
         public BlockMesh build()
         {
             Preconditions.checkState(meshPositions.size() > 1, "Empty mesh");
-            return new BlockMesh(id, ObjectLists.unmodifiable(meshPositions));
+            return new BlockMesh(List.copyOf(meshPositions.values()), Objects.requireNonNullElse(placementOrigin, MeshPosition.PRIMARY));
         }
     }
 }
