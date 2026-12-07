@@ -14,6 +14,7 @@ public enum BuiltInOres implements StringRepresentable
     DIAMOND("diamond"),
     EMERALD("emerald"),
     QUARTZ("quartz"),
+    NETHERITE("netherite"),
     // LTXI
     TITANIUM("titanium"),
     SILVER("silver"),

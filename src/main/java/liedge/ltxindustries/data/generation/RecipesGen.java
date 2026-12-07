@@ -265,6 +265,7 @@ class RecipesGen extends LimaRecipeProvider
         oreProcessCooking(BuiltInOres.DIAMOND, DIAMOND, 1);
         oreProcessCooking(BuiltInOres.EMERALD, EMERALD, 1);
         oreProcessCooking(BuiltInOres.QUARTZ, QUARTZ, 2);
+        oreProcessCooking(BuiltInOres.NETHERITE, NETHERITE_SCRAP, 1);
         oreProcessCooking(BuiltInOres.TITANIUM, TITANIUM_INGOT, 1);
         oreProcessCooking(BuiltInOres.SILVER, SILVER_INGOT, 1);
         oreProcessCooking(BuiltInOres.OLIVINE, OLIVINE, 1);
@@ -997,6 +998,7 @@ class RecipesGen extends LimaRecipeProvider
         oreProcessCrushing(BuiltInOres.DIAMOND, ORES_DIAMOND, null);
         oreProcessCrushing(BuiltInOres.EMERALD, ORES_EMERALD, null);
         oreProcessCrushing(BuiltInOres.QUARTZ, ORES_QUARTZ, null);
+        oreProcessCrushing(BuiltInOres.NETHERITE, ORES_NETHERITE_SCRAP, null);
         oreProcessCrushing(BuiltInOres.TITANIUM, TITANIUM_ORES, RAW_TITANIUM_MATERIALS);
         oreProcessCrushing(BuiltInOres.SILVER, SILVER_ORES, RAW_SILVER_MATERIALS);
         oreProcessCrushing(BuiltInOres.OLIVINE, null, RAW_OLIVINE_MATERIALS);
