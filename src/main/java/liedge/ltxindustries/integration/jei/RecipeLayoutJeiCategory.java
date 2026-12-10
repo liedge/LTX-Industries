@@ -120,7 +120,7 @@ final class RecipeLayoutJeiCategory<R extends LTXIRecipe> extends LTXIRecipeHold
         builder.addDrawable(machineProgressBackground, progX, progY);
         builder.addDrawable(machineProgress, progX + 1, progY + 1);
 
-        int timeInTicks = recipe.getCraftTime();
+        int timeInTicks = recipe.getCraftingTimeOrDefault();
         String timeInSeconds = LimaTextUtil.format2PlaceDecimal(timeInTicks / 20d);
         Component craftTimeComponent = LTXILangKeys.JEI_CRAFTING_TIME_TOOLTIP.translateArgs(timeInSeconds, timeInTicks);
         builder.addText(craftTimeComponent, getWidth() - (PADDING * 2), 10)

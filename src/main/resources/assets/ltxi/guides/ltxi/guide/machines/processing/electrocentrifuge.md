@@ -19,6 +19,5 @@ extracting base elements from all sorts of materials.
 
 ## Recipe Spec
 
-- Base crafting time: varies, by default 10 seconds
 - Inputs: 0-1 items, 0-1 fluids
 - Outputs: 0-4 items, 0-2 fluids

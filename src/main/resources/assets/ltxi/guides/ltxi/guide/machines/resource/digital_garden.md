@@ -24,6 +24,6 @@ The Bio/ARU Garden is a hydroponic nursery. The all-in-one environment control m
 and nutrient levels that allows even the pickiest plants to thrive.
 
 ## Recipe Spec
-- Base crafting time: varies, by default 30 seconds
+
 - Inputs: 1 item, 1 fluid
 - Outputs: 1-4 items

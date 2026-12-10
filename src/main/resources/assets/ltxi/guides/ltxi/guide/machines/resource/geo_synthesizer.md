@@ -16,6 +16,6 @@ item_ids:
 The Geo Synthesizer specializes in the efficient mass production of geological foundation materials. In other words, rocks.
 
 ## Recipe Spec
-- Base crafting time: varies, by default 3 seconds
-- Inputs: 1 item, exactly 2 fluids
+
+- Inputs: 1 item, 2 fluids
 - Output: 1 item

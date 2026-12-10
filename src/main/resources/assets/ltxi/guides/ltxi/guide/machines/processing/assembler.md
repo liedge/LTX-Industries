@@ -20,6 +20,5 @@ machine housings.
 
 ## Recipe Spec
 
-- Base crafting time: varies, by default 10 seconds
 - Inputs: 1-6 items, 1 optional fluid
 - Output: 1 item

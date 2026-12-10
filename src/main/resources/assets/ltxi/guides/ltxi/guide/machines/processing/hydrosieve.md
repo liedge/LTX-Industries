@@ -19,6 +19,5 @@ dry setups.
 
 ## Recipe Spec
 
-- Base crafting time: varies, by default 10s
 - Inputs: 1 item, 1 fluid
 - Outputs: 1-6 items

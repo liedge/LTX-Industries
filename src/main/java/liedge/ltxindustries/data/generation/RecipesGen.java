@@ -1618,12 +1618,12 @@ class RecipesGen extends LimaRecipeProvider
 
     private LTXIBuilder<AssemblingRecipe> assembling()
     {
-        return new LTXIBuilder<>(resources, registries, AssemblingRecipe::new, 400);
+        return new LTXIBuilder<>(resources, registries, AssemblingRecipe::new);
     }
 
     private LTXIBuilder<GeoSynthesisRecipe> geoSynthesis()
     {
-        return new LTXIBuilder<>(resources, registries, GeoSynthesisRecipe::new, 100);
+        return new LTXIBuilder<>(resources, registries, GeoSynthesisRecipe::new);
     }
 
     private void geoSynthWaterLava(ItemLike key)
@@ -1757,25 +1757,17 @@ class RecipesGen extends LimaRecipeProvider
 
     private static abstract class BaseLTXIBuilder<R extends LTXIRecipe> extends LimaCustomRecipeBuilder<R, BaseLTXIBuilder<R>>
     {
-        private final int defaultTime;
-
-        private int craftTime = -1;
+        private @Nullable Integer craftingTime;
         private @Nullable Holder<RecipeMode> mode;
-
-        BaseLTXIBuilder(ModResources resources, HolderLookup.Provider registries, int defaultTime)
-        {
-            super(resources, registries);
-            this.defaultTime = defaultTime;
-        }
 
         BaseLTXIBuilder(ModResources resources, HolderLookup.Provider registries)
         {
-            this(resources, registries, LTXIRecipe.DEFAULT_CRAFTING_TIME);
+            super(resources, registries);
         }
 
         BaseLTXIBuilder<R> time(int craftTime)
         {
-            this.craftTime = craftTime;
+            this.craftingTime = craftTime;
             return this;
         }
 
@@ -1809,11 +1801,10 @@ class RecipesGen extends LimaRecipeProvider
         @Override
         protected final R buildRecipe()
         {
-            int time = craftTime > 0 ? craftTime : defaultTime;
-            return build(time, mode);
+            return build(craftingTime, mode);
         }
 
-        abstract R build(int craftTime, @Nullable Holder<RecipeMode> mode);
+        abstract R build(@Nullable Integer craftingTime, @Nullable Holder<RecipeMode> mode);
     }
 
     private static class LTXIBuilder<R extends LTXIRecipe> extends BaseLTXIBuilder<R>
@@ -1826,16 +1817,10 @@ class RecipesGen extends LimaRecipeProvider
             this.factory = factory;
         }
 
-        LTXIBuilder(ModResources resources, HolderLookup.Provider registries, LTXIRecipeSupplier<R> factory, int defaultCraftTime)
-        {
-            super(resources, registries, defaultCraftTime);
-            this.factory = factory;
-        }
-
         @Override
-        R build(int craftTime, @Nullable Holder<RecipeMode> mode)
+        R build(@Nullable Integer craftingTime, @Nullable Holder<RecipeMode> mode)
         {
-            return factory.apply(itemInputs, fluidInputs, itemResults, fluidResults, craftTime, Optional.ofNullable(mode));
+            return factory.create(itemInputs, fluidInputs, itemResults, fluidResults, craftingTime, mode);
         }
     }
 
@@ -1847,7 +1832,7 @@ class RecipesGen extends LimaRecipeProvider
 
         ScrubbingBuilder(ModResources resources, HolderLookup.Provider registries, Holder<RecipeMode> mode)
         {
-            super(resources, registries, 600);
+            super(resources, registries);
             needsMode(mode);
         }
 
@@ -1875,9 +1860,9 @@ class RecipesGen extends LimaRecipeProvider
         }
 
         @Override
-        AirScrubbingRecipe build(int craftTime, @Nullable Holder<RecipeMode> mode)
+        AirScrubbingRecipe build(@Nullable Integer craftingTime, @Nullable Holder<RecipeMode> mode)
         {
-            return new AirScrubbingRecipe(itemResults, fluidResults, craftTime, mode, new MachineLocation(Optional.ofNullable(dimension), Optional.ofNullable(biomes), needsWaterlog));
+            return new AirScrubbingRecipe(itemResults, fluidResults, craftingTime, mode, new MachineLocation(Optional.ofNullable(dimension), Optional.ofNullable(biomes), needsWaterlog));
         }
     }
 
@@ -1885,7 +1870,7 @@ class RecipesGen extends LimaRecipeProvider
     {
         GardenBuilder(ModResources resources, HolderLookup.Provider registries)
         {
-            super(resources, registries, GardenSimulatingRecipe::new, 600);
+            super(resources, registries, GardenSimulatingRecipe::new);
         }
 
         @Override

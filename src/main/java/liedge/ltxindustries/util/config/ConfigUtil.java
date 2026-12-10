@@ -8,24 +8,24 @@ final class ConfigUtil
 {
     private ConfigUtil() { }
 
-    static ModConfigSpec.IntValue positiveInt(ModConfigSpec.Builder builder, String field, String comment, int defaultValue)
+    static ModConfigSpec.IntValue positiveIntWRSpec(ModConfigSpec.Builder builder, String field, String comment, int defaultValue)
     {
-        return builder.comment(comment).defineInRange(field, defaultValue, 1, Integer.MAX_VALUE);
+        return builder.worldRestart().comment(comment).defineInRange(field, defaultValue, 1, Integer.MAX_VALUE);
     }
 
     static ModConfigSpec.IntValue energyCapacity(ModConfigSpec.Builder builder, int defaultValue)
     {
-        return positiveInt(builder, LimaCommonConstants.KEY_ENERGY_CAPACITY, "Base energy capacity", defaultValue);
+        return positiveIntWRSpec(builder, LimaCommonConstants.KEY_ENERGY_CAPACITY, "Base energy capacity", defaultValue);
     }
 
     static ModConfigSpec.IntValue energyTransfer(ModConfigSpec.Builder builder, int defaultValue)
     {
-        return positiveInt(builder, LimaCommonConstants.KEY_ENERGY_TRANSFER_RATE, "Base energy transfer rate per tick", defaultValue);
+        return positiveIntWRSpec(builder, LimaCommonConstants.KEY_ENERGY_TRANSFER_RATE, "Base energy transfer rate per tick", defaultValue);
     }
 
     static ModConfigSpec.IntValue customEnergyUsage(ModConfigSpec.Builder builder, String comment, int defaultValue)
     {
-        return positiveInt(builder, LimaCommonConstants.KEY_ENERGY_USAGE, comment, defaultValue);
+        return positiveIntWRSpec(builder, LimaCommonConstants.KEY_ENERGY_USAGE, comment, defaultValue);
     }
 
     static ModConfigSpec.IntValue energyUsagePerTick(ModConfigSpec.Builder builder, int defaultValue)
@@ -35,7 +35,12 @@ final class ConfigUtil
 
     static ModConfigSpec.IntValue energyGeneration(ModConfigSpec.Builder builder, int defaultValue)
     {
-        return positiveInt(builder, "energy_generation", "Base energy generated per tick", defaultValue);
+        return positiveIntWRSpec(builder, "energy_generation", "Base energy generated per tick", defaultValue);
+    }
+
+    static ModConfigSpec.IntValue baseRecipeTicks(ModConfigSpec.Builder builder, int defaultValue)
+    {
+        return positiveIntWRSpec(builder, "default_recipe_ticks", "Default recipe crafting time in ticks", defaultValue);
     }
 
     static ModConfigSpec.DoubleValue damageSpec(ModConfigSpec.Builder builder, String field, @Nullable String comment, double defaultValue)

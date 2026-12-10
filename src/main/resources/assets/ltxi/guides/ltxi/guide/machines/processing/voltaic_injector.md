@@ -18,6 +18,6 @@ Blasts material with a beam of extremely high voltage. It can force mutations of
 cut clean ore materials, and blue titanium glass.
 
 ## Recipe Spec
-- Base crafting time: varies, by default 10 seconds
+
 - Inputs: 1 item
 - Outputs: 1-3 items

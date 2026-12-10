@@ -18,6 +18,6 @@ An all-in-one system for automatic regulated reactions of chemicals. A staple of
 processing plant.
 
 ## Recipe Spec
-- Base crafting time: varies, by default 10 seconds
+
 - Inputs: 0-3 items, 0-3 fluids
 - Outputs: 0-3 items, 0-3 fluids

@@ -14,6 +14,10 @@ item_ids:
 The Upgrade Station is your one-stop shop for tinkering with your ε-series or signature series equipment. Insert a valid
 equipment item, and then you can manage its Upgrades and Light Colors.
 
+## Upgrades
+
+[Read more](upgrade_system.md) about the upgrade system here.
+
 ## Light Colors
 
 You can change an equipment's Primary (P), Secondary (S), or Energy (E) light channel color to any RGB value. That is,

@@ -20,6 +20,5 @@ than a regular furnace can provide.
 
 ## Recipe Spec
 
-- Base crafting time: varies, by default 10 seconds
 - Inputs: 1-3 items, 0-1 fluid(s)
 - Outputs: 1 item

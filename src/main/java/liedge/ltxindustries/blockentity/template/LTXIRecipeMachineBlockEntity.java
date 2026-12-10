@@ -73,7 +73,7 @@ public abstract class LTXIRecipeMachineBlockEntity<R extends LTXIRecipe> extends
     @Override
     protected int getBaseRecipeCraftingTime(R recipe)
     {
-        return recipe.getCraftTime();
+        return recipe.getCraftingTimeOrDefault();
     }
 
     @Override
