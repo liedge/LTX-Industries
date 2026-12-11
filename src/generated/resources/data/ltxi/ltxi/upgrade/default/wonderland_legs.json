@@ -13,7 +13,8 @@
       "foreground": {
         "type": "sprite",
         "height": 7,
-        "id": "ltxi:blue_ring",
+        "id": "ltxi:ring",
+        "tint": "#0ea5eb",
         "width": 7,
         "x": 8,
         "y": 8

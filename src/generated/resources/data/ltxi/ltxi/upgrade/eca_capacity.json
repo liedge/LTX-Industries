@@ -7,12 +7,13 @@
       "type": "composite",
       "background": {
         "type": "item",
-        "id": "ltxi:large_voltaic_cell"
+        "id": "ltxi:energy_cell_array"
       },
       "foreground": {
         "type": "sprite",
         "height": 9,
-        "id": "ltxi:plus_overlay",
+        "id": "ltxi:plus",
+        "tint": "#8bd1f0",
         "width": 9,
         "x": 6,
         "y": 6

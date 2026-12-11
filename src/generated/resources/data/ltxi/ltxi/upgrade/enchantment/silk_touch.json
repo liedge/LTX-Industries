@@ -13,7 +13,8 @@
       "foreground": {
         "type": "sprite",
         "height": 8,
-        "id": "ltxi:silk_overlay",
+        "id": "ltxi:square_bracket_frame",
+        "tint": "#c761fa",
         "width": 8,
         "x": 7,
         "y": 7

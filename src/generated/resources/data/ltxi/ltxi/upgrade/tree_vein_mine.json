@@ -12,11 +12,12 @@
       },
       "foreground": {
         "type": "sprite",
-        "height": 6,
-        "id": "ltxi:vein_mine_overlay",
+        "height": 7,
+        "id": "ltxi:zigzag_right_arrow",
+        "tint": "#deff70",
         "width": 10,
         "x": 5,
-        "y": 9
+        "y": 8
       }
     },
     "title": {

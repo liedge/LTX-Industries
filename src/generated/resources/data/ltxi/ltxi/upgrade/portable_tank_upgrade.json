@@ -12,7 +12,8 @@
       "foreground": {
         "type": "sprite",
         "height": 9,
-        "id": "ltxi:plus_overlay",
+        "id": "ltxi:plus",
+        "tint": "#9df143",
         "width": 9,
         "x": 6,
         "y": 6

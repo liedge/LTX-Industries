@@ -7,8 +7,9 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import liedge.ltxindustries.LTXIndustries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ExtraCodecs;
 
-public record SpriteIcon(Identifier id, int width, int height, int xPos, int yPos) implements ItemLikeIcon
+public record SpriteIcon(Identifier id, int width, int height, int xPos, int yPos, int tint) implements ItemLikeIcon
 {
     private static final Codec<Integer> DIMS_CODEC = Codec.intRange(1, 16);
     static final Codec<SpriteIcon> INLINE_CODEC = Identifier.CODEC.xmap(SpriteIcon::create, SpriteIcon::id);
@@ -17,7 +18,8 @@ public record SpriteIcon(Identifier id, int width, int height, int xPos, int yPo
             DIMS_CODEC.optionalFieldOf("width", 16).forGetter(SpriteIcon::width),
             DIMS_CODEC.optionalFieldOf("height", 16).forGetter(SpriteIcon::height),
             DIMS_CODEC.optionalFieldOf("x", 0).forGetter(SpriteIcon::xPos),
-            DIMS_CODEC.optionalFieldOf("y", 0).forGetter(SpriteIcon::yPos))
+            DIMS_CODEC.optionalFieldOf("y", 0).forGetter(SpriteIcon::yPos),
+            ExtraCodecs.STRING_RGB_COLOR.optionalFieldOf("tint", -1).forGetter(SpriteIcon::tint))
             .apply(i, SpriteIcon::new))
             .validate(SpriteIcon::validate);
 
@@ -32,14 +34,24 @@ public record SpriteIcon(Identifier id, int width, int height, int xPos, int yPo
         return DataResult.success(icon);
     }
 
-    public static SpriteIcon create(Identifier id, int width, int height, int xPos, int yPos)
+    public static SpriteIcon create(Identifier sprite, int width, int height, int xPos, int yPos, int tint)
     {
-        return new SpriteIcon(id, width, height, xPos, yPos);
+        return new SpriteIcon(sprite, width, height, xPos, yPos, tint);
     }
 
-    public static SpriteIcon create(String path, int width, int height, int xPos, int yPos)
+    public static SpriteIcon create(String sprite, int width, int height, int xPos, int yPos, int tint)
     {
-        return create(LTXIndustries.RESOURCES.id(path), width, height, xPos, yPos);
+        return create(LTXIndustries.RESOURCES.id(sprite), width, height, xPos, yPos, tint);
+    }
+
+    public static SpriteIcon create(Identifier sprite, int width, int height, int xPos, int yPos)
+    {
+        return create(sprite, width, height, xPos, yPos, -1);
+    }
+
+    public static SpriteIcon create(String sprite, int width, int height, int xPos, int yPos)
+    {
+        return create(sprite, width, height, xPos, yPos, -1);
     }
 
     public static SpriteIcon create(Identifier id)
@@ -47,14 +59,14 @@ public record SpriteIcon(Identifier id, int width, int height, int xPos, int yPo
         return create(id, 16, 16, 0, 0);
     }
 
-    public static SpriteIcon create(String path)
+    public static SpriteIcon create(String sprite)
     {
-        return create(path, 16, 16, 0, 0);
+        return create(sprite, 16, 16, 0, 0);
     }
 
     static Either<SpriteIcon, ItemLikeIcon> encodeAutoInline(ItemLikeIcon icon)
     {
-        if (icon instanceof SpriteIcon spriteIcon && spriteIcon.isFullSize())
+        if (icon instanceof SpriteIcon spriteIcon && spriteIcon.isInline())
         {
             return Either.left(spriteIcon);
         }
@@ -70,8 +82,8 @@ public record SpriteIcon(Identifier id, int width, int height, int xPos, int yPo
         return ItemLikeIconType.SPRITE;
     }
 
-    private boolean isFullSize()
+    private boolean isInline()
     {
-        return width == 16 && height == 16 && xPos == 0 && yPos == 0;
+        return width == 16 && height == 16 && xPos == 0 && yPos == 0 && tint == -1;
     }
 }

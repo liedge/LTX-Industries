@@ -54,7 +54,7 @@ public final class ItemLikeIconsRenderer
 
         if (sprite.equals(atlas.missingSprite())) return 0;
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x + icon.xPos(), y + icon.yPos(), icon.width(), icon.height(), -1);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x + icon.xPos(), y + icon.yPos(), icon.width(), icon.height(), icon.tint());
         return 1;
     }
 

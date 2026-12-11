@@ -4,7 +4,19 @@
     "description": {
       "translate": "upgrade.ltxi.omni_grenade_core.desc"
     },
-    "icon": "ltxi:omni_grenade_core",
+    "icon": {
+      "type": "composite",
+      "background": "ltxi:neutral_grenade_core",
+      "foreground": {
+        "type": "sprite",
+        "height": 7,
+        "id": "ltxi:ring",
+        "tint": "#ff00ff",
+        "width": 7,
+        "x": 8,
+        "y": 8
+      }
+    },
     "title": {
       "translate": "upgrade.ltxi.omni_grenade_core"
     }

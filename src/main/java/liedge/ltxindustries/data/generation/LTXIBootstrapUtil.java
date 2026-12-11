@@ -16,61 +16,61 @@ public final class LTXIBootstrapUtil
     private LTXIBootstrapUtil() {}
 
     // Helper UpgradeIcon factories
-    public static ItemLikeIcon bottomRightOverlay(ItemLikeIcon background, String overlayPath, int width, int height)
+    public static ItemLikeIcon bottomRightOverlay(String sprite, int width, int height, int tint)
     {
         int xo = 16 - width - 1;
         int yo = 16 - height - 1;
-        return background.add(SpriteIcon.create(overlayPath, width, height, xo, yo));
-    }
-
-    public static ItemLikeIcon bottomRightOverlay(ItemLikeIcon background, String overlayPath, int squareSize)
-    {
-        return bottomRightOverlay(background, overlayPath, squareSize, squareSize);
-    }
-
-    public static ItemLikeIcon blueRingOverlay(ItemLikeIcon background)
-    {
-        return bottomRightOverlay(background, "blue_ring", 7);
-    }
-
-    public static ItemLikeIcon greenRingOverlay(ItemLikeIcon background)
-    {
-        return bottomRightOverlay(background, "green_ring", 7);
+        return SpriteIcon.create(sprite, width, height, xo, yo, tint);
     }
 
     public static ItemLikeIcon defaultModuleIcon(ItemLike item)
     {
-        return blueRingOverlay(ItemIcon.of(item));
+        return ItemIcon.of(item).add(defaultRing());
+    }
+
+    public static ItemLikeIcon ring(int tint)
+    {
+        return bottomRightOverlay("ring", 7, 7, tint);
+    }
+
+    public static ItemLikeIcon defaultRing()
+    {
+        return ring(0x0ea5eb);
+    }
+
+    public static ItemLikeIcon squareBracketFrame(int tint)
+    {
+        return bottomRightOverlay("square_bracket_frame", 8, 8, tint);
+    }
+
+    public static ItemLikeIcon plusOverlay(int tint)
+    {
+        return bottomRightOverlay("plus", 9, 9, tint);
+    }
+
+    public static ItemLikeIcon rightArrow(int tint)
+    {
+        return bottomRightOverlay("right_arrow", 9, 9, tint);
+    }
+
+    public static ItemLikeIcon upArrow(int tint)
+    {
+        return bottomRightOverlay("up_arrow", 9, 9, tint);
+    }
+
+    public static ItemLikeIcon zigzagRightArrow(int tint)
+    {
+        return bottomRightOverlay("zigzag_right_arrow", 10, 7, tint);
     }
 
     public static ItemLikeIcon luckOverlay(ItemLike item)
     {
-        return bottomRightOverlay(ItemIcon.of(item), "luck_overlay", 7);
-    }
-
-    public static ItemLikeIcon plusOverlay(ItemLikeIcon bg)
-    {
-        return bottomRightOverlay(bg, "plus_overlay", 9);
-    }
-
-    public static ItemLikeIcon greenArrowOverlay(ItemLikeIcon bg)
-    {
-        return bottomRightOverlay(bg, "green_arrow_overlay", 9);
-    }
-
-    public static ItemLikeIcon yellowArrowOverlay(ItemLikeIcon bg)
-    {
-        return bottomRightOverlay(bg, "yellow_arrow_overlay", 9);
+        return ItemIcon.of(item).add(bottomRightOverlay("luck_overlay", 7, 7, -1));
     }
 
     public static ItemLikeIcon redXOverlay(ItemLikeIcon bg)
     {
-        return bottomRightOverlay(bg, "red_x_overlay", 9);
-    }
-
-    public static ItemLikeIcon veinMineOverlay(ItemLikeIcon bg)
-    {
-        return bottomRightOverlay(bg, "vein_mine_overlay", 10, 6);
+        return bg.add(bottomRightOverlay("red_x_overlay", 9, 9, -1));
     }
 
     // Upgrade tooltips

@@ -2,7 +2,6 @@ package liedge.ltxindustries.registry.bootstrap;
 
 import liedge.ltxindustries.LTXIConstants;
 import liedge.ltxindustries.LTXIndustries;
-import liedge.ltxindustries.data.generation.LTXIBootstrapUtil;
 import liedge.ltxindustries.lib.icon.ItemIcon;
 import liedge.ltxindustries.lib.icon.SpriteIcon;
 import liedge.ltxindustries.recipe.RecipeMode;
@@ -13,6 +12,8 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 
+import static liedge.ltxindustries.data.generation.LTXIBootstrapUtil.defaultRing;
+import static liedge.ltxindustries.data.generation.LTXIBootstrapUtil.ring;
 import static liedge.ltxindustries.recipe.RecipeMode.builder;
 
 public final class LTXIRecipeModes
@@ -60,10 +61,10 @@ public final class LTXIRecipeModes
         builder(UNSHIELDED_SMELTING).icon(ItemIcon.of(LTXIItems.SLATESTEEL_INGOT)).register(context);
         builder(INERT_SMELTING).icon(SpriteIcon.create("gas_smelting")).styledName(0x8f73f6).register(context);
 
-        builder(AMBIENT_FLUIDS).icon(LTXIBootstrapUtil.blueRingOverlay(ItemIcon.of(Items.WATER_BUCKET))).register(context);
-        builder(AMBIENT_GASES).icon(LTXIBootstrapUtil.blueRingOverlay(ItemIcon.of(LTXIItems.ARGON_BUCKET))).register(context);
-        builder(LOCALIZED_FLUIDS).icon(LTXIBootstrapUtil.greenRingOverlay(ItemIcon.of(Items.WATER_BUCKET))).styledName(ChatFormatting.YELLOW).register(context);
-        builder(LOCALIZED_GASES).icon(LTXIBootstrapUtil.greenRingOverlay(ItemIcon.of(LTXIItems.ARGON_BUCKET))).styledName(ChatFormatting.YELLOW).register(context);
+        builder(AMBIENT_FLUIDS).icon(ItemIcon.of(Items.WATER_BUCKET).add(defaultRing())).register(context);
+        builder(AMBIENT_GASES).icon(ItemIcon.of(LTXIItems.ARGON_BUCKET).add(defaultRing())).register(context);
+        builder(LOCALIZED_FLUIDS).icon(ItemIcon.of(Items.WATER_BUCKET).add(ring(0xdeff70))).styledName(ChatFormatting.YELLOW).register(context);
+        builder(LOCALIZED_GASES).icon(ItemIcon.of(LTXIItems.ARGON_BUCKET).add(ring(0xdeff70))).styledName(ChatFormatting.YELLOW).register(context);
 
         builder(GS_FARMING).icon(ItemIcon.of(Items.WHEAT)).register(context);
         builder(GS_WOODS).icon(ItemIcon.of(Items.OAK_LOG)).register(context);

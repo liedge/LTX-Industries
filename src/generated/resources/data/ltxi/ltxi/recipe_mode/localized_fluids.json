@@ -8,7 +8,8 @@
     "foreground": {
       "type": "sprite",
       "height": 7,
-      "id": "ltxi:green_ring",
+      "id": "ltxi:ring",
+      "tint": "#deff70",
       "width": 7,
       "x": 8,
       "y": 8

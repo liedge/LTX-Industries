@@ -282,7 +282,7 @@ public final class LTXIUpgrades
                         EntityAttributeValue.baseValue(LootContext.EntityTarget.THIS, Attributes.ARMOR),
                         CompareOperation.LESS_THAN_OR_EQUALS))
                 .tooltip(key -> TranslatableTooltip.create(key, ValueComponent.of(ConstantDouble.of(0.2d), ValueFormat.SIGNED_PERCENTAGE, ValueSentiment.POSITIVE)))
-                .effectIcon(blueRingOverlay(SpriteIcon.create("razor")))
+                .effectIcon(SpriteIcon.create("razor").add(defaultRing()))
                 .category("default/tool")
                 .register(context);
 
@@ -386,7 +386,7 @@ public final class LTXIUpgrades
                 .setMaxRank(4)
                 .withEffect(ENERGY_CAPACITY, ValueOperation.of(equipmentEnergyAmt, MathOperation.MULTIPLY))
                 .tooltip(energyCapacityTooltip(equipmentEnergyAmt, ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE))
-                .effectIcon(plusOverlay(ItemIcon.of(LTXIItems.LARGE_VOLTAIC_CELL)))
+                .effectIcon(ItemIcon.of(LTXIItems.MEDIUM_VOLTAIC_CELL).add(plusOverlay(REM_BLUE)))
                 .category("equipment")
                 .register(context);
 
@@ -397,7 +397,7 @@ public final class LTXIUpgrades
                 .setMaxRank(5)
                 .withEffect(ENCHANTMENT_LEVELS, AddEnchantmentLevels.rankLinear(enchantments.getOrThrow(Enchantments.LURE)))
                 .withEffect(ENCHANTMENT_LEVELS, AddEnchantmentLevels.rankLinear(enchantments.getOrThrow(Enchantments.LUCK_OF_THE_SEA)))
-                .effectIcon(plusOverlay(ItemIcon.of(LTXIItems.EPSILON_FISHING_ROD)))
+                .effectIcon(ItemIcon.of(LTXIItems.EPSILON_FISHING_ROD).add(plusOverlay(LIME_GREEN)))
                 .category("tools")
                 .register(context);
         Upgrade.builder(EPSILON_OMNI_DRILL)
@@ -411,7 +411,7 @@ public final class LTXIUpgrades
                 .forEquipment(LTXIItems.EPSILON_AXE)
                 .withEffect(VEIN_MINE, VeinMine.create(BlockPredicate.Builder.block().of(blocks, BlockTags.LOGS), BlockPredicate.Builder.block().of(blocks, BlockTags.LEAVES), VeinMine.MAX_BLOCK_LIMIT, 0f))
                 .simpleTooltip()
-                .effectIcon(veinMineOverlay(ItemIcon.of(Items.OAK_LOG)))
+                .effectIcon(ItemIcon.of(Items.OAK_LOG).add(zigzagRightArrow(0xdeff70)))
                 .category("tools")
                 .register(context);
         Upgrade.builder(ORE_VEIN_MINE)
@@ -419,7 +419,7 @@ public final class LTXIUpgrades
                 .forEquipment(LTXIItems.EPSILON_DRILL)
                 .withEffect(VEIN_MINE, VeinMine.create(BlockPredicate.Builder.block().of(blocks, Tags.Blocks.ORES), 64, 0.25f))
                 .tooltip(key -> TranslatableTooltip.create(key, energyActionsTooltip(ConstantDouble.of(0.25d))))
-                .effectIcon(veinMineOverlay(ItemIcon.of(Items.GOLD_ORE)))
+                .effectIcon(ItemIcon.of(Items.GOLD_ORE).add(zigzagRightArrow(0xdeff70)))
                 .category("tools")
                 .register(context);
         Upgrade.builder(TOOL_VIBRATION_CANCEL)
@@ -441,7 +441,7 @@ public final class LTXIUpgrades
                 .setMaxRank(2)
                 .withEffect(WEAPON_RANGE, ValueOperation.of(LinearDouble.linearIncrement(0.5d), MathOperation.ADD))
                 .tooltip(TranslatableTooltip.create(LTXILangKeys.PROJECTILE_SPEED_UPGRADE, ValueComponent.of(LinearDouble.linearIncrement(0.5d), ValueFormat.SIGNED_FLAT_NUMBER, ValueSentiment.POSITIVE)))
-                .effectIcon(yellowArrowOverlay(SpriteIcon.create("orb_grenade")))
+                .effectIcon(SpriteIcon.create("neutral_grenade_core").add(rightArrow(0xdeff70)))
                 .register(context);
         Upgrade.builder(WEAPON_VIBRATION_CANCEL)
                 .forEquipment(projectileWeapons)
@@ -490,7 +490,7 @@ public final class LTXIUpgrades
                 .createDefaultTitle(ChatFormatting.AQUA)
                 .forEquipment(LTXIItems.WONDERLAND_HEAD)
                 .withSpecialEffect(CAPTURE_MOB_EXPERIENCE, CaptureLoot.mobExperience())
-                .effectIcon(veinMineOverlay(SpriteIcon.create("xp_orb")))
+                .effectIcon(SpriteIcon.create("xp_orb").add(zigzagRightArrow(0xff00ff)))
                 .category("armor")
                 .register(context);
         Upgrade.builder(BREATHING_UNIT)
@@ -505,7 +505,7 @@ public final class LTXIUpgrades
                 .withConditionalEffect(EQUIPMENT_TICK, ApplyMobEffect.applyPassiveEffect(MobEffects.SATURATION, ConstantDouble.of(200), ConstantDouble.of(0)),
                         LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, EntityPredicate.Builder.entity().periodicTick(60)))
                 .withEffect(MOB_EFFECT_IMMUNITY, MobEffectImmunity.immuneTo(MobEffects.HUNGER, ConstantDouble.of(0)))
-                .effectIcon(greenArrowOverlay(ItemIcon.of(Items.COOKED_BEEF)))
+                .effectIcon(ItemIcon.of(Items.PUMPKIN_PIE).add(upArrow(LIME_GREEN)))
                 .category("armor")
                 .register(context);
         Upgrade.builder(CREATIVE_FLIGHT)
@@ -521,7 +521,7 @@ public final class LTXIUpgrades
                 .forEquipment(miningTools)
                 .exclusiveWith(holders, MINING_DROPS_MODIFIERS)
                 .withEffect(ENCHANTMENT_LEVELS, AddEnchantmentLevels.fixed(enchantments.getOrThrow(Enchantments.SILK_TOUCH), 1))
-                .effectIcon(bottomRightOverlay(ItemIcon.of(LTXIItems.EPSILON_DRILL), "silk_overlay", 8))
+                .effectIcon(ItemIcon.of(LTXIItems.EPSILON_DRILL).add(squareBracketFrame(0xc761fa)))
                 .category("enchants")
                 .register(context);
         LevelBasedValue luckLevels = LevelBasedValue.lookup(List.of(1f, 2f, 3f, 5f, 7f), LevelBasedValue.constant(0f));
@@ -589,6 +589,7 @@ public final class LTXIUpgrades
                 .withEffect(GRENADE_UNLOCK, GrenadeType.ACID)
                 .withEffect(GRENADE_UNLOCK, GrenadeType.GLOOM_GAS)
                 .effectIcon(SpriteIcon.create("omni_grenade_core"))
+                .effectIcon(SpriteIcon.create("neutral_grenade_core").add(ring(0xff00ff)))
                 .category("shells/0")
                 .register(context);
     }
@@ -606,7 +607,7 @@ public final class LTXIUpgrades
                 .tooltip(energyCapacityTooltip(ecaScaling, ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE))
                 .tooltip(energyTransferTooltip(ecaScaling, ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE))
                 .setMaxRank(5)
-                .effectIcon(plusOverlay(ItemIcon.of(LTXIItems.LARGE_VOLTAIC_CELL)))
+                .effectIcon(ItemIcon.of(LTXIItems.ENERGY_CELL_ARRAY).add(plusOverlay(REM_BLUE)))
                 .register(context);
 
         ContextlessValue tankScaling = ExponentialDouble.of(2, LinearDouble.oneIncrement(2));
@@ -615,7 +616,7 @@ public final class LTXIUpgrades
                 .withEffect(FLUID_CAPACITY, ValueOperation.of(tankScaling, MathOperation.MULTIPLY))
                 .tooltip(fluidCapacityTooltip(tankScaling, ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE))
                 .setMaxRank(5)
-                .effectIcon(plusOverlay(ItemIcon.of(LTXIItems.PORTABLE_TANK)))
+                .effectIcon(ItemIcon.of(LTXIItems.PORTABLE_TANK).add(plusOverlay(LIME_GREEN)))
                 .register(context);
 
         ContextlessValue sptEnergyStorage = LinearDouble.oneIncrement(1);
@@ -674,7 +675,7 @@ public final class LTXIUpgrades
                 .tooltip(energyGenerationTooltip(turbineGen, ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE))
                 .tooltip(energyCapacityTooltip(turbineCap, ValueFormat.SIGNED_PERCENTAGE, ValueSentiment.POSITIVE))
                 .setMaxRank(4)
-                .effectIcon(blueRingOverlay(ItemIcon.of(LTXIBlocks.GAS_TURBINE)))
+                .effectIcon(defaultModuleIcon(LTXIBlocks.GAS_TURBINE))
                 .register(context);
 
         ContextlessValue geoSynthParallel = ExponentialDouble.of(2, LinearDouble.oneIncrement(4));
@@ -685,7 +686,7 @@ public final class LTXIUpgrades
                 .withEffect(PARALLEL_OPERATIONS, ValueOperation.of(geoSynthParallel, MathOperation.REPLACE))
                 .tooltip(parallelOpsTooltip(geoSynthParallel, ValueFormat.FLAT_NUMBER, ValueSentiment.POSITIVE))
                 .setMaxRank(3)
-                .effectIcon(plusOverlay(ItemIcon.of(LTXIBlocks.GEO_SYNTHESIZER)))
+                .effectIcon(ItemIcon.of(LTXIBlocks.GEO_SYNTHESIZER).add(plusOverlay(0x708ce1)))
                 .category("machine_unique")
                 .register(context);
     }
