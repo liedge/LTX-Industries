@@ -2,6 +2,7 @@ package liedge.ltxindustries.blockentity;
 
 import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.blockentity.LimaBlockEntityType;
+import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.limacore.transfer.LimaTransferUtil;
 import liedge.limacore.transfer.item.LimaBlockEntityItems;
 import liedge.ltxindustries.blockentity.template.BaseRecipeMachineBlockEntity;
@@ -23,6 +24,8 @@ public abstract class CookingBlockEntity<R extends AbstractCookingRecipe> extend
         super(type, recipeType, pos, state, 1, 1, 0, 0);
     }
 
+    protected abstract double getBaseDurationMultiplier();
+
     @Override
     protected SingleRecipeInput getRecipeInput(Level level)
     {
@@ -35,9 +38,12 @@ public abstract class CookingBlockEntity<R extends AbstractCookingRecipe> extend
     }
 
     @Override
-    protected int getBaseRecipeCraftingTime(R recipe)
+    protected final int getBaseRecipeCraftingTime(R recipe)
     {
-        return recipe.cookingTime();
+        int time = recipe.cookingTime();
+        double mul = getBaseDurationMultiplier();
+
+        return mul == 1 ? time : LimaCoreMath.roundInt(time * mul);
     }
 
     @Override
@@ -90,5 +96,4 @@ public abstract class CookingBlockEntity<R extends AbstractCookingRecipe> extend
             consumeIngredients(input, recipe, level);
         }
     }
-
 }

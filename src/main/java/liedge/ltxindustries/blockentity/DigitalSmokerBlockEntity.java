@@ -15,6 +15,12 @@ public class DigitalSmokerBlockEntity extends CookingBlockEntity<SmokingRecipe>
     }
 
     @Override
+    protected double getBaseDurationMultiplier()
+    {
+        return LTXIMachinesConfig.DIGITAL_SMOKER_TIME_MODIFIER.getAsDouble();
+    }
+
+    @Override
     public int getBaseEnergyCapacity()
     {
         return LTXIMachinesConfig.DIGITAL_SMOKER_ENERGY_CAPACITY.getAsInt();

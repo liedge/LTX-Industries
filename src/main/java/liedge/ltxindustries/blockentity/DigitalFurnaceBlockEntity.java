@@ -15,6 +15,12 @@ public class DigitalFurnaceBlockEntity extends CookingBlockEntity<SmeltingRecipe
     }
 
     @Override
+    protected double getBaseDurationMultiplier()
+    {
+        return LTXIMachinesConfig.DIGITAL_FURNACE_TIME_MODIFIER.getAsDouble();
+    }
+
+    @Override
     public int getBaseEnergyCapacity()
     {
         return LTXIMachinesConfig.DIGITAL_FURNACE_ENERGY_CAPACITY.getAsInt();

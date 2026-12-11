@@ -14,12 +14,15 @@ public final class LTXIMachinesConfig
 
     public static final ModConfigSpec.IntValue DIGITAL_FURNACE_ENERGY_CAPACITY;
     public static final ModConfigSpec.IntValue DIGITAL_FURNACE_ENERGY_USAGE;
+    public static final ModConfigSpec.DoubleValue DIGITAL_FURNACE_TIME_MODIFIER;
 
     public static final ModConfigSpec.IntValue DIGITAL_SMOKER_ENERGY_CAPACITY;
     public static final ModConfigSpec.IntValue DIGITAL_SMOKER_ENERGY_USAGE;
+    public static final ModConfigSpec.DoubleValue DIGITAL_SMOKER_TIME_MODIFIER;
 
     public static final ModConfigSpec.IntValue DIGITAL_BLAST_FURNACE_ENERGY_CAPACITY;
     public static final ModConfigSpec.IntValue DIGITAL_BLAST_FURNACE_ENERGY_USAGE;
+    public static final ModConfigSpec.DoubleValue DIGITAL_BLAST_FURNACE_TIME_MODIFIER;
 
     public static final ModConfigSpec.IntValue GRINDER_ENERGY_CAPACITY;
     public static final ModConfigSpec.IntValue GRINDER_ENERGY_USAGE;
@@ -115,6 +118,14 @@ public final class LTXIMachinesConfig
         return ConfigUtil.getIntValueOrZero(MACHINES_CONFIG_SPEC, ECA_BASE_TRANSFER_RATE);
     }
 
+    private static ModConfigSpec.DoubleValue vanillaTimeMod(ModConfigSpec.Builder builder, double defaultValue)
+    {
+        return builder.worldRestart()
+                .comment("Base duration multiplier applied to vanilla duration for use in LTXI machines. Values are rounded naturally.")
+                .comment("For example, 0.7 will make 200-tick duration vanilla recipes take 140 ticks in LTXI machines.")
+                .defineInRange("default_time_modifier", defaultValue, 0d, 1d);
+    }
+
     static
     {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -131,16 +142,19 @@ public final class LTXIMachinesConfig
         builder.comment("Digital Furnace").push("digital_furnace");
         DIGITAL_FURNACE_ENERGY_CAPACITY = ConfigUtil.energyCapacity(builder, 100_000);
         DIGITAL_FURNACE_ENERGY_USAGE = ConfigUtil.energyUsagePerTick(builder, 25);
+        DIGITAL_FURNACE_TIME_MODIFIER = vanillaTimeMod(builder, 0.7d);
         builder.pop();
 
         builder.comment("Digital Smoker").push("digital_smoker");
         DIGITAL_SMOKER_ENERGY_CAPACITY = ConfigUtil.energyCapacity(builder, 100_000);
         DIGITAL_SMOKER_ENERGY_USAGE = ConfigUtil.energyUsagePerTick(builder, 10);
+        DIGITAL_SMOKER_TIME_MODIFIER = vanillaTimeMod(builder, 0.7d);
         builder.pop();
 
         builder.comment("Digital Blast Furnace").push("digital_blast_furnace");
         DIGITAL_BLAST_FURNACE_ENERGY_CAPACITY = ConfigUtil.energyCapacity(builder, 100_000);
         DIGITAL_BLAST_FURNACE_ENERGY_USAGE = ConfigUtil.energyUsagePerTick(builder, 15);
+        DIGITAL_BLAST_FURNACE_TIME_MODIFIER = vanillaTimeMod(builder, 0.7d);
         builder.pop();
 
         builder.comment("Grinder").push("grinder");

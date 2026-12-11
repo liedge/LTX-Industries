@@ -6,9 +6,11 @@ import guideme.color.ColorValue;
 import guideme.color.ConstantColor;
 import guideme.color.SymbolicColorResolver;
 import guideme.compiler.tags.BlockTagCompiler;
+import guideme.compiler.tags.FlowTagCompiler;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import liedge.ltxindustries.LTXIConstants;
 import liedge.ltxindustries.LTXIndustries;
+import liedge.ltxindustries.util.config.LTXIMachinesConfig;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.fml.ModList;
@@ -33,6 +35,7 @@ public final class GuideMEIntegration
                             .add("shield", LTXIConstants.BUBBLE_SHIELD_BLUE)
                             .build())
                     .extension(BlockTagCompiler.EXTENSION_POINT, new UpgradeEntryCompiler())
+                    .extension(FlowTagCompiler.EXTENSION_POINT, new ConfigValueCompiler("MachineConfig", () -> LTXIMachinesConfig.MACHINES_CONFIG_SPEC))
                     .build();
         }
     }

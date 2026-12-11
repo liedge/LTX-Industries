@@ -19,11 +19,23 @@ item_ids:
 </Row>
 
 ## About
+
 The Digital Cooking Machine trio consists of the **Digital Furnace**, **Digital Smoker**, and **Digital Blast Furnace**.
-As you might guess from their names, they are [upgradeable](../../fundamentals/upgrade_system.md) LTX machine variants
+As you might guess from their names, they are [upgradeable](../../fundamentals/upgrade_system.md) LTXI machine variants
 of the base game's cooking blocks.
 
 ## Recipe Spec
-- Base crafting time: Varies. Uses Vanilla recipe cook times.
+
 - Inputs: 1 item
 - Outputs: 1 item
+
+## Time Multipliers
+
+Depending on configs, LTXI machines cook faster than vanilla by a given multiplier. For example: If a machine cooks recipes
+at 70% baseline, 200 tick/10 second recipes (the standard Furnace time) cook in only 140 ticks/7 seconds.
+
+- Digital Furnace: <MachineConfig key="digital_furnace.default_time_modifier" format="percentage" />
+- Digital Smoker: <MachineConfig key="digital_smoker.default_time_modifier" format="percentage" />
+- Digital Blast Furnace: <MachineConfig key="digital_blast_furnace.default_time_modifier" format="percentage" />
+
+> A 100% config value means the machine isn't any faster than vanilla :(
