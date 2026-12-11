@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class AirScrubberBlockEntity extends LTXIRecipeMachineBlockEntity<AirScrubbingRecipe>
 {
@@ -21,6 +22,12 @@ public class AirScrubberBlockEntity extends LTXIRecipeMachineBlockEntity<AirScru
     public AirScrubberBlockEntity(BlockPos pos, BlockState state)
     {
         super(LTXIBlockEntities.ATMOSPHERIC_SCRUBBER.get(), LTXIRecipeTypes.AIR_SCRUBBING.get(), pos, state, 0, 2, 0, 4);
+    }
+
+    @Override
+    public void onBlockStateUpdated(BlockPos pos, BlockState oldState, BlockState newState)
+    {
+        if (oldState.getValue(BlockStateProperties.WATERLOGGED) != newState.getValue(BlockStateProperties.WATERLOGGED)) reCheckRecipe();
     }
 
     @Override
