@@ -165,6 +165,7 @@ public class LTXIndustriesClient
             event.register(LTXIMenus.LIGHT_COLORS_CONFIG.get(), LightColorsScreen::new);
             event.register(LTXIMenus.ATMOSPHERIC_SCRUBBER.get(), RecipeLayoutScreen::new);
             event.register(LTXIMenus.DIGITAL_GARDEN.get(), RecipeLayoutScreen::new);
+            event.register(LTXIMenus.ELECTROKINETIC_MINER.get(), ElectroMinerScreen::new);
             event.register(LTXIMenus.PORTABLE_GENERATOR.get(), PortableGeneratorScreen::new);
             event.register(LTXIMenus.SOLAR_PANEL.get(), SolarPanelScreen::new);
             event.register(LTXIMenus.GAS_TURBINE.get(), GasTurbineScreen::new);
@@ -227,6 +228,7 @@ public class LTXIndustriesClient
             event.registerBlockEntityRenderer(LTXIBlockEntities.UPGRADE_STATION.get(), UpgradeStationRenderer::new);
             event.registerBlockEntityRenderer(LTXIBlockEntities.ATMOSPHERIC_SCRUBBER.get(), AirScrubberRenderer::new);
             event.registerBlockEntityRenderer(LTXIBlockEntities.DIGITAL_GARDEN.get(), DigitalGardenRenderer::new);
+            event.registerBlockEntityRenderer(LTXIBlockEntities.ELECTROKINETIC_MINER.get(), ElectroMinerRenderer::new);
             event.registerBlockEntityRenderer(LTXIBlockEntities.GAS_TURBINE.get(), GasTurbineRenderer::new);
             event.registerBlockEntityRenderer(LTXIBlockEntities.ARC_TURRET.get(), ArcTurretRenderer::new);
             event.registerBlockEntityRenderer(LTXIBlockEntities.ROCKET_TURRET.get(), RocketTurretRenderer::new);

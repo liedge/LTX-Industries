@@ -46,6 +46,7 @@ class BlockTagsGen extends LimaTagsProvider.RegistryTags<Block>
                 AUTO_FABRICATOR,
                 ATMOSPHERIC_SCRUBBER,
                 DIGITAL_GARDEN,
+                ELECTROKINETIC_MINER,
                 PORTABLE_GENERATOR,
                 SOLAR_PANEL,
                 GAS_TURBINE,

@@ -72,6 +72,10 @@ public final class LTXIMachinesConfig
     public static final ModConfigSpec.IntValue DIGITAL_GARDEN_ENERGY_USAGE;
     public static final ModConfigSpec.IntValue DIGITAL_GARDEN_DEFAULT_TIME;
 
+    public static final ModConfigSpec.IntValue ELECTROKINETIC_MINER_ENERGY_CAPACITY;
+    public static final ModConfigSpec.IntValue ELECTROKINETIC_MINER_ENERGY_USAGE;
+    public static final ModConfigSpec.IntValue ELECTROKINETIC_MINER_TPO;
+
     public static final ModConfigSpec.IntValue FABRICATOR_ENERGY_CAPACITY;
     public static final ModConfigSpec.IntValue FABRICATOR_ENERGY_USAGE;
     public static final ModConfigSpec.BooleanValue FABRICATOR_AE2_AUTO_RECONFIGURE_IO;
@@ -227,6 +231,12 @@ public final class LTXIMachinesConfig
         DIGITAL_GARDEN_ENERGY_CAPACITY = ConfigUtil.energyCapacity(builder, 250_000);
         DIGITAL_GARDEN_ENERGY_USAGE = ConfigUtil.energyUsagePerTick(builder, 80);
         DIGITAL_GARDEN_DEFAULT_TIME = ConfigUtil.baseRecipeTicks(builder, 400);
+        builder.pop();
+
+        builder.comment("Electrokinetic Excavation Unit").push("electrokinetic_miner");
+        ELECTROKINETIC_MINER_ENERGY_CAPACITY = ConfigUtil.energyCapacity(builder, 500_000);
+        ELECTROKINETIC_MINER_ENERGY_USAGE = ConfigUtil.energyUsagePerTick(builder, 80);
+        ELECTROKINETIC_MINER_TPO = builder.comment("Ticks required for a machine cycle/operation").worldRestart().defineInRange("ticks_per_operation", 400, 1, Integer.MAX_VALUE);
         builder.pop();
 
         builder.comment("Fabricator and Auto Fabricator").push("fabricators");

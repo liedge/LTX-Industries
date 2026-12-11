@@ -115,6 +115,8 @@ class ModelsGen extends ModelProvider
                 RAW_OLIVINE,
                 RAW_FLUORITE,
                 RAW_NIOBIUM,
+                RAW_TUNGSTITE,
+                RAW_RHENIITE,
                 // Ingots
                 TITANIUM_INGOT,
                 SILVER_INGOT,
@@ -378,6 +380,7 @@ class ModelsGen extends ModelProvider
         createIdentityMachine(models, LTXIBlocks.AUTO_FABRICATOR);
         createCompositeBinaryMachine(models, LTXIBlocks.ATMOSPHERIC_SCRUBBER, List.of(Parts.EMISSIVE_ACTIVE, Parts.IMPELLER), List.of(Parts.IMPELLER), List.of(Parts.EMISSIVE_ACTIVE));
         createCompositeBinaryMachine(models, LTXIBlocks.DIGITAL_GARDEN, List.of(Parts.EMISSIVE_ACTIVE, "water"), List.of(), List.of(Parts.EMISSIVE_ACTIVE, "water"));
+        createCompositeBinaryMachine(models, LTXIBlocks.ELECTROKINETIC_MINER, List.of(Parts.EMISSIVE_ACTIVE), List.of(), List.of(Parts.EMISSIVE_ACTIVE));
         createCompositeBinaryMachine(models, LTXIBlocks.PORTABLE_GENERATOR, List.of(Parts.EMISSIVE_ACTIVE), List.of(), List.of(Parts.EMISSIVE_ACTIVE));
         createCompositeBinaryMachine(models, LTXIBlocks.SOLAR_PANEL, List.of(Parts.EMISSIVE_ACTIVE), List.of(), List.of(Parts.EMISSIVE_ACTIVE));
         Transformation turbineTransform = new Transformation(new Vector3f(-1, 0, 1), Axis.YP.rotationDegrees(-90f), null, null);

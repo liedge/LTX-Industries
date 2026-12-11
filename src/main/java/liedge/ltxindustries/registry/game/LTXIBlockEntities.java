@@ -73,10 +73,16 @@ public final class LTXIBlockEntities
                 ATMOSPHERIC_SCRUBBER,
                 DIGITAL_GARDEN));
 
+        // Items only
+        registerItemCap(event, ELECTROKINETIC_MINER);
+        registerItemIOCap(event, ELECTROKINETIC_MINER);
+
         // Energy only
+        registerEnergyCap(event, ELECTROKINETIC_MINER);
+        registerEnergyIOCap(event, ELECTROKINETIC_MINER);
         registerEnergyCap(event, SOLAR_PANEL);
         registerEnergyCap(event, GAS_TURBINE);
-        event.registerBlockEntity(LimaCoreCapabilities.IO_ENERGY, GAS_TURBINE.get(), EnergyHolderBlockEntity::createExternalEnergy);
+        registerEnergyIOCap(event, GAS_TURBINE);
 
         // Fluids only
         registerFluidCap(event, PORTABLE_TANK);
@@ -118,9 +124,19 @@ public final class LTXIBlockEntities
         event.registerBlockEntity(Capabilities.Item.BLOCK, holder.get(), ItemHolderBlockEntity::createAutoExternalItems);
     }
 
+    private static void registerItemIOCap(RegisterCapabilitiesEvent event, Supplier<? extends BlockEntityType<? extends ItemHolderBlockEntity>> holder)
+    {
+        event.registerBlockEntity(LimaCoreCapabilities.IO_ITEMS, holder.get(), ItemHolderBlockEntity::createExternalItems);
+    }
+
     private static void registerEnergyCap(RegisterCapabilitiesEvent event, Supplier<? extends BlockEntityType<? extends EnergyHolderBlockEntity>> holder)
     {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, holder.get(), EnergyHolderBlockEntity::createAutoExternalEnergy);
+    }
+
+    private static void registerEnergyIOCap(RegisterCapabilitiesEvent event, Supplier<? extends BlockEntityType<? extends EnergyHolderBlockEntity>> holder)
+    {
+        event.registerBlockEntity(LimaCoreCapabilities.IO_ENERGY, holder.get(), EnergyHolderBlockEntity::createExternalEnergy);
     }
 
     private static void registerFluidCap(RegisterCapabilitiesEvent event, Supplier<? extends BlockEntityType<? extends FluidHolderBlockEntity>> holder)
@@ -212,6 +228,8 @@ public final class LTXIBlockEntities
     public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<AirScrubberBlockEntity>> ATMOSPHERIC_SCRUBBER = registerItemEnergyFluidMachine(LTXIIdentifiers.ID_ATMOSPHERIC_SCRUBBER, AirScrubberBlockEntity::new, OUTPUT_ONLY_PUSH, INPUT_ONLY_NO_PULL, OUTPUT_ONLY_PUSH,
             builder -> builder.withBlock(LTXIBlocks.ATMOSPHERIC_SCRUBBER).hasMenu(LTXIMenus.ATMOSPHERIC_SCRUBBER));
     public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<DigitalGardenBlockEntity>> DIGITAL_GARDEN = registerItemEnergyFluidMachine(LTXIIdentifiers.ID_DIGITAL_GARDEN, DigitalGardenBlockEntity::new, DOUBLE_BLOCK_STANDARD_PUSH_ONLY, DOUBLE_BLOCK_INPUT_NO_PULL, DOUBLE_BLOCK_INPUT_PULL, builder -> builder.withBlock(LTXIBlocks.DIGITAL_GARDEN).hasMenu(LTXIMenus.DIGITAL_GARDEN));
+    public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<ElectroMinerBlockEntity>> ELECTROKINETIC_MINER = register(LTXIIdentifiers.ID_ELECTROKINETIC_MINER, ElectroMinerBlockEntity::new, builder -> builder
+            .withBlock(LTXIBlocks.ELECTROKINETIC_MINER).hasMenu(LTXIMenus.ELECTROKINETIC_MINER));
 
     public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<PortableGeneratorBlockEntity>> PORTABLE_GENERATOR = registerItemEnergyMachine(LTXIIdentifiers.ID_PORTABLE_GENERATOR, PortableGeneratorBlockEntity::new, INPUT_ONLY_NO_PULL, OUTPUT_ONLY_AUTO_PUSH, builder -> builder
             .withBlock(LTXIBlocks.PORTABLE_GENERATOR).hasMenu(LTXIMenus.PORTABLE_GENERATOR));

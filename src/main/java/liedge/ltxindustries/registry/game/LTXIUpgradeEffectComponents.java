@@ -1,16 +1,21 @@
 package liedge.ltxindustries.registry.game;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.Pair;
 import liedge.limacore.util.LimaLootUtil;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.lib.upgrades.UpgradeContexts;
 import liedge.ltxindustries.lib.upgrades.effect.*;
 import liedge.ltxindustries.lib.upgrades.effect.entity.EntityUpgradeEffect;
+import liedge.ltxindustries.lib.upgrades.value.ContextlessValue;
 import liedge.ltxindustries.lib.weapons.GrenadeType;
 import liedge.ltxindustries.lib.weapons.WeaponReloadSource;
 import liedge.ltxindustries.registry.LTXIRegistries;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.damagesource.DamageType;
@@ -18,12 +23,13 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
 
 public final class LTXIUpgradeEffectComponents
 {
-    private static final DeferredRegister COMPONENTS = new DeferredRegister();
+    private static final Register COMPONENTS = new Register();
 
     private LTXIUpgradeEffectComponents() {}
 
@@ -75,16 +81,16 @@ public final class LTXIUpgradeEffectComponents
 
     //#region Machine effects
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ValueOperation>>> ENERGY_GENERATION = COMPONENTS.registerValue("energy_generation");
-
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<MinimumMachineSpeed>> MINIMUM_MACHINE_SPEED = COMPONENTS.register("minimum_speed", () -> UpgradeDataComponentType.create(MinimumMachineSpeed.CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ValueOperation>>> TICKS_PER_OPERATION = COMPONENTS.registerValue("ticks_per_operation");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ValueOperation>>> PARALLEL_OPERATIONS = COMPONENTS.registerValue("parallel_operations");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UnlockRecipeMode>> UNLOCK_RECIPE_MODE = COMPONENTS.register("unlock_recipe_mode", () -> UpgradeDataComponentType.create(UnlockRecipeMode.CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<Pair<String, ContextlessValue>>>> MINING_WEIGHTS = COMPONENTS.registerMiningWeights();
     //#endregion
 
-    private static class DeferredRegister extends net.neoforged.neoforge.registries.DeferredRegister.DataComponents
+    private static class Register extends DeferredRegister<DataComponentType<?>>
     {
-        private DeferredRegister()
+        private Register()
         {
             super(LTXIRegistries.Keys.UPGRADE_COMPONENT_TYPES, LTXIndustries.MODID);
         }
@@ -107,6 +113,16 @@ public final class LTXIUpgradeEffectComponents
         public DeferredHolder<DataComponentType<?>, DataComponentType<List<TargetableEffect<EntityUpgradeEffect>>>> registerTargetableEntity(String name, ContextKeySet params)
         {
             return register(name, () -> UpgradeDataComponentType.customTargetable(EntityUpgradeEffect.DIRECT_CODEC, params));
+        }
+
+        public DeferredHolder<DataComponentType<?>, DataComponentType<List<Pair<String, ContextlessValue>>>> registerMiningWeights()
+        {
+            Codec<Pair<String, ContextlessValue>> codec = RecordCodecBuilder.create(i -> i.group(
+                    ExtraCodecs.NON_EMPTY_STRING.fieldOf("group").forGetter(Pair::left),
+                    ContextlessValue.CODEC.fieldOf("weight").forGetter(Pair::second))
+                    .apply(i, Pair::of));
+
+            return register("mining_weights", () -> UpgradeDataComponentType.customList(codec));
         }
     }
 }

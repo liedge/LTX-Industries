@@ -126,9 +126,9 @@
         {
           "condition": "minecraft:random_chance_with_enchanted_bonus",
           "enchanted_chance": {
-            "type": "limacore:ranged_lookup",
+            "type": "limacore:dispatch",
             "default_below": 0.0,
-            "level_offset": 3,
+            "start_level": 4,
             "values": [
               0.5,
               1.0

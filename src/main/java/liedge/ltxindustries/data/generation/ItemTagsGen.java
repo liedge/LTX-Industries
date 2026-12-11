@@ -62,6 +62,8 @@ class ItemTagsGen extends LimaTagsProvider.ItemTags
         buildTag(RAW_OLIVINE_MATERIALS).add(RAW_OLIVINE).copyTo(RAW_MATERIALS);
         buildTag(RAW_FLUORITE_MATERIALS).add(RAW_FLUORITE).copyTo(RAW_MATERIALS);
         buildTag(RAW_NIOBIUM_MATERIALS).add(RAW_NIOBIUM).copyTo(RAW_MATERIALS);
+        buildTag(RAW_TUNGSTITE_MATERIALS).add(RAW_TUNGSTITE).copyTo(RAW_MATERIALS);
+        buildTag(RAW_RHENIITE_MATERIALS).add(RAW_RHENIITE).copyTo(RAW_MATERIALS);
 
         buildTag(TITANIUM_INGOTS).add(TITANIUM_INGOT).copyTo(INGOTS);
         buildTag(SILVER_INGOTS).add(SILVER_INGOT).copyTo(INGOTS);

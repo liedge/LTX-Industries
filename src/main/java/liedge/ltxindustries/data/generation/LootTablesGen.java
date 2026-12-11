@@ -4,7 +4,8 @@ import liedge.limacore.data.generation.loot.LimaBlockLootSubProvider;
 import liedge.limacore.data.generation.loot.LimaLootSubProvider;
 import liedge.limacore.data.generation.loot.LimaLootTableProvider;
 import liedge.limacore.util.LimaLootUtil;
-import liedge.limacore.world.loot.level.RangedLookupLevelBasedValue;
+import liedge.limacore.world.loot.level.DispatchLevelBasedValue;
+import liedge.limacore.world.loot.number.ToolEnchantmentLevel;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.advancements.criterion.GrenadeElementSubPredicate;
 import liedge.ltxindustries.lib.weapons.GrenadeType;
@@ -12,6 +13,7 @@ import liedge.ltxindustries.registry.bootstrap.LTXIEnchantments;
 import liedge.ltxindustries.registry.game.LTXIBlocks;
 import liedge.ltxindustries.registry.game.LTXIItems;
 import liedge.ltxindustries.registry.game.LTXIMobEffects;
+import liedge.ltxindustries.world.loot.ElectroMinerLootEntry;
 import net.minecraft.advancements.criterion.EntityPredicate;
 import net.minecraft.advancements.criterion.MinMaxBounds;
 import net.minecraft.advancements.criterion.MobEffectsPredicate;
@@ -26,6 +28,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -62,7 +65,8 @@ class LootTablesGen extends LimaLootTableProvider
         super(output, registries, List.of(
                 new SubProviderEntry(EntityBonusDrops::new, LootContextParamSets.ENTITY),
                 new SubProviderEntry(BlockDrops::new, LootContextParamSets.BLOCK),
-                new SubProviderEntry(BlockInteractDrops::new, LootContextParamSets.BLOCK_INTERACT)
+                new SubProviderEntry(BlockInteractDrops::new, LootContextParamSets.BLOCK_INTERACT),
+                new SubProviderEntry(VoidOreTables::new, LootContextParamSets.BLOCK)
         ));
     }
 
@@ -102,7 +106,7 @@ class LootTablesGen extends LimaLootTableProvider
                     .add(lootItem(Items.PLAYER_HEAD).when(needsEntityType(EntityType.PLAYER)).apply(FillPlayerHead.fillPlayerHead(LootContext.EntityTarget.THIS)));
             LootPool.Builder razorDragonHead = LootPool.lootPool()
                     .when(needsEntityType(EntityType.ENDER_DRAGON))
-                    .when(LimaLootUtil.randomChanceWithEnchantBonus(razorEnchantment, 0f, RangedLookupLevelBasedValue.lookupAfterLevelOrBelow(4, 0f, 0.5f, 1f)))
+                    .when(LimaLootUtil.randomChanceWithEnchantBonus(razorEnchantment, 0f, DispatchLevelBasedValue.create(4, LevelBasedValue.constant(0), null, LevelBasedValue.constant(0.5f), LevelBasedValue.constant(1))))
                     .add(lootItem(Items.DRAGON_HEAD));
             LootPool.Builder razorRabbitFoot = LootPool.lootPool()
                     .when(needsEntityType(EntityType.RABBIT))
@@ -178,6 +182,7 @@ class LootTablesGen extends LimaLootTableProvider
             dropSelfWithEntity(UPGRADE_STATION);
             dropSelfWithEntity(ATMOSPHERIC_SCRUBBER);
             dropSelfWithEntity(DIGITAL_GARDEN);
+            dropSelfWithEntity(ELECTROKINETIC_MINER);
 
             dropSelfWithEntity(PORTABLE_GENERATOR);
             dropSelfWithEntity(SOLAR_PANEL);
@@ -218,6 +223,58 @@ class LootTablesGen extends LimaLootTableProvider
             Holder<Enchantment> fortune = registries.getOrThrow(Enchantments.FORTUNE);
 
             addTable(BILEVINE_HARVEST, singleItemTable(lootItem(LTXIItems.VITRIOL_BERRIES).apply(ApplyBonusCount.addUniformBonusCount(fortune, 2))));
+        }
+    }
+
+    private static class VoidOreTables extends LimaLootSubProvider
+    {
+        VoidOreTables(HolderLookup.Provider registries)
+        {
+            super(registries);
+        }
+
+        @Override
+        protected void generateTables()
+        {
+            String commonMinerals = "common_minerals";
+            String commonMetals = "common_metals";
+            String preciousMetals = "precious_metals";
+            String gems = "gems";
+            String rareMetals = "rare_metals";
+
+            LevelBasedValue rollsLBV = DispatchLevelBasedValue.create(1, LevelBasedValue.constant(1), null, LevelBasedValue.perLevel(2, 1));
+            LootPool.Builder allOres = LootPool.lootPool()
+                    .setRolls(ToolEnchantmentLevel.get(registries.getOrThrow(Enchantments.FORTUNE), rollsLBV))
+                    // common minerals
+                    .add(entry(Items.COAL_ORE).setWeight(12).setGroup(commonMinerals, 15))
+                    .add(entry(Items.LAPIS_ORE).setWeight(12).setGroup(commonMinerals, 12))
+                    .add(entry(Items.REDSTONE_ORE).setWeight(12).setGroup(commonMinerals, 12))
+                    .add(entry(Items.NETHER_QUARTZ_ORE).setWeight(10).setGroup(commonMinerals, 12))
+                    // common metals
+                    .add(entry(Items.COPPER_ORE).setWeight(12).setGroup(commonMetals, 15))
+                    .add(entry(Items.IRON_ORE).setWeight(12).setGroup(commonMetals, 15))
+                    .add(entry(TITANIUM_ORE).setWeight(12).setGroup(commonMetals, 15))
+                    // precious metals
+                    .add(entry(Items.GOLD_ORE).setWeight(8).setGroup(preciousMetals, 20))
+                    .add(entry(SILVER_ORE).setWeight(9).setGroup(preciousMetals, 20))
+                    .add(entry(NIOBIUM_ORE).setWeight(6).setGroup(preciousMetals, 20))
+                    // gems
+                    .add(entry(Items.DIAMOND_ORE).setWeight(8).setGroup(gems, 10))
+                    .add(entry(Items.EMERALD_ORE).setWeight(8).setGroup(gems, 10))
+                    .add(entry(LTXIItems.RAW_OLIVINE).setWeight(6).setGroup(gems, 10))
+                    .add(entry(LTXIItems.RAW_FLUORITE).setWeight(10).setGroup(gems, 16))
+                    .add(entry(LTXIItems.PYROXENE).setWeight(0).setGroup(gems, 6))
+                    // rare metals
+                    .add(entry(Items.ANCIENT_DEBRIS).setWeight(2).setGroup(rareMetals, 8))
+                    .add(entry(LTXIItems.RAW_TUNGSTITE).setWeight(0).setGroup(rareMetals, 6))
+                    .add(entry(LTXIItems.RAW_RHENIITE).setWeight(0).setGroup(rareMetals, 4));
+
+            addTable(ELECTROKINETIC_MINER_ORES, singlePoolTable(allOres));
+        }
+
+        private ElectroMinerLootEntry.Builder entry(ItemLike item)
+        {
+            return ElectroMinerLootEntry.create(lootItem(item));
         }
     }
 }

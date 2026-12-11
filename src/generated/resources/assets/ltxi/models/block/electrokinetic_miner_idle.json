@@ -1,0 +1,6 @@
+{
+  "parent": "ltxi:block/electrokinetic_miner",
+  "visibility": {
+    "emissive_active": false
+  }
+}

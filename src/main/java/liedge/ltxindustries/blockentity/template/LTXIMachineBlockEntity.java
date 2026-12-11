@@ -6,16 +6,13 @@ import liedge.limacore.blockentity.LimaBlockEntityType;
 import liedge.limacore.transfer.energy.EnergyHolderBlockEntity;
 import liedge.limacore.transfer.energy.LimaBlockEntityEnergy;
 import liedge.limacore.transfer.energy.LimaEnergyHandler;
+import liedge.ltxindustries.util.SidedResourceUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
 import org.jspecify.annotations.Nullable;
 
 public abstract class LTXIMachineBlockEntity extends ConfigurableSidesBlockEntity implements EnergyHolderBlockEntity
@@ -92,12 +89,6 @@ public abstract class LTXIMachineBlockEntity extends ConfigurableSidesBlockEntit
 
     protected void pullEnergyFromAux()
     {
-        if (!EnergyHandlerUtil.isFull(energy))
-        {
-            ItemAccess access = ItemAccess.forHandlerIndexStrict(getItemsOrThrow(BlockContentsType.AUXILIARY), AUX_ENERGY_ITEM_SLOT);
-            EnergyHandler itemEnergy = access.getCapability(Capabilities.Energy.ITEM);
-
-            if (itemEnergy != null) EnergyHandlerUtil.move(itemEnergy, energy, energy.getTransferRate(), null);
-        }
+        SidedResourceUtil.pullEnergyFromItem(energy, getItems(BlockContentsType.AUXILIARY), AUX_ENERGY_ITEM_SLOT);
     }
 }

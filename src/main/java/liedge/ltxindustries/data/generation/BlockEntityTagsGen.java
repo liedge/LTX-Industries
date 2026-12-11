@@ -38,6 +38,7 @@ class BlockEntityTagsGen extends LimaTagsProvider.RegistryTags<BlockEntityType<?
                 GEO_SYNTHESIZER,
                 ATMOSPHERIC_SCRUBBER,
                 DIGITAL_GARDEN,
+                ELECTROKINETIC_MINER,
                 REPAIR_STATION);
 
         buildTag(STANDARD_PARALLEL_UPGRADABLE).add(

@@ -117,6 +117,7 @@ class LanguageGen extends LimaLanguageProvider
         addBlock(LTXIBlocks.UPGRADE_STATION, "Upgrade Station");
         addBlock(LTXIBlocks.ATMOSPHERIC_SCRUBBER, "Atmospheric Scrubber");
         addBlock(LTXIBlocks.DIGITAL_GARDEN, "Bio/ARU Garden");
+        addBlock(LTXIBlocks.ELECTROKINETIC_MINER, "Electrokinetic Excavation Unit");
 
         addBlock(LTXIBlocks.PORTABLE_GENERATOR, "Portable Generator");
         addBlock(LTXIBlocks.SOLAR_PANEL, "Solar Panel");
@@ -152,6 +153,8 @@ class LanguageGen extends LimaLanguageProvider
         addItem(RAW_OLIVINE, "Raw Olivine");
         addItem(RAW_FLUORITE, "Raw Fluorite");
         addItem(RAW_NIOBIUM, "Raw Niobium");
+        addItem(RAW_TUNGSTITE, "Raw Tungstite");
+        addItem(RAW_RHENIITE, "Raw Rheniite");
 
         addItem(TITANIUM_INGOT, "Titanium Ingot");
         addItem(SILVER_INGOT, "Silver Ingot");
@@ -382,6 +385,7 @@ class LanguageGen extends LimaLanguageProvider
 
         // Menu titles
         menuTitle(LTXIMenus.BLOCK_IO_CONFIGURATION, "%s IO Config");
+        menuTitle(LTXIMenus.ELECTROKINETIC_MINER, "Electrokinetic Excavator");
         menuTitle(LTXIMenus.ARC_TURRET, "Ionos Turret");
         menuTitle(LTXIMenus.ROCKET_TURRET, "Atmos Turret");
         menuTitle(LTXIMenus.RAILGUN_TURRET, "Noctis Turret");

@@ -80,6 +80,7 @@ public final class LTXIIdentifiers
     public static final String ID_GEO_SYNTHESIZER = "geo_synthesizer";
     public static final String ID_ATMOSPHERIC_SCRUBBER = "atmospheric_scrubber";
     public static final String ID_DIGITAL_GARDEN = "digital_garden";
+    public static final String ID_ELECTROKINETIC_MINER = "electrokinetic_miner";
 
     public static final String ID_PORTABLE_GENERATOR = "portable_generator";
     public static final String ID_SOLAR_PANEL = "solar_panel";

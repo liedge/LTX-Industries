@@ -165,6 +165,7 @@ public final class LTXIItems
     public static final DeferredItem<BlockItem> AUTO_FABRICATOR = registerMachineBlockItem(LTXIBlocks.AUTO_FABRICATOR);
     public static final DeferredItem<BlockItem> ATMOSPHERIC_SCRUBBER = registerMachineBlockItem(LTXIBlocks.ATMOSPHERIC_SCRUBBER);
     public static final DeferredItem<BlockItem> DIGITAL_GARDEN = registerMeshMachine(LTXIBlocks.DIGITAL_GARDEN);
+    public static final DeferredItem<BlockItem> ELECTROKINETIC_MINER = registerMeshMachine(LTXIBlocks.ELECTROKINETIC_MINER);
     public static final DeferredItem<BlockItem> PORTABLE_GENERATOR = registerMachineBlockItem(LTXIBlocks.PORTABLE_GENERATOR);
     public static final DeferredItem<BlockItem> SOLAR_PANEL = registerMachineBlockItem(LTXIBlocks.SOLAR_PANEL);
     public static final DeferredItem<BlockItem> GAS_TURBINE = registerMeshMachine(LTXIBlocks.GAS_TURBINE);
@@ -180,6 +181,8 @@ public final class LTXIItems
     public static final DeferredItem<Item> RAW_OLIVINE = ITEMS.registerSimpleItem("raw_olivine");
     public static final DeferredItem<Item> RAW_FLUORITE = ITEMS.registerSimpleItem("raw_fluorite");
     public static final DeferredItem<Item> RAW_NIOBIUM = ITEMS.registerSimpleItem("raw_niobium");
+    public static final DeferredItem<Item> RAW_TUNGSTITE = ITEMS.registerSimpleItem("raw_tungstite");
+    public static final DeferredItem<Item> RAW_RHENIITE = ITEMS.registerSimpleItem("raw_rheniite");
 
     // Ingots
     public static final DeferredItem<Item> TITANIUM_INGOT = ITEMS.registerSimpleItem("titanium_ingot");

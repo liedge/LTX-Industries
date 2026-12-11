@@ -107,6 +107,7 @@ public final class LTXIBlocks
     public static final DeferredBlock<SimpleWrenchBlock> AUTO_FABRICATOR = BLOCKS.registerBlock(LTXIIdentifiers.ID_AUTO_FABRICATOR, properties -> SimpleWrenchBlock.staticShape(properties, LTXIBlockShapes.AUTO_FABRICATOR), LTXIBlocks::machineProperties);
     public static final DeferredBlock<StateMachineBlock> ATMOSPHERIC_SCRUBBER = BLOCKS.registerBlock(LTXIIdentifiers.ID_ATMOSPHERIC_SCRUBBER, properties -> StateMachineBlock.rotatingShape(properties, LTXIBlockShapes.ATMOSPHERIC_SCRUBBER, true), LTXIBlocks::machineProperties);
     public static final DeferredBlock<StatePrimaryMeshBlock> DIGITAL_GARDEN = BLOCKS.registerBlock(LTXIIdentifiers.ID_DIGITAL_GARDEN, properties -> new StatePrimaryMeshBlock(properties, LTXIBlockMeshes.DIGITAL_GARDEN, LTXIBlockShapes.DIGITAL_GARDEN, false), LTXIBlocks::machineProperties);
+    public static final DeferredBlock<StatePrimaryMeshBlock> ELECTROKINETIC_MINER = BLOCKS.registerBlock(LTXIIdentifiers.ID_ELECTROKINETIC_MINER, properties -> new StatePrimaryMeshBlock(properties, LTXIBlockMeshes.ELECTROKINETIC_MINER, LTXIBlockShapes.ELECTROKINETIC_MINER, true), LTXIBlocks::machineProperties);
 
     // Power Generators
     public static final DeferredBlock<StateMachineBlock> PORTABLE_GENERATOR = BLOCKS.registerBlock(LTXIIdentifiers.ID_PORTABLE_GENERATOR, properties -> StateMachineBlock.rotatingShape(properties, LTXIBlockShapes.PORTABLE_GENERATOR, false), LTXIBlocks::machineProperties);

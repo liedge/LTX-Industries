@@ -74,6 +74,8 @@ public final class LTXITags
         public static final TagKey<Item> RAW_OLIVINE_MATERIALS = COMMON.itemTag("raw_materials/olivine");
         public static final TagKey<Item> RAW_FLUORITE_MATERIALS = COMMON.itemTag("raw_materials/fluorite");
         public static final TagKey<Item> RAW_NIOBIUM_MATERIALS = COMMON.itemTag("raw_materials/niobium");
+        public static final TagKey<Item> RAW_TUNGSTITE_MATERIALS = COMMON.itemTag("raw_materials/tungstite");
+        public static final TagKey<Item> RAW_RHENIITE_MATERIALS = COMMON.itemTag("raw_materials/rheniite");
 
         // Ingots
         public static final TagKey<Item> TITANIUM_INGOTS = COMMON.itemTag("ingots/titanium");

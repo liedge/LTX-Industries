@@ -15,6 +15,7 @@
     "ltxi:geo_synthesizer",
     "ltxi:atmospheric_scrubber",
     "ltxi:digital_garden",
+    "ltxi:electrokinetic_miner",
     "ltxi:repair_station"
   ]
 }

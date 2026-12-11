@@ -1,0 +1,206 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:coal_ore"
+          },
+          "group": "common_minerals",
+          "group_quality": 15,
+          "weight": 12
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:lapis_ore"
+          },
+          "group": "common_minerals",
+          "group_quality": 12,
+          "weight": 12
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:redstone_ore"
+          },
+          "group": "common_minerals",
+          "group_quality": 12,
+          "weight": 12
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:nether_quartz_ore"
+          },
+          "group": "common_minerals",
+          "group_quality": 12,
+          "weight": 10
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:copper_ore"
+          },
+          "group": "common_metals",
+          "group_quality": 15,
+          "weight": 12
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:iron_ore"
+          },
+          "group": "common_metals",
+          "group_quality": 15,
+          "weight": 12
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "ltxi:titanium_ore"
+          },
+          "group": "common_metals",
+          "group_quality": 15,
+          "weight": 12
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:gold_ore"
+          },
+          "group": "precious_metals",
+          "group_quality": 20,
+          "weight": 8
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "ltxi:silver_ore"
+          },
+          "group": "precious_metals",
+          "group_quality": 20,
+          "weight": 9
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "ltxi:niobium_ore"
+          },
+          "group": "precious_metals",
+          "group_quality": 20,
+          "weight": 6
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:diamond_ore"
+          },
+          "group": "gems",
+          "group_quality": 10,
+          "weight": 8
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:emerald_ore"
+          },
+          "group": "gems",
+          "group_quality": 10,
+          "weight": 8
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "ltxi:raw_olivine"
+          },
+          "group": "gems",
+          "group_quality": 10,
+          "weight": 6
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "ltxi:raw_fluorite"
+          },
+          "group": "gems",
+          "group_quality": 16,
+          "weight": 10
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "ltxi:pyroxene"
+          },
+          "group": "gems",
+          "group_quality": 6,
+          "weight": 0
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "minecraft:ancient_debris"
+          },
+          "group": "rare_metals",
+          "group_quality": 8,
+          "weight": 2
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "ltxi:raw_tungstite"
+          },
+          "group": "rare_metals",
+          "group_quality": 6,
+          "weight": 0
+        },
+        {
+          "type": "ltxi:electro_miner",
+          "child": {
+            "type": "minecraft:item",
+            "name": "ltxi:raw_rheniite"
+          },
+          "group": "rare_metals",
+          "group_quality": 4,
+          "weight": 0
+        }
+      ],
+      "rolls": {
+        "type": "limacore:tool_enchantment",
+        "enchantment": "minecraft:fortune",
+        "levels_value": {
+          "type": "limacore:dispatch",
+          "default_below": 1.0,
+          "values": [
+            {
+              "type": "minecraft:linear",
+              "base": 2.0,
+              "per_level_above_first": 1.0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "random_sequence": "ltxi:electrokinetic_miner_ores"
+}

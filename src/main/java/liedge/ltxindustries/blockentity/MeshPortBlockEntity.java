@@ -85,7 +85,7 @@ public final class MeshPortBlockEntity extends MeshBlockEntity
 
         SidedResourceUtil.pushEnergy(energyIOConfig, facing, primaryEnergy != null ? primaryEnergy.getCapability() : null, Integer.MAX_VALUE, this::getNeighborEnergyHandler);
 
-        if (autoOutputTimer >= 100)
+        if (autoOutputTimer >= 40)
         {
             SidedResourceUtil.pushResources(itemsIOConfig, facing, primaryItems != null ? primaryItems.getCapability() : null, Item.DEFAULT_MAX_STACK_SIZE, Predicates.alwaysTrue(), this::getNeighborItemHandler);
             SidedResourceUtil.pushResources(fluidsIOConfig, facing, primaryFluids != null ? primaryFluids.getCapability() : null, Integer.MAX_VALUE, Predicates.alwaysTrue(), this::getNeighborFluidHandler);

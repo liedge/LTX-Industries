@@ -1,11 +1,15 @@
 package liedge.ltxindustries.util;
 
+import liedge.limacore.transfer.energy.LimaEnergyHandler;
 import liedge.ltxindustries.blockentity.base.BlockIOConfiguration;
 import net.minecraft.core.Direction;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
 
@@ -52,6 +56,16 @@ public final class SidedResourceUtil
                     ResourceHandlerUtil.moveStacking(blockInventory, neighborInventory, filter, amount, null);
                 }
             }
+        }
+    }
+
+    public static void pullEnergyFromItem(LimaEnergyHandler energyHandler, @Nullable ResourceHandler<ItemResource> inventory, int slot)
+    {
+        if (!EnergyHandlerUtil.isFull(energyHandler) && inventory != null)
+        {
+            ItemAccess access = ItemAccess.forHandlerIndexStrict(inventory, slot);
+            EnergyHandler itemEnergy = access.getCapability(Capabilities.Energy.ITEM);
+            EnergyHandlerUtil.move(itemEnergy, energyHandler, energyHandler.getTransferRate(), null);
         }
     }
 
