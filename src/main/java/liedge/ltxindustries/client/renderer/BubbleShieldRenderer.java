@@ -2,13 +2,12 @@ package liedge.ltxindustries.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import it.unimi.dsi.fastutil.ints.IntList;
-import it.unimi.dsi.fastutil.ints.IntLists;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import liedge.limacore.lib.TickTimer;
 import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.limacore.util.LimaCollectionsUtil;
 import liedge.ltxindustries.client.model.custom.BubbleShieldModel;
+import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -17,14 +16,18 @@ import java.util.stream.IntStream;
 
 public final class BubbleShieldRenderer
 {
+    private final RandomSource random = RandomSource.create(13L);
     private final List<FadeAnimation> animations = new ObjectArrayList<>();
     private @Nullable BubbleShieldModel model;
 
     public BubbleShieldRenderer()
     {
         ArrayDeque<Integer> deque = new ArrayDeque<>();
-        IntList indexes = LimaCollectionsUtil.toIntList(IntStream.range(0, BubbleShieldModel.SHIELD_POLYGON_COUNT));
-        IntLists.shuffle(indexes, LimaCoreMath.RANDOM).forEach(deque::push);
+        int[] indexes = LimaCollectionsUtil.shuffleIntArray(IntStream.range(0, BubbleShieldModel.SHIELD_POLYGON_COUNT).toArray(), random);
+        for (int i : indexes)
+        {
+            deque.push(i);
+        }
 
         for (int i = 0; i < 16; i++)
         {
@@ -47,7 +50,13 @@ public final class BubbleShieldRenderer
 
     public void tickRenderer()
     {
-        if (model != null) animations.forEach(FadeAnimation::tick);
+        if (model != null)
+        {
+            for (FadeAnimation anim : animations)
+            {
+                anim.tick(random);
+            }
+        }
     }
 
     public void submit(PoseStack.Pose pose, VertexConsumer buffer, int color, float partialTick)
@@ -71,10 +80,10 @@ public final class BubbleShieldRenderer
             this.geometryIndexes = geometryIndexes;
         }
 
-        private void tick()
+        private void tick(RandomSource random)
         {
             timer.tickTimer();
-            if (!timer.isRunningClient() && LimaCoreMath.rollRandomChance(0.08d))
+            if (!timer.isRunningClient() && LimaCoreMath.rollChance(random, 0.08d))
             {
                 timer.startTimer(20);
             }

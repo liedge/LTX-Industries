@@ -1,6 +1,7 @@
 package liedge.ltxindustries.client.renderer.blockentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.ltxindustries.LTXIConstants;
 import liedge.ltxindustries.blockentity.turret.ArcTurretBlockEntity;
 import liedge.ltxindustries.client.LTXIRenderer;
@@ -13,7 +14,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3fc;
@@ -41,7 +41,7 @@ public class ArcTurretRenderer extends TurretRenderer<ArcTurretBlockEntity>
 
         poseStack.translate(offset.x(), offset.y(), offset.z());
 
-        float ad = (Util.getMillis() % 100L) / 100f;
+        float ad = LimaCoreMath.calcMsInterval(100);
         float alpha = Mth.sin(ad);
         for (EnergyBoltData bolt : secondaryBolts)
         {

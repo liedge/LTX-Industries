@@ -239,7 +239,7 @@ public class ShellGrenade extends LTXIProjectileEntity implements IEntityWithCom
     @Override
     protected void tickClient(Level level)
     {
-        Vec3 p = LimaCoreMath.createMotionVector(getXRot(), getYRot(), -0.375d, 0d);
+        Vec3 p = LimaCoreMath.motionVecWithInaccuracy(getXRot(), getYRot(), -0.375d, 0d, level.getRandom());
         double px = getX() + p.x();
         double py = getY(0.5d) + p.y();
         double pz = getZ() + p.z();

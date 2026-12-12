@@ -57,13 +57,13 @@ public abstract class BaseRocketEntity extends LTXIProjectileEntity
     @Override
     protected void tickClient(Level level)
     {
-        Vec3 p = LimaCoreMath.createMotionVector(getXRot(), getYRot(), -0.5625d, 0d);
+        Vec3 p = LimaCoreMath.motionVec(getXRot(), getYRot(), -0.5625d);
         double px = getX() + p.x();
         double py = getY(0.5d) + p.y();
         double pz = getZ() + p.z();
 
         double trailSpeed = Mth.clamp(getDeltaMovement().length() - 0.7d, -0.7d, 0.1d);
-        Vec3 v = LimaCoreMath.createMotionVector(getXRot(), getYRot(), trailSpeed, 5d);
+        Vec3 v = LimaCoreMath.motionVecWithInaccuracy(getXRot(), getYRot(), trailSpeed, 5d, level.getRandom());
         level.addAlwaysVisibleParticle(ColorSizeParticleOptions.of(LTXIParticles.COLOR_GLITTER, getColor(), 1.5f), true, px, py, pz, v.x(), v.y(), v.z());
     }
 }

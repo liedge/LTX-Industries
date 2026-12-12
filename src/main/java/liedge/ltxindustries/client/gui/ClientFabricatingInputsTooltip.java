@@ -2,6 +2,7 @@ package liedge.ltxindustries.client.gui;
 
 import liedge.limacore.client.LimaClientRecipes;
 import liedge.limacore.client.LimaCoreClient;
+import liedge.limacore.util.LimaCollectionsUtil;
 import liedge.limacore.util.LimaTextUtil;
 import liedge.ltxindustries.menu.tooltip.FabricatingInputsTooltip;
 import liedge.ltxindustries.registry.game.LTXIRecipeTypes;
@@ -10,8 +11,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import org.joml.Matrix3x2fStack;
@@ -33,22 +32,8 @@ public final class ClientFabricatingInputsTooltip extends SquareElementGridToolt
     @Override
     protected void extractElementImage(GuiGraphicsExtractor graphics, Font font, LimaClientRecipes.CachedDisplay element, int index, int x, int y)
     {
-        List<ItemStack> stacks = element.stacks();
-
-        int itemCount = stacks.size();
-        int stackIndex;
-
-        if (itemCount == 1)
-        {
-            stackIndex = 0;
-        }
-        else
-        {
-            float delta = (Util.getMillis() % (1000L * itemCount)) / (1000f * itemCount);
-            stackIndex = Math.clamp(Mth.floor(delta * itemCount), 0, itemCount);
-        }
-
-        ItemStack stack = stacks.get(stackIndex);
+        ItemStack stack = LimaCollectionsUtil.selectInterval(element.stacks(), 1000);
+        if (stack == null) return;
 
         int stackX = x + 1;
         int stackY = y + 1;

@@ -1,10 +1,13 @@
 package liedge.ltxindustries.client.renderer;
 
+import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.ltxindustries.LTXIndustries;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.*;
+import net.minecraft.client.renderer.rendertype.OutputTarget;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.TextureTransform;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.util.Util;
 import org.joml.Matrix4f;
 
 public final class LTXIRenderTypes
@@ -54,7 +57,7 @@ public final class LTXIRenderTypes
     // Misc functions
     private static Matrix4f setupWireframeTexturing()
     {
-        float delta = (Util.getMillis() % 20000L) / 20000f;
+        float delta = LimaCoreMath.calcMsInterval(20_000);
         return new Matrix4f().translation(-delta, delta, 0).scale(16f);
     }
 }

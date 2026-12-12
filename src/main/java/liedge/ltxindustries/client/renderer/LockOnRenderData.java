@@ -9,7 +9,6 @@ import liedge.ltxindustries.client.LTXIRenderer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
@@ -45,7 +44,7 @@ public record LockOnRenderData(Vector3fc pos, float xRot, float yRot, float size
 
         float progress = Math.clamp(this.progress, 0f, 1f);
         int color = progress >= 1 ? LTXIConstants.LIME_GREEN : LTXIConstants.HOSTILE_ORANGE;
-        float spin = (Util.getMillis() % 4000L) / 4000f * 360f;
+        float spin = LimaCoreMath.calcMsInterval(4000) * 360f;
 
         float arcEnd = progress * 360f;
         int segments = Math.max(4, (int) arcEnd / 10);

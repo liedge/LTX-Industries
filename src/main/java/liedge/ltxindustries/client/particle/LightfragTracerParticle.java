@@ -39,7 +39,7 @@ public class LightfragTracerParticle extends CustomGeometryParticle
         this.lifetime = Mth.clamp(n, 2, 12);
 
         this.trailLength = 0.750f * lifetime;
-        Vec3 motion = LimaCoreMath.createMotionVector(angles, 1d); // Normalized motion vector
+        Vec3 motion = LimaCoreMath.motionVec(angles, 1d); // Normalized motion vector
 
         // Move start point to offset trail length
         start = start.add(motion.scale(trailLength));

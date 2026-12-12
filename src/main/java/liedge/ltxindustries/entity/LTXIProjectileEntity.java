@@ -23,8 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Vector2f;
 import org.jspecify.annotations.Nullable;
 
-import static liedge.limacore.lib.math.LimaCoreMath.createMotionVector;
-import static liedge.limacore.lib.math.LimaCoreMath.xyRotBetweenPoints;
+import static liedge.limacore.lib.math.LimaCoreMath.*;
 
 public abstract class LTXIProjectileEntity extends UpgradesAwareEntity
 {
@@ -39,7 +38,7 @@ public abstract class LTXIProjectileEntity extends UpgradesAwareEntity
     public void aimAndSetPosFromShooter(LivingEntity shooter, double speed, double inaccuracy)
     {
         setPos(shooter.getEyePosition());
-        Vec3 motion = createMotionVector(shooter, speed, inaccuracy);
+        Vec3 motion = motionVecWithInaccuracy(shooter, speed, inaccuracy, random);
         setRot(LimaCoreMath.getYRot(motion), LimaCoreMath.getXRot(motion));
         setDeltaMovement(motion);
         needsSync = true;
@@ -49,7 +48,7 @@ public abstract class LTXIProjectileEntity extends UpgradesAwareEntity
     {
         Vector2f angles = xyRotBetweenPoints(position(), target);
         setRot(angles.y, angles.x);
-        setDeltaMovement(createMotionVector(angles.x, angles.y, speed, inaccuracy));
+        setDeltaMovement(motionVecWithInaccuracy(angles.x, angles.y, speed, inaccuracy, random));
     }
 
     public void aimTowardsPoint(Vec3 target, double speed, double inaccuracy, float maxTurnAngle)
@@ -58,7 +57,7 @@ public abstract class LTXIProjectileEntity extends UpgradesAwareEntity
         Vector2f angles = xyRotBetweenPoints(position(), target);
         float yr = Mth.approachDegrees(getYRot(), angles.y, maxTurnAngle);
         float xr = Mth.approachDegrees(getXRot(), angles.x, maxTurnAngle);
-        setDeltaMovement(createMotionVector(xr, yr, speed, inaccuracy));
+        setDeltaMovement(motionVecWithInaccuracy(xr, yr, speed, inaccuracy, random));
     }
 
     public void aimAtEntity(Entity target, double speed)

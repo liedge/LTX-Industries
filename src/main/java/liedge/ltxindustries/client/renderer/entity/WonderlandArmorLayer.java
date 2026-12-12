@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import liedge.limacore.client.renderer.LimaCoreRenderTypes;
+import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.ltxindustries.LTXIConstants;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.client.LTXIRenderer;
@@ -23,7 +24,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.ClientHooks;
@@ -100,7 +100,7 @@ public class WonderlandArmorLayer<S extends HumanoidRenderState, M extends Human
             LTXIRenderer.submitArcRing(pose, buffer, 0.15f, 0.02f, 0, 360, 24, LTXIConstants.LIME_GREEN);
             LTXIRenderer.submitArcRing(pose, buffer, 0.25f, 0.0325f, 0, 360, 32, LTXIConstants.LIME_GREEN);
 
-            float spin = (Util.getMillis() % 7000L) / 7000f;
+            float spin = LimaCoreMath.calcMsInterval(7000);
             LTXIRenderer.submitSplitArcsRing(pose, buffer, spin * 360f, 3, 60f, 0.01875f, 0.325f, 7, LTXIConstants.LIME_GREEN);
         });
 
@@ -109,7 +109,7 @@ public class WonderlandArmorLayer<S extends HumanoidRenderState, M extends Human
 
     private void submitArmsEphemera(PoseStack poseStack, SubmitNodeCollector nodeCollector, WonderlandArmorModel<S> model)
     {
-        float armSpin = (Util.getMillis() % 1500L) / 1500f * 360f;
+        float armSpin = LimaCoreMath.calcMsInterval(1500) * 360f;
 
         // Left arm
         if (model.leftArm.visible)
@@ -141,7 +141,7 @@ public class WonderlandArmorLayer<S extends HumanoidRenderState, M extends Human
         // Wings
         if (!renderState.getRenderDataOrDefault(LTXIRenderer.SHOW_WONDERLAND_WINGS, false)) return;
 
-        float wingBreathe = (Util.getMillis() % 3000L) / 3000f;
+        float wingBreathe = LimaCoreMath.calcMsInterval(3000);
         wingBreathe = Mth.sin(wingBreathe * Mth.PI) * 0.0625f;
 
         poseStack.pushPose();
@@ -178,7 +178,7 @@ public class WonderlandArmorLayer<S extends HumanoidRenderState, M extends Human
 
     private void submitLegsEphemera(PoseStack poseStack, SubmitNodeCollector nodeCollector, WonderlandArmorModel<S> model)
     {
-        float spin = (Util.getMillis() % 3000L) / 3000f * 360f;
+        float spin = LimaCoreMath.calcMsInterval(3000) * 360f;
 
         // Left knee
         poseStack.pushPose();
