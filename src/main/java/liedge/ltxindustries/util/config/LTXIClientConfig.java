@@ -7,7 +7,6 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class LTXIClientConfig
 {
-    public static final ModConfigSpec.BooleanValue ALWAYS_SHOW_UPGRADE_ICONS;
     public static final ModConfigSpec.BooleanValue INVERT_MODE_SWITCH_SCROLL;
 
     // Equipment HUD
@@ -68,9 +67,6 @@ public final class LTXIClientConfig
     static
     {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
-
-        ALWAYS_SHOW_UPGRADE_ICONS = builder.comment("Whether upgrade module icons are always shown instead of needing to hold down SHIFT. (Defaults to false)")
-                .define("always_show_upgrade_icons", true);
 
         INVERT_MODE_SWITCH_SCROLL = builder.comment("Inverts the scroll direction for switching between equipment modes. By default, scroll down cycles forward.")
                 .define("invert_mode_switch_scroll", false);

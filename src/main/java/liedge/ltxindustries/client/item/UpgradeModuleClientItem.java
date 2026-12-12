@@ -9,8 +9,6 @@ import liedge.ltxindustries.item.UpgradeModuleItem;
 import liedge.ltxindustries.lib.icon.ItemLikeIcon;
 import liedge.ltxindustries.lib.upgrades.UpgradeEntry;
 import liedge.ltxindustries.registry.game.LTXIDataComponents;
-import liedge.ltxindustries.util.config.LTXIClientConfig;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,11 +21,6 @@ public final class UpgradeModuleClientItem implements ItemGuiRenderOverride
     public static final UpgradeModuleClientItem INSTANCE = new UpgradeModuleClientItem();
 
     private UpgradeModuleClientItem() {}
-
-    private static boolean shouldRender()
-    {
-        return Minecraft.getInstance().screen != null && (Minecraft.getInstance().hasShiftDown() || LTXIClientConfig.ALWAYS_SHOW_UPGRADE_ICONS.getAsBoolean());
-    }
 
     private boolean renderIcon(GuiGraphicsExtractor graphics, UpgradeEntry entry, int x, int y)
     {
@@ -55,7 +48,7 @@ public final class UpgradeModuleClientItem implements ItemGuiRenderOverride
         if (stack.getItem() instanceof UpgradeModuleItem)
         {
             UpgradeEntry entry = stack.get(LTXIDataComponents.UPGRADE_ENTRY);
-            if (entry != null && shouldRender()) return renderIcon(graphics, entry, x, y);
+            if (entry != null) return renderIcon(graphics, entry, x, y);
         }
 
         return false;
