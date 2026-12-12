@@ -7,7 +7,6 @@ import liedge.ltxindustries.blockentity.MeshBlockEntity;
 import liedge.ltxindustries.registry.game.LTXIBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +20,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -40,12 +38,6 @@ public final class MeshBlock extends BaseMeshBlock
                 .setValue(HORIZONTAL_FACING, Direction.NORTH)
                 .setValue(WATERLOGGED, false)
                 .setValue(LTXIBlockProperties.MESH_PORT, false));
-    }
-
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult)
-    {
-        return super.useWithoutItem(state, level, pos, player, hitResult);
     }
 
     @Override
@@ -204,7 +196,7 @@ public final class MeshBlock extends BaseMeshBlock
 
             if (primaryPos != null && meshPosition != null && level.getBlockState(primaryPos).getBlock() instanceof PrimaryMeshBlock primaryBlock)
             {
-                return primaryBlock.getMeshBlockShape(state.getValue(HORIZONTAL_FACING), meshPosition);
+                return primaryBlock.getShapes().get(meshPosition, state.getValue(HORIZONTAL_FACING));
             }
         }
 

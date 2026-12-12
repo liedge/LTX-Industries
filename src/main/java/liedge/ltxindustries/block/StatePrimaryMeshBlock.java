@@ -10,9 +10,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class StatePrimaryMeshBlock extends PrimaryMeshBlock
 {
-    public StatePrimaryMeshBlock(Properties properties, BlockMesh blockMesh, VoxelShape identityShape, boolean tickClient)
+    public StatePrimaryMeshBlock(Properties properties, BlockMesh blockMesh, VoxelShape identityShape, boolean sliceShape, boolean tickClient)
     {
-        super(properties, blockMesh, identityShape, tickClient);
+        super(properties, blockMesh, identityShape, sliceShape, tickClient);
 
         registerDefaultState(getStateDefinition().any()
                 .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)

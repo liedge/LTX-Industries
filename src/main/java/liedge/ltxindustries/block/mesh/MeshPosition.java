@@ -7,7 +7,7 @@ import liedge.ltxindustries.blockentity.base.ResourceType;
 import net.minecraft.core.Vec3i;
 import org.jspecify.annotations.Nullable;
 
-public interface MeshPosition
+public sealed interface MeshPosition
 {
     MeshPosition PRIMARY = new PrimaryPos();
 
