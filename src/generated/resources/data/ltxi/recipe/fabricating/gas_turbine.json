@@ -15,13 +15,20 @@
       "ingredient": {
         "neoforge:ingredient_type": "neoforge:components",
         "components": {
-          "limacore:fluid": {}
+          "limacore:fluid": {},
+          "ltxi:upgrades": {}
         },
         "items": "ltxi:portable_tank"
       }
     },
     {
-      "ingredient": "ltxi:epsilon_lighter"
+      "ingredient": {
+        "neoforge:ingredient_type": "neoforge:components",
+        "components": {
+          "ltxi:upgrades": {}
+        },
+        "items": "ltxi:epsilon_lighter"
+      }
     },
     {
       "count": 12,

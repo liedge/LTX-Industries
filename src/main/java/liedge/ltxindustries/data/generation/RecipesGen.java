@@ -28,6 +28,7 @@ import liedge.ltxindustries.registry.game.LTXIDataComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -380,7 +381,7 @@ class RecipesGen extends LimaRecipeProvider
                 .input(MACHINE_HOUSING, 6)
                 .input(T3_CIRCUIT, 2)
                 .input(emptyPortableTank())
-                .input(EPSILON_LIGHTER)
+                .input(blankUpgradableInput(EPSILON_LIGHTER))
                 .input(SLATESTEEL_PLATES, 12)
                 .input(SLATESTEEL_GEARS, 2)
                 .output(ItemResult.of(GAS_TURBINE))
@@ -1566,7 +1567,7 @@ class RecipesGen extends LimaRecipeProvider
 
     //#endregion
 
-    // Helpers
+    //#region Builder factories
 
     private void stonecuttingInterchange(List<ItemLike> variants)
     {
@@ -1646,9 +1647,23 @@ class RecipesGen extends LimaRecipeProvider
         return new FabricatingBuilder(resources, registries, energyRequired);
     }
 
+    //#endregion
+
+    // Ingredient helpers
+
+    private Ingredient blankUpgradableInput(ItemLike item, UnaryOperator<DataComponentMap.Builder> components)
+    {
+        return DataComponentIngredient.of(false, components.apply(DataComponentMap.builder().set(LTXIDataComponents.UPGRADES, Upgrades.EMPTY)).build(), item);
+    }
+
+    private Ingredient blankUpgradableInput(ItemLike item)
+    {
+        return blankUpgradableInput(item, UnaryOperator.identity());
+    }
+
     private Ingredient emptyPortableTank()
     {
-        return DataComponentIngredient.of(false, LimaCoreDataComponents.FLUID_CONTENT, SimpleFluidContent.EMPTY, PORTABLE_TANK);
+        return blankUpgradableInput(PORTABLE_TANK, builder -> builder.set(LimaCoreDataComponents.FLUID_CONTENT, SimpleFluidContent.EMPTY));
     }
 
     private Ingredient moduleIngredient(ResourceKey<Upgrade> upgradeKey, int upgradeRank)

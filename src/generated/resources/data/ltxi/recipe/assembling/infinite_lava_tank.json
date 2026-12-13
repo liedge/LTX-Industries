@@ -12,7 +12,8 @@
       "ingredient": {
         "neoforge:ingredient_type": "neoforge:components",
         "components": {
-          "limacore:fluid": {}
+          "limacore:fluid": {},
+          "ltxi:upgrades": {}
         },
         "items": "ltxi:portable_tank"
       }

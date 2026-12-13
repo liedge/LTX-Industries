@@ -18,6 +18,7 @@ import liedge.ltxindustries.item.*;
 import liedge.ltxindustries.item.tool.*;
 import liedge.ltxindustries.item.weapon.*;
 import liedge.ltxindustries.lib.BuiltInOres;
+import liedge.ltxindustries.lib.upgrades.Upgrades;
 import liedge.ltxindustries.lib.weapons.GrenadeType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -47,12 +48,14 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
@@ -138,41 +141,40 @@ public final class LTXIItems
     public static final DeferredItem<BlockItem> SMOOTH_SLATESTEEL_PANEL = ITEMS.registerSimpleBlockItem(LTXIBlocks.SMOOTH_SLATESTEEL_PANEL);
     public static final DeferredItem<BlockItem> TILED_SLATESTEEL_PANEL = ITEMS.registerSimpleBlockItem(LTXIBlocks.TILED_SLATESTEEL_PANEL);
     public static final DeferredItem<BlockItem> UPGRADE_STATION = ITEMS.registerSimpleBlockItem(LTXIBlocks.UPGRADE_STATION, properties -> properties.stacksTo(1));
-    public static final DeferredItem<ECABlockItem> ENERGY_CELL_ARRAY = ITEMS.registerCustomBlockItem(LTXIBlocks.ENERGY_CELL_ARRAY, ECABlockItem::new, properties -> properties.stacksTo(1));
-    public static final DeferredItem<InfiniteECABlockItem> INFINITE_ENERGY_CELL_ARRAY = ITEMS.registerCustomBlockItem(LTXIBlocks.INFINITE_ENERGY_CELL_ARRAY, InfiniteECABlockItem::new, properties -> properties.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<BlockItem> PORTABLE_TANK = ITEMS.registerCustomBlockItem(LTXIBlocks.PORTABLE_TANK, PortableTankItem::new, properties -> properties.stacksTo(1)
-            .component(LimaCoreDataComponents.FLUID_CONTENT, SimpleFluidContent.EMPTY));
-    public static final DeferredItem<BlockItem> INFINITE_WATER_TANK = ITEMS.registerSimpleBlockItem(LTXIBlocks.INFINITE_WATER_TANK, properties -> properties.stacksTo(1)
+    public static final DeferredItem<ECABlockItem> ENERGY_CELL_ARRAY = upgradableBlockItem(LTXIBlocks.ENERGY_CELL_ARRAY, ECABlockItem::new, UnaryOperator.identity());
+    public static final DeferredItem<InfiniteECABlockItem> INFINITE_ENERGY_CELL_ARRAY = upgradableBlockItem(LTXIBlocks.INFINITE_ENERGY_CELL_ARRAY, InfiniteECABlockItem::new, properties -> properties.rarity(Rarity.EPIC));
+    public static final DeferredItem<BlockItem> PORTABLE_TANK = upgradableBlockItem(LTXIBlocks.PORTABLE_TANK, PortableTankItem::new, properties -> properties.component(LimaCoreDataComponents.FLUID_CONTENT, SimpleFluidContent.EMPTY));
+    public static final DeferredItem<BlockItem> INFINITE_WATER_TANK = upgradableBlockItem(LTXIBlocks.INFINITE_WATER_TANK, BlockItem::new, properties -> properties
             .rarity(Rarity.RARE)
             .component(LimaCoreDataComponents.INFINITE_FLUID, new FluidStackTemplate(Fluids.WATER, 1)));
-    public static final DeferredItem<BlockItem> INFINITE_LAVA_TANK = ITEMS.registerSimpleBlockItem(LTXIBlocks.INFINITE_LAVA_TANK, properties -> properties.stacksTo(1)
+    public static final DeferredItem<BlockItem> INFINITE_LAVA_TANK = upgradableBlockItem(LTXIBlocks.INFINITE_LAVA_TANK, BlockItem::new, properties -> properties
             .rarity(Rarity.EPIC)
             .component(LimaCoreDataComponents.INFINITE_FLUID, new FluidStackTemplate(Fluids.LAVA, 1)));
-    public static final DeferredItem<BlockItem> DIGITAL_FURNACE = registerMachineBlockItem(LTXIBlocks.DIGITAL_FURNACE);
-    public static final DeferredItem<BlockItem> DIGITAL_SMOKER = registerMachineBlockItem(LTXIBlocks.DIGITAL_SMOKER);
-    public static final DeferredItem<BlockItem> DIGITAL_BLAST_FURNACE = registerMachineBlockItem(LTXIBlocks.DIGITAL_BLAST_FURNACE);
-    public static final DeferredItem<BlockItem> GRINDER = registerMachineBlockItem(LTXIBlocks.GRINDER);
-    public static final DeferredItem<BlockItem> MATERIAL_PRESS = registerMachineBlockItem(LTXIBlocks.MATERIAL_PRESS);
-    public static final DeferredItem<BlockItem> ARC_FURNACE = registerMachineBlockItem(LTXIBlocks.ARC_FURNACE);
-    public static final DeferredItem<BlockItem> HYDROSIEVE = registerMachineBlockItem(LTXIBlocks.HYDROSIEVE);
-    public static final DeferredItem<BlockItem> ELECTROCENTRIFUGE = registerMachineBlockItem(LTXIBlocks.ELECTROCENTRIFUGE);
-    public static final DeferredItem<BlockItem> MIXER = registerMachineBlockItem(LTXIBlocks.MIXER);
-    public static final DeferredItem<BlockItem> VOLTAIC_INJECTOR = registerMachineBlockItem(LTXIBlocks.VOLTAIC_INJECTOR);
-    public static final DeferredItem<BlockItem> CHEM_LAB = registerMachineBlockItem(LTXIBlocks.CHEM_LAB);
-    public static final DeferredItem<BlockItem> ASSEMBLER = registerMachineBlockItem(LTXIBlocks.ASSEMBLER);
-    public static final DeferredItem<BlockItem> GEO_SYNTHESIZER = registerMachineBlockItem(LTXIBlocks.GEO_SYNTHESIZER);
-    public static final DeferredItem<BlockItem> FABRICATOR = registerMeshMachine(LTXIBlocks.FABRICATOR);
-    public static final DeferredItem<BlockItem> AUTO_FABRICATOR = registerMachineBlockItem(LTXIBlocks.AUTO_FABRICATOR);
-    public static final DeferredItem<BlockItem> ATMOSPHERIC_SCRUBBER = registerMachineBlockItem(LTXIBlocks.ATMOSPHERIC_SCRUBBER);
-    public static final DeferredItem<BlockItem> DIGITAL_GARDEN = registerMeshMachine(LTXIBlocks.DIGITAL_GARDEN);
-    public static final DeferredItem<BlockItem> ELECTROKINETIC_MINER = registerMeshMachine(LTXIBlocks.ELECTROKINETIC_MINER);
-    public static final DeferredItem<BlockItem> PORTABLE_GENERATOR = registerMachineBlockItem(LTXIBlocks.PORTABLE_GENERATOR);
-    public static final DeferredItem<BlockItem> SOLAR_PANEL = registerMachineBlockItem(LTXIBlocks.SOLAR_PANEL);
-    public static final DeferredItem<BlockItem> GAS_TURBINE = registerMeshMachine(LTXIBlocks.GAS_TURBINE);
-    public static final DeferredItem<BlockItem> REPAIR_STATION = registerMachineBlockItem(LTXIBlocks.REPAIR_STATION);
-    public static final DeferredItem<BlockItem> ARC_TURRET = registerTurretBlockItem(LTXIBlocks.ARC_TURRET);
-    public static final DeferredItem<BlockItem> ROCKET_TURRET = registerTurretBlockItem(LTXIBlocks.ROCKET_TURRET);
-    public static final DeferredItem<BlockItem> RAILGUN_TURRET = registerTurretBlockItem(LTXIBlocks.RAILGUN_TURRET);
+    public static final DeferredItem<MachineBlockItem> DIGITAL_FURNACE = simpleMachineBlock(LTXIBlocks.DIGITAL_FURNACE);
+    public static final DeferredItem<MachineBlockItem> DIGITAL_SMOKER = simpleMachineBlock(LTXIBlocks.DIGITAL_SMOKER);
+    public static final DeferredItem<MachineBlockItem> DIGITAL_BLAST_FURNACE = simpleMachineBlock(LTXIBlocks.DIGITAL_BLAST_FURNACE);
+    public static final DeferredItem<MachineBlockItem> GRINDER = simpleMachineBlock(LTXIBlocks.GRINDER);
+    public static final DeferredItem<MachineBlockItem> MATERIAL_PRESS = simpleMachineBlock(LTXIBlocks.MATERIAL_PRESS);
+    public static final DeferredItem<MachineBlockItem> ARC_FURNACE = simpleMachineBlock(LTXIBlocks.ARC_FURNACE);
+    public static final DeferredItem<MachineBlockItem> HYDROSIEVE = simpleMachineBlock(LTXIBlocks.HYDROSIEVE);
+    public static final DeferredItem<MachineBlockItem> ELECTROCENTRIFUGE = simpleMachineBlock(LTXIBlocks.ELECTROCENTRIFUGE);
+    public static final DeferredItem<MachineBlockItem> MIXER = simpleMachineBlock(LTXIBlocks.MIXER);
+    public static final DeferredItem<MachineBlockItem> VOLTAIC_INJECTOR = simpleMachineBlock(LTXIBlocks.VOLTAIC_INJECTOR);
+    public static final DeferredItem<MachineBlockItem> CHEM_LAB = simpleMachineBlock(LTXIBlocks.CHEM_LAB);
+    public static final DeferredItem<MachineBlockItem> ASSEMBLER = simpleMachineBlock(LTXIBlocks.ASSEMBLER);
+    public static final DeferredItem<MachineBlockItem> GEO_SYNTHESIZER = simpleMachineBlock(LTXIBlocks.GEO_SYNTHESIZER);
+    public static final DeferredItem<MeshMachineBlockItem> FABRICATOR = meshMachineBlock(LTXIBlocks.FABRICATOR);
+    public static final DeferredItem<MachineBlockItem> AUTO_FABRICATOR = simpleMachineBlock(LTXIBlocks.AUTO_FABRICATOR);
+    public static final DeferredItem<MachineBlockItem> ATMOSPHERIC_SCRUBBER = simpleMachineBlock(LTXIBlocks.ATMOSPHERIC_SCRUBBER);
+    public static final DeferredItem<MeshMachineBlockItem> DIGITAL_GARDEN = meshMachineBlock(LTXIBlocks.DIGITAL_GARDEN);
+    public static final DeferredItem<MeshMachineBlockItem> ELECTROKINETIC_MINER = meshMachineBlock(LTXIBlocks.ELECTROKINETIC_MINER);
+    public static final DeferredItem<MachineBlockItem> PORTABLE_GENERATOR = simpleMachineBlock(LTXIBlocks.PORTABLE_GENERATOR);
+    public static final DeferredItem<MachineBlockItem> SOLAR_PANEL = simpleMachineBlock(LTXIBlocks.SOLAR_PANEL);
+    public static final DeferredItem<MeshMachineBlockItem> GAS_TURBINE = meshMachineBlock(LTXIBlocks.GAS_TURBINE);
+    public static final DeferredItem<MachineBlockItem> REPAIR_STATION = simpleMachineBlock(LTXIBlocks.REPAIR_STATION);
+    public static final DeferredItem<MachineBlockItem> ARC_TURRET = turretBlockItem(LTXIBlocks.ARC_TURRET);
+    public static final DeferredItem<MachineBlockItem> ROCKET_TURRET = turretBlockItem(LTXIBlocks.ROCKET_TURRET);
+    public static final DeferredItem<MachineBlockItem> RAILGUN_TURRET = turretBlockItem(LTXIBlocks.RAILGUN_TURRET);
     // #endregion
 
     // Raw ores
@@ -224,7 +226,8 @@ public final class LTXIItems
     public static final DeferredItem<Item> DEEPSLATE_DUST = ITEMS.registerSimpleItem("deepslate_dust");
     public static final DeferredItem<Item> PERIDOTITE_DUST = ITEMS.registerSimpleItem("peridotite_dust");
     public static final DeferredItem<Item> RESINOUS_BIOMASS = ITEMS.registerSimpleItem("resinous_biomass");
-    public static final DeferredItem<Item> ACIDIC_BIOMASS = ITEMS.registerSimpleItem("acidic_biomass");
+    public static final DeferredItem<Item> ACIDIC_BIOMASS = ITEMS.registerSimpleItem("acidic_biomass", properties -> properties
+            .component(DataComponents.LORE, ItemLore.EMPTY.withLineAdded(Component.literal("Deprecated").setStyle(Style.EMPTY.withColor(ChatFormatting.RED).withItalic(false)))));
 
     // Plants
     public static final DeferredItem<BlockItem> SPARK_FRUIT = ITEMS.registerSimpleBlockItem(LTXIBlocks.SPARK_FRUIT, properties -> properties.food(
@@ -293,23 +296,23 @@ public final class LTXIItems
     public static final DeferredItem<Item> LASER_TECH_PART = registerSimpleLore("laser_tech_part", properties -> properties.rarity(Rarity.RARE));
 
     // Guide and Epsilon series tools
-    public static final DeferredItem<GuideTabletItem> GUIDE_TABLET = registerLTXGear("guide_tablet", GuideTabletItem::new);
-    public static final DeferredItem<EnergyDrillItem> EPSILON_DRILL = registerETool(LTXIIdentifiers.ID_EPSILON_DRILL, properties -> new EnergyDrillItem(properties, 5f, -2f));
-    public static final DeferredItem<EnergySwordItem> EPSILON_SWORD = registerETool(LTXIIdentifiers.ID_EPSILON_SWORD, properties -> new EnergySwordItem(properties, 9f, -1.5f));
-    public static final DeferredItem<EnergyShovelItem> EPSILON_SHOVEL = registerETool(LTXIIdentifiers.ID_EPSILON_SHOVEL, properties -> new EnergyShovelItem(properties, 7.5f, -2.2f));
-    public static final DeferredItem<EnergyAxeItem> EPSILON_AXE = registerETool(LTXIIdentifiers.ID_EPSILON_AXE, properties -> new EnergyAxeItem(properties, 12f, -2.8f));
-    public static final DeferredItem<EnergyHoeItem> EPSILON_HOE = registerETool(LTXIIdentifiers.ID_EPSILON_HOE, properties -> new EnergyHoeItem(properties, 3f, -1f));
-    public static final DeferredItem<EnergyWrenchItem> EPSILON_WRENCH = registerETool(LTXIIdentifiers.ID_EPSILON_WRENCH, EnergyWrenchItem::new);
-    public static final DeferredItem<EnergyShearsItem> EPSILON_SHEARS = registerETool(LTXIIdentifiers.ID_EPSILON_SHEARS, EnergyShearsItem::new);
-    public static final DeferredItem<EnergyBrushItem> EPSILON_BRUSH = registerETool(LTXIIdentifiers.ID_EPSILON_BRUSH, EnergyBrushItem::new);
-    public static final DeferredItem<EnergyFishingRodItem> EPSILON_FISHING_ROD = registerETool(LTXIIdentifiers.ID_EPSILON_FISHING_ROD, EnergyFishingRodItem::new);
-    public static final DeferredItem<EnergyLighterItem> EPSILON_LIGHTER = registerETool(LTXIIdentifiers.ID_EPSILON_LIGHTER, EnergyLighterItem::new);
+    public static final DeferredItem<GuideTabletItem> GUIDE_TABLET = upgradableGear("guide_tablet", GuideTabletItem::new);
+    public static final DeferredItem<EnergyDrillItem> EPSILON_DRILL = epsilonTool(LTXIIdentifiers.ID_EPSILON_DRILL, properties -> new EnergyDrillItem(properties, 5f, -2f));
+    public static final DeferredItem<EnergySwordItem> EPSILON_SWORD = epsilonTool(LTXIIdentifiers.ID_EPSILON_SWORD, properties -> new EnergySwordItem(properties, 9f, -1.5f));
+    public static final DeferredItem<EnergyShovelItem> EPSILON_SHOVEL = epsilonTool(LTXIIdentifiers.ID_EPSILON_SHOVEL, properties -> new EnergyShovelItem(properties, 7.5f, -2.2f));
+    public static final DeferredItem<EnergyAxeItem> EPSILON_AXE = epsilonTool(LTXIIdentifiers.ID_EPSILON_AXE, properties -> new EnergyAxeItem(properties, 12f, -2.8f));
+    public static final DeferredItem<EnergyHoeItem> EPSILON_HOE = epsilonTool(LTXIIdentifiers.ID_EPSILON_HOE, properties -> new EnergyHoeItem(properties, 3f, -1f));
+    public static final DeferredItem<EnergyWrenchItem> EPSILON_WRENCH = epsilonTool(LTXIIdentifiers.ID_EPSILON_WRENCH, EnergyWrenchItem::new);
+    public static final DeferredItem<EnergyShearsItem> EPSILON_SHEARS = epsilonTool(LTXIIdentifiers.ID_EPSILON_SHEARS, EnergyShearsItem::new);
+    public static final DeferredItem<EnergyBrushItem> EPSILON_BRUSH = epsilonTool(LTXIIdentifiers.ID_EPSILON_BRUSH, EnergyBrushItem::new);
+    public static final DeferredItem<EnergyFishingRodItem> EPSILON_FISHING_ROD = epsilonTool(LTXIIdentifiers.ID_EPSILON_FISHING_ROD, EnergyFishingRodItem::new);
+    public static final DeferredItem<EnergyLighterItem> EPSILON_LIGHTER = epsilonTool(LTXIIdentifiers.ID_EPSILON_LIGHTER, EnergyLighterItem::new);
 
     // LTX armor set
-    public static final DeferredItem<EnergyArmorItem> WONDERLAND_HEAD = registerLTXGear(LTXIIdentifiers.ID_WONDERLAND_HEAD, properties -> new EnergyArmorItem(properties, EquipmentSlot.HEAD, 3f));
-    public static final DeferredItem<EnergyArmorItem> WONDERLAND_BODY = registerLTXGear(LTXIIdentifiers.ID_WONDERLAND_BODY, properties -> new EnergyArmorItem(properties, EquipmentSlot.CHEST, 8f));
-    public static final DeferredItem<EnergyArmorItem> WONDERLAND_LEGS = registerLTXGear(LTXIIdentifiers.ID_WONDERLAND_LEGS, properties -> new EnergyArmorItem(properties, EquipmentSlot.LEGS, 6f));
-    public static final DeferredItem<EnergyArmorItem> WONDERLAND_FEET = registerLTXGear(LTXIIdentifiers.ID_WONDERLAND_FEET, properties -> new EnergyArmorItem(properties, EquipmentSlot.FEET, 3f));
+    public static final DeferredItem<EnergyArmorItem> WONDERLAND_HEAD = upgradableGear(LTXIIdentifiers.ID_WONDERLAND_HEAD, properties -> new EnergyArmorItem(properties, EquipmentSlot.HEAD, 3f));
+    public static final DeferredItem<EnergyArmorItem> WONDERLAND_BODY = upgradableGear(LTXIIdentifiers.ID_WONDERLAND_BODY, properties -> new EnergyArmorItem(properties, EquipmentSlot.CHEST, 8f));
+    public static final DeferredItem<EnergyArmorItem> WONDERLAND_LEGS = upgradableGear(LTXIIdentifiers.ID_WONDERLAND_LEGS, properties -> new EnergyArmorItem(properties, EquipmentSlot.LEGS, 6f));
+    public static final DeferredItem<EnergyArmorItem> WONDERLAND_FEET = upgradableGear(LTXIIdentifiers.ID_WONDERLAND_FEET, properties -> new EnergyArmorItem(properties, EquipmentSlot.FEET, 3f));
 
     // Chemicals
     public static final DeferredItem<Item> CORROSIVE_WEAPON_CHEMICAL = ITEMS.registerSimpleItem("corrosive_weapon_chemical");
@@ -332,48 +335,48 @@ public final class LTXIItems
     public static final DeferredItem<IOConfigCardItem> FLUIDS_IO_CONFIG_CARD = ITEMS.registerItem("fluids_io_config_card", properties -> new IOConfigCardItem(properties, ResourceType.FLUIDS), properties -> properties.stacksTo(1));
 
     // Signature weapons
-    public static final DeferredItem<WayfinderItem> WAYFINDER = registerLTXGear(LTXIIdentifiers.ID_WAYFINDER, WayfinderItem::new, properties -> properties
+    public static final DeferredItem<WayfinderItem> WAYFINDER = upgradableGear(LTXIIdentifiers.ID_WAYFINDER, WayfinderItem::new, properties -> properties
             .component(LimaCoreDataComponents.ENERGY_CAPACITY, 50_000)
             .component(LimaCoreDataComponents.ENERGY_USAGE, 5000)
             .component(LTXIDataComponents.LIGHT_COLORS, LightColors.DEFAULT_WEAPON_COLORS)
             .component(LTXIDataComponents.LIGHT_CHANNELS, LightChannels.DEFAULT_WEAPON_CHANNELS));
-    public static final DeferredItem<SerenityItem> SERENITY = registerLTXGear(LTXIIdentifiers.ID_SERENITY, SerenityItem::new, properties -> properties
+    public static final DeferredItem<SerenityItem> SERENITY = upgradableGear(LTXIIdentifiers.ID_SERENITY, SerenityItem::new, properties -> properties
             .component(DataComponents.USE_EFFECTS, new UseEffects(true, true, 1f))
             .component(LimaCoreDataComponents.ENERGY_CAPACITY, 100_000)
             .component(LimaCoreDataComponents.ENERGY_USAGE, 10_000)
             .component(LTXIDataComponents.LIGHT_COLORS, LightColors.DEFAULT_WEAPON_COLORS)
             .component(LTXIDataComponents.LIGHT_CHANNELS, LightChannels.DEFAULT_WEAPON_CHANNELS));
-    public static final DeferredItem<MirageItem> MIRAGE = registerLTXGear(LTXIIdentifiers.ID_MIRAGE, MirageItem::new, properties -> properties
+    public static final DeferredItem<MirageItem> MIRAGE = upgradableGear(LTXIIdentifiers.ID_MIRAGE, MirageItem::new, properties -> properties
             .component(LimaCoreDataComponents.ENERGY_CAPACITY, 150_000)
             .component(LimaCoreDataComponents.ENERGY_USAGE, 10_000)
             .component(LTXIDataComponents.LIGHT_COLORS, LightColors.DEFAULT_WEAPON_COLORS)
             .component(LTXIDataComponents.LIGHT_CHANNELS, LightChannels.DEFAULT_WEAPON_CHANNELS));
-    public static final DeferredItem<AuroraItem> AURORA = registerLTXGear(LTXIIdentifiers.ID_AURORA, AuroraItem::new, properties -> properties
+    public static final DeferredItem<AuroraItem> AURORA = upgradableGear(LTXIIdentifiers.ID_AURORA, AuroraItem::new, properties -> properties
             .component(LimaCoreDataComponents.ENERGY_CAPACITY, 2_500_000)
             .component(LimaCoreDataComponents.ENERGY_USAGE, 500_000)
             .component(LTXIDataComponents.MAX_HITS, 5)
             .component(LTXIDataComponents.BLOCK_PIERCE, 0.5d)
             .component(LTXIDataComponents.LIGHT_COLORS, LightColors.DEFAULT_WEAPON_COLORS)
             .component(LTXIDataComponents.LIGHT_CHANNELS, LightChannels.DEFAULT_WEAPON_CHANNELS));
-    public static final DeferredItem<HanabiItem> HANABI = registerLTXGear(LTXIIdentifiers.ID_HANABI, HanabiItem::new, properties -> properties
+    public static final DeferredItem<HanabiItem> HANABI = upgradableGear(LTXIIdentifiers.ID_HANABI, HanabiItem::new, properties -> properties
             .component(LimaCoreDataComponents.ENERGY_CAPACITY, 20_000_000)
             .component(LimaCoreDataComponents.ENERGY_USAGE, 10_000_000)
             .component(LTXIDataComponents.LIGHT_COLORS, LightColors.DEFAULT_WEAPON_COLORS)
             .component(LTXIDataComponents.LIGHT_CHANNELS, LightChannels.DEFAULT_WEAPON_CHANNELS)
             .component(LTXIDataComponents.GRENADE_TYPE, GrenadeType.SPARKLER));
-    public static final DeferredItem<StargazerItem> STARGAZER = registerLTXGear(LTXIIdentifiers.ID_STARGAZER, StargazerItem::new, properties -> properties
+    public static final DeferredItem<StargazerItem> STARGAZER = upgradableGear(LTXIIdentifiers.ID_STARGAZER, StargazerItem::new, properties -> properties
             .component(LimaCoreDataComponents.ENERGY_CAPACITY, 2_500_000)
             .component(LimaCoreDataComponents.ENERGY_USAGE, 500_000)
             .component(LTXIDataComponents.MAX_HITS, 2)
             .component(LTXIDataComponents.BLOCK_PIERCE, 0.34d)
             .component(LTXIDataComponents.LIGHT_COLORS, LightColors.DEFAULT_WEAPON_COLORS)
             .component(LTXIDataComponents.LIGHT_CHANNELS, LightChannels.DEFAULT_WEAPON_CHANNELS));
-    public static final DeferredItem<DaybreakItem> DAYBREAK = registerLTXGear(LTXIIdentifiers.ID_DAYBREAK, DaybreakItem::new, properties -> properties
+    public static final DeferredItem<DaybreakItem> DAYBREAK = upgradableGear(LTXIIdentifiers.ID_DAYBREAK, DaybreakItem::new, properties -> properties
             .component(LimaCoreDataComponents.ENERGY_CAPACITY, 20_000_000)
             .component(LimaCoreDataComponents.ENERGY_USAGE, 10_000_000)
             .component(LTXIDataComponents.LIGHT_COLORS, LightColors.DEFAULT_WEAPON_COLORS)
             .component(LTXIDataComponents.LIGHT_CHANNELS, LightChannels.DEFAULT_WEAPON_CHANNELS));
-    public static final DeferredItem<NovaItem> NOVA = registerLTXGear(LTXIIdentifiers.ID_NOVA, NovaItem::new, properties -> properties
+    public static final DeferredItem<NovaItem> NOVA = upgradableGear(LTXIIdentifiers.ID_NOVA, NovaItem::new, properties -> properties
             .component(LimaCoreDataComponents.ENERGY_CAPACITY, 50_000_000)
             .component(LimaCoreDataComponents.ENERGY_USAGE, 25_000_000)
             .component(LTXIDataComponents.MAX_HITS, 100)
@@ -390,19 +393,26 @@ public final class LTXIItems
 
     // Helpers
 
-    private static DeferredItem<BlockItem> registerMachineBlockItem(Holder<Block> holder)
+    private static <B extends Block, I extends BlockItem> DeferredItem<I> upgradableBlockItem(DeferredBlock<B> holder, BiFunction<B, Item.Properties, I> factory, UnaryOperator<Item.Properties> properties)
     {
-        return ITEMS.registerCustomBlockItem(holder, (block, properties) -> new MachineBlockItem(block, properties, false), properties -> properties.stacksTo(1));
+        return ITEMS.registerCustomBlockItem(holder.getId().getPath(), holder, factory, p -> properties.apply(p)
+                .stacksTo(1)
+                .component(LTXIDataComponents.UPGRADES, Upgrades.EMPTY));
     }
 
-    private static DeferredItem<BlockItem> registerMeshMachine(DeferredHolder<Block, ? extends PrimaryMeshBlock> holder)
+    private static DeferredItem<MachineBlockItem> simpleMachineBlock(DeferredBlock<?> holder)
     {
-        return ITEMS.registerCustomBlockItem(holder.getId().getPath(), holder, MeshMachineBlockItem::new, properties -> properties.stacksTo(1));
+        return upgradableBlockItem(holder, (b, p) -> new MachineBlockItem(b, p, false), UnaryOperator.identity());
     }
 
-    private static DeferredItem<BlockItem> registerTurretBlockItem(Holder<Block> holder)
+    private static DeferredItem<MeshMachineBlockItem> meshMachineBlock(DeferredBlock<? extends PrimaryMeshBlock> holder)
     {
-        return ITEMS.registerCustomBlockItem(holder, (block, properties) -> new MachineBlockItem(block, properties, true), properties -> properties.stacksTo(1).rarity(LTXIItemRarities.ltxGearRarity()));
+        return upgradableBlockItem(holder, MeshMachineBlockItem::new, UnaryOperator.identity());
+    }
+
+    private static DeferredItem<MachineBlockItem> turretBlockItem(DeferredBlock<?> holder)
+    {
+        return upgradableBlockItem(holder, (b, p) -> new MachineBlockItem(b, p, true), properties -> properties.rarity(LTXIItemRarities.ltxGearRarity()));
     }
 
     private static DeferredItem<Item> registerSimpleLore(String name, UnaryOperator<Item.Properties> properties)
@@ -418,19 +428,21 @@ public final class LTXIItems
         return registerSimpleLore(name, UnaryOperator.identity());
     }
 
-    private static <T extends Item> DeferredItem<T> registerLTXGear(String name, Function<Item.Properties, T> constructor, UnaryOperator<Item.Properties> properties)
+    private static <T extends Item> DeferredItem<T> upgradableGear(String name, Function<Item.Properties, T> constructor, UnaryOperator<Item.Properties> properties)
     {
-        return ITEMS.registerItem(name, constructor, p -> properties.apply(p).stacksTo(1).fireResistant().rarity(LTXIItemRarities.ltxGearRarity()));
+        return ITEMS.registerItem(name, constructor, p -> properties.apply(p)
+                .stacksTo(1).fireResistant().rarity(LTXIItemRarities.ltxGearRarity())
+                .component(LTXIDataComponents.UPGRADES, Upgrades.EMPTY));
     }
 
-    private static <T extends Item> DeferredItem<T> registerLTXGear(String name, Function<Item.Properties, T> constructor)
+    private static <T extends Item> DeferredItem<T> upgradableGear(String name, Function<Item.Properties, T> constructor)
     {
-        return registerLTXGear(name, constructor, UnaryOperator.identity());
+        return upgradableGear(name, constructor, UnaryOperator.identity());
     }
 
-    private static <T extends Item> DeferredItem<T> registerETool(String name, Function<Item.Properties, T> constructor)
+    private static <T extends Item> DeferredItem<T> epsilonTool(String name, Function<Item.Properties, T> constructor)
     {
-        return registerLTXGear(name, constructor, p -> p
+        return upgradableGear(name, constructor, p -> p
                 .component(LTXIDataComponents.LIGHT_COLORS, LightColors.DEFAULT_TOOL_COLORS)
                 .component(LTXIDataComponents.LIGHT_CHANNELS, LightChannels.DEFAULT_TOOL_CHANNELS));
     }
