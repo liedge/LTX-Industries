@@ -6,19 +6,21 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "ltxi:epsilon_drill"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 8,
-        "id": "ltxi:square_bracket_frame",
-        "tint": "#c761fa",
-        "width": 8,
-        "x": 7,
-        "y": 7
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "ltxi:epsilon_drill"
+        },
+        {
+          "type": "sprite",
+          "height": 8,
+          "id": "ltxi:square_bracket_frame",
+          "tint": "#c761fa",
+          "width": 8,
+          "x": 7,
+          "y": 7
+        }
+      ]
     },
     "title": {
       "translate": "upgrade.ltxi.enchantment.silk_touch"

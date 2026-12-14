@@ -78,7 +78,13 @@ public final class ItemLikeIconsRenderer
 
     private static int renderComposite(GuiGraphicsExtractor graphics, int x, int y, CompositeIcon icon)
     {
-        return render(graphics, icon.background(), x, y) + render(graphics, icon.foreground(), x, y);
+        int n = 0;
+        for (ItemLikeIcon layer : icon.layers())
+        {
+            n += render(graphics, layer, x, y);
+        }
+
+        return n;
     }
 
     @FunctionalInterface

@@ -6,19 +6,21 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "ltxi:epsilon_fishing_rod"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 9,
-        "id": "ltxi:plus",
-        "tint": "#9df143",
-        "width": 9,
-        "x": 6,
-        "y": 6
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "ltxi:epsilon_fishing_rod"
+        },
+        {
+          "type": "sprite",
+          "height": 9,
+          "id": "ltxi:plus",
+          "tint": "#9df143",
+          "width": 9,
+          "x": 6,
+          "y": 6
+        }
+      ]
     },
     "title": {
       "color": "#9DF143",

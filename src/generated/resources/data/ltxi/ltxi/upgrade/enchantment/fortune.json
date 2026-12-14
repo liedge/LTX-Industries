@@ -6,18 +6,20 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "ltxi:epsilon_drill"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 7,
-        "id": "ltxi:luck_overlay",
-        "width": 7,
-        "x": 8,
-        "y": 8
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "ltxi:epsilon_drill"
+        },
+        {
+          "type": "sprite",
+          "height": 7,
+          "id": "ltxi:luck_overlay",
+          "width": 7,
+          "x": 8,
+          "y": 8
+        }
+      ]
     },
     "title": {
       "translate": "upgrade.ltxi.enchantment.fortune"

@@ -5,16 +5,18 @@
     },
     "icon": {
       "type": "composite",
-      "background": "ltxi:neutral_grenade_core",
-      "foreground": {
-        "type": "sprite",
-        "height": 9,
-        "id": "ltxi:right_arrow",
-        "tint": "#deff70",
-        "width": 9,
-        "x": 6,
-        "y": 6
-      }
+      "layers": [
+        "ltxi:neutral_grenade_core",
+        {
+          "type": "sprite",
+          "height": 9,
+          "id": "ltxi:right_arrow",
+          "tint": "#ff9021",
+          "width": 9,
+          "x": 6,
+          "y": 6
+        }
+      ]
     },
     "title": {
       "translate": "upgrade.ltxi.hanabi_speed_boost"

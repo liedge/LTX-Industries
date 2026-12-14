@@ -3,6 +3,8 @@ package liedge.ltxindustries.lib.icon;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 
+import java.util.List;
+
 public interface ItemLikeIcon
 {
     Codec<ItemLikeIcon> CODEC = Codec.lazyInitialized(() ->
@@ -15,13 +17,6 @@ public interface ItemLikeIcon
 
     default ItemLikeIcon add(ItemLikeIcon foreground)
     {
-        if (getType().isValidCompositeLayer() && foreground.getType().isValidCompositeLayer())
-        {
-            return new CompositeIcon(this, foreground);
-        }
-        else
-        {
-            throw new UnsupportedOperationException("Background or foreground icon cannot be used as a composite layer type.");
-        }
+        return new CompositeIcon(List.of(this, foreground));
     }
 }

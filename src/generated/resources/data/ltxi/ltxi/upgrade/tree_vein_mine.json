@@ -6,19 +6,21 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "minecraft:oak_log"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 7,
-        "id": "ltxi:zigzag_right_arrow",
-        "tint": "#deff70",
-        "width": 10,
-        "x": 5,
-        "y": 8
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "minecraft:oak_log"
+        },
+        {
+          "type": "sprite",
+          "height": 7,
+          "id": "ltxi:zigzag_right_arrow",
+          "tint": "#deff70",
+          "width": 10,
+          "x": 5,
+          "y": 8
+        }
+      ]
     },
     "title": {
       "translate": "upgrade.ltxi.tree_vein_mine"

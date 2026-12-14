@@ -6,16 +6,18 @@
     },
     "icon": {
       "type": "composite",
-      "background": "ltxi:razor",
-      "foreground": {
-        "type": "sprite",
-        "height": 7,
-        "id": "ltxi:ring",
-        "tint": "#0ea5eb",
-        "width": 7,
-        "x": 8,
-        "y": 8
-      }
+      "layers": [
+        "ltxi:razor",
+        {
+          "type": "sprite",
+          "height": 7,
+          "id": "ltxi:ring",
+          "tint": "#0ea5eb",
+          "width": 7,
+          "x": 8,
+          "y": 8
+        }
+      ]
     },
     "title": {
       "color": "#9DF143",

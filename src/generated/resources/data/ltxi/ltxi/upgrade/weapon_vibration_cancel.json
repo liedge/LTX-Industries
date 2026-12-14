@@ -5,18 +5,20 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "minecraft:sculk_sensor"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 9,
-        "id": "ltxi:red_x_overlay",
-        "width": 9,
-        "x": 6,
-        "y": 6
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "minecraft:sculk_sensor"
+        },
+        {
+          "type": "sprite",
+          "height": 9,
+          "id": "ltxi:red_x_overlay",
+          "width": 9,
+          "x": 6,
+          "y": 6
+        }
+      ]
     },
     "title": {
       "translate": "upgrade.ltxi.weapon_vibration_cancel"

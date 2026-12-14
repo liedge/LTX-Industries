@@ -1,19 +1,21 @@
 {
   "icon": {
     "type": "composite",
-    "background": {
-      "type": "item",
-      "id": "minecraft:water_bucket"
-    },
-    "foreground": {
-      "type": "sprite",
-      "height": 7,
-      "id": "ltxi:ring",
-      "tint": "#0ea5eb",
-      "width": 7,
-      "x": 8,
-      "y": 8
-    }
+    "layers": [
+      {
+        "type": "item",
+        "id": "minecraft:water_bucket"
+      },
+      {
+        "type": "sprite",
+        "height": 7,
+        "id": "ltxi:ring",
+        "tint": "#0ea5eb",
+        "width": 7,
+        "x": 8,
+        "y": 8
+      }
+    ]
   },
   "title": {
     "translate": "recipe_mode.ltxi.ambient_fluids"

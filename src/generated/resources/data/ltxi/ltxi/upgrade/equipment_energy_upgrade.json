@@ -6,19 +6,21 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "ltxi:medium_voltaic_cell"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 9,
-        "id": "ltxi:plus",
-        "tint": "#8bd1f0",
-        "width": 9,
-        "x": 6,
-        "y": 6
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "ltxi:medium_voltaic_cell"
+        },
+        {
+          "type": "sprite",
+          "height": 9,
+          "id": "ltxi:plus",
+          "tint": "#8bd1f0",
+          "width": 9,
+          "x": 6,
+          "y": 6
+        }
+      ]
     },
     "title": {
       "color": "#8BD1F0",

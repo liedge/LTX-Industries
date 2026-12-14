@@ -6,19 +6,21 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "ltxi:geo_synthesizer"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 9,
-        "id": "ltxi:plus",
-        "tint": "#708ce1",
-        "width": 9,
-        "x": 6,
-        "y": 6
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "ltxi:geo_synthesizer"
+        },
+        {
+          "type": "sprite",
+          "height": 9,
+          "id": "ltxi:plus",
+          "tint": "#708ce1",
+          "width": 9,
+          "x": 6,
+          "y": 6
+        }
+      ]
     },
     "title": {
       "color": "aqua",

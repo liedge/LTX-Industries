@@ -6,19 +6,21 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "minecraft:gold_ore"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 7,
-        "id": "ltxi:zigzag_right_arrow",
-        "tint": "#deff70",
-        "width": 10,
-        "x": 5,
-        "y": 8
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "minecraft:gold_ore"
+        },
+        {
+          "type": "sprite",
+          "height": 7,
+          "id": "ltxi:zigzag_right_arrow",
+          "tint": "#deff70",
+          "width": 10,
+          "x": 5,
+          "y": 8
+        }
+      ]
     },
     "title": {
       "color": "yellow",

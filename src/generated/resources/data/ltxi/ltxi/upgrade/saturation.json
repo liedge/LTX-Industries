@@ -6,19 +6,21 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "minecraft:pumpkin_pie"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 9,
-        "id": "ltxi:up_arrow",
-        "tint": "#9df143",
-        "width": 9,
-        "x": 6,
-        "y": 6
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "minecraft:pumpkin_pie"
+        },
+        {
+          "type": "sprite",
+          "height": 9,
+          "id": "ltxi:up_arrow",
+          "tint": "#9df143",
+          "width": 9,
+          "x": 6,
+          "y": 6
+        }
+      ]
     },
     "title": {
       "translate": "upgrade.ltxi.saturation"

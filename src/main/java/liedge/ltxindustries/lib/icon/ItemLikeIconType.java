@@ -23,11 +23,6 @@ public enum ItemLikeIconType implements StringRepresentable
         this.codec = codec;
     }
 
-    public boolean isValidCompositeLayer()
-    {
-        return this != NONE && this != COMPOSITE;
-    }
-
     public MapCodec<? extends ItemLikeIcon> getCodec()
     {
         return codec;

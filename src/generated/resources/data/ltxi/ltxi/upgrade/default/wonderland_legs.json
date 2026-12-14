@@ -6,19 +6,21 @@
     },
     "icon": {
       "type": "composite",
-      "background": {
-        "type": "item",
-        "id": "ltxi:wonderland_legs"
-      },
-      "foreground": {
-        "type": "sprite",
-        "height": 7,
-        "id": "ltxi:ring",
-        "tint": "#0ea5eb",
-        "width": 7,
-        "x": 8,
-        "y": 8
-      }
+      "layers": [
+        {
+          "type": "item",
+          "id": "ltxi:wonderland_legs"
+        },
+        {
+          "type": "sprite",
+          "height": 7,
+          "id": "ltxi:ring",
+          "tint": "#0ea5eb",
+          "width": 7,
+          "x": 8,
+          "y": 8
+        }
+      ]
     },
     "title": {
       "translate": "upgrade.ltxi.default.wonderland_legs"

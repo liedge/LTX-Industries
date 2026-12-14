@@ -441,7 +441,7 @@ public final class LTXIUpgrades
                 .setMaxRank(2)
                 .withEffect(WEAPON_RANGE, ValueOperation.of(LinearDouble.linearIncrement(0.5d), MathOperation.ADD))
                 .tooltip(TranslatableTooltip.create(LTXILangKeys.PROJECTILE_SPEED_UPGRADE, ValueComponent.of(LinearDouble.linearIncrement(0.5d), ValueFormat.SIGNED_FLAT_NUMBER, ValueSentiment.POSITIVE)))
-                .effectIcon(SpriteIcon.create("neutral_grenade_core").add(rightArrow(0xdeff70)))
+                .effectIcon(SpriteIcon.create("neutral_grenade_core").add(rightArrow(0xff9021)))
                 .register(context);
         Upgrade.builder(WEAPON_VIBRATION_CANCEL)
                 .forEquipment(projectileWeapons)
