@@ -1,0 +1,13 @@
+{
+  "type": "ltxi:air_scrubbing",
+  "fluid_results": [
+    {
+      "amount": 1000,
+      "id": "ltxi:argon"
+    }
+  ],
+  "location": {
+    "dimension": "minecraft:the_end"
+  },
+  "mode": "ltxi:enhanced_inert_gas_filter"
+}

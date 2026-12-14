@@ -68,6 +68,7 @@ but is perfect for high-stress applications.
 <ItemImage id="tungsten_slatesteel_ingot" scale="2" />
 
 <ItemGrid>
+<ItemIcon id="raw_tungstite" />
 <ItemIcon id="tungsten_trioxide" />
 <ItemIcon id="slatesteel_dust" />
 <ItemIcon id="tungsten_slatesteel_dust" />
@@ -87,14 +88,17 @@ and [Nitrogen](elements_base.md#nitrogen) gas must be used for shielding.
 <ItemImage id="rhenium_ingot" scale="2" />
 
 <ItemGrid>
+<ItemIcon id="raw_rheniite" />
 <ItemIcon id="rhenium_7_oxide" />
 <ItemIcon id="ammonium_perrhenate" />
 <ItemIcon id="rhenium_dust" />
 </ItemGrid>
 
-Rhenium metal is used to build our top of the line technology. Like Tungsten, it cannot be found in nature without
-extensive recovery efforts. Being by collecting Rhenium(VII) Oxide from copper ores during the [fifth stage](../ore_processing.md#stage-5)
-of the ore processing line. Reacting with [Ammonia](elements_compound.md#ammonia) in the [Chem Lab](../machines/processing/chem_lab.md)
-will yield Ammonium Perrhenate, but this is still not in a usable state. Further reduction in the Chem Lab with
-[Hydrogen](elements_base.md#hydrogen) gas will produce Rhenium dust. Finally, smelt the Rhenium dust in the Arc Furnace
-to yield Rhenium Ingots. This process is lengthy and requires Argon gas for shielding.
+Rhenium metal is used to build our most advanced tech. To begin, you will need some Raw Rheniite. This ore can only
+be produced by the [Electrokinetic Excavation Unit](../machines/resource/electrokinetic_miner.md) with the **required**
+Rare Metals mining focus upgrade module. Begin by reducing Raw Rheniite with Oxygen in the [Arc Furnace](../machines/processing/arc_furnace.md).
+This will yield Rhenium(VII) Oxide and some sulfur. React Rhenium(VII) Oxide and [Ammonia](../resources/elements_compound.md#ammonia)
+in the [Chem Lab](../machines/processing/chem_lab.md) to produce Ammonium Perrhenate. Further reduce with
+[Hydrogen](../resources/elements_base.md#hydrogen) in the Chem Lab to produce raw Rhenium Dust. Rhenium metal dust's
+melting point is far too high for a normal furnace to handle. Smelt it in the Arc Furnace to produce Rhenium Ingots.
+This process is lengthy and will require [Argon](../resources/elements_base.md#argon) gas to shield the process.

@@ -2,17 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "c": "ltxi:t1_circuit",
-    "g": "ltxi:titanium_glass",
-    "s": "minecraft:paper",
+    "c": "ltxi:circuit_board",
+    "g": "#c:glass_blocks/cheap",
+    "h": "#c:ingots/iron",
     "t": "#c:ingots/titanium"
   },
   "pattern": [
-    "gsg",
-    "tct"
+    "hch",
+    "tgt"
   ],
   "result": {
     "count": 2,
-    "id": "ltxi:empty_fabrication_blueprint"
+    "id": "ltxi:empty_upgrade_module"
   }
 }

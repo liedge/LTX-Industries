@@ -1,0 +1,26 @@
+{
+  "type": "ltxi:arc_smelting",
+  "craft_time": 600,
+  "fluid_inputs": [
+    {
+      "amount": 7000,
+      "ingredient": "#c:oxygen"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 2,
+      "ingredient": "#c:raw_materials/rheniite"
+    }
+  ],
+  "item_results": [
+    {
+      "count": 2,
+      "id": "ltxi:rhenium_7_oxide"
+    },
+    {
+      "count": 4,
+      "id": "ltxi:sulfur_dust"
+    }
+  ]
+}

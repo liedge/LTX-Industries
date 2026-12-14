@@ -105,7 +105,7 @@ public class LTXIndustriesClient
             event.register(gas.apply(0x27306e), LTXIFluids.NITROGEN, LTXIFluids.FLOWING_NITROGEN);
             event.register(gas.apply(0x91a5d5), LTXIFluids.OXYGEN, LTXIFluids.FLOWING_OXYGEN);
             event.register(gas.apply(0xccf76f), LTXIFluids.CHLORINE, LTXIFluids.FLOWING_CHLORINE);
-            event.register(gas.apply(0x8f73f6), LTXIFluids.ARGON, LTXIFluids.FLOWING_ARGON);
+            event.register(gas.apply(LTXIConstants.ARGON_PURPLE), LTXIFluids.ARGON, LTXIFluids.FLOWING_ARGON);
             event.register(gas.apply(0x50acf2), LTXIFluids.METHANE, LTXIFluids.FLOWING_METHANE);
             event.register(gas.apply(0x71ff5e), LTXIFluids.SULPHURINE, LTXIFluids.FLOWING_SULPHURINE);
             event.register(waterBase.apply(0x43d5ee), LTXIFluids.SEA_WATER, LTXIFluids.FLOWING_SEA_WATER);

@@ -22,6 +22,8 @@ class BlockEntityTagsGen extends LimaTagsProvider.RegistryTags<BlockEntityType<?
     @Override
     protected void addTags(HolderLookup.Provider provider)
     {
+        buildTag(DIGITAL_COOKERS).add(DIGITAL_FURNACE, DIGITAL_SMOKER, DIGITAL_BLAST_FURNACE);
+
         buildTag(STANDARD_UPGRADABLE_MACHINES).add(
                 DIGITAL_FURNACE,
                 DIGITAL_SMOKER,

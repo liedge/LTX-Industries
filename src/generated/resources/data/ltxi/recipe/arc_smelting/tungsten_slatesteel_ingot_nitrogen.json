@@ -3,7 +3,7 @@
   "craft_time": 1200,
   "fluid_inputs": [
     {
-      "amount": 500,
+      "amount": 1000,
       "ingredient": "ltxi:nitrogen"
     }
   ],

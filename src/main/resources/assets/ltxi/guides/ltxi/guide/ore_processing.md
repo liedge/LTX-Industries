@@ -51,14 +51,13 @@ The [Voltaic Injector](machines/processing/voltaic_injector.md) refines Washed O
 [Olivine](resources/gems.md#olivine) crystal to craft the Voltaic Injector, so you should already have a HydroSieve
 setup for passively producing at least Olivine.
 
-### Pyroxene and Tungsten
+### Tungsten
 
 <ItemGrid>
-<ItemIcon id="pyroxene" />
 <ItemIcon id="tungsten_trioxide" />
 </ItemGrid>
 
-Pyroxene and Tungsten Trioxide will appear as byproducts from Olivine and Titanium processing.
+Tungsten Trioxide will appear as byproducts from Titanium processing.
 
 ## Stage 4
 
@@ -71,12 +70,3 @@ for ore processing is recommended.
 The [ElectroCentrifuge](machines/processing/electrocentrifuge.md) will precipitate Ore Solution into Ore Crystals with
 [Hydrochloric Acid](resources/acids.md#hydrochloric-acid). Once again, a dedicated supply line of acid is recommended
 since the waste products from Silicone Rubber and Fluoropolymer production is not enough.
-
-### Rhenium(VII) Oxide
-
-<ItemGrid>
-<ItemIcon id="rhenium_7_oxide" />
-</ItemGrid>
-
-Rhenium(VII) Oxide will appear at the very end of processing Copper ores. If acid supply is somehow a bottleneck
-this late in the progression tree, prioritize copper ores as Rhenium is used for the best upgrades and equipment.

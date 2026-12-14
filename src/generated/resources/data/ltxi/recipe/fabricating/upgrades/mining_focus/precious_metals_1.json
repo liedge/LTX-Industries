@@ -1,0 +1,46 @@
+{
+  "type": "ltxi:fabricating",
+  "energy_required": 10000000,
+  "group": "upgrade/electrokinetic_miner",
+  "item_inputs": [
+    {
+      "ingredient": "ltxi:empty_upgrade_module"
+    },
+    {
+      "ingredient": "ltxi:t3_circuit"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 4,
+      "ingredient": "ltxi:medium_voltaic_cell"
+    },
+    {
+      "count": 2,
+      "ingredient": "ltxi:optical_tech_part"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:gems/olivine"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:ingots/gold"
+    },
+    {
+      "count": 6,
+      "ingredient": "#c:ingots/silver"
+    }
+  ],
+  "result": {
+    "components": {
+      "ltxi:upgrade": {
+        "upgrade": "ltxi:mining_focus/precious_metals"
+      }
+    },
+    "count": 1,
+    "id": "ltxi:upgrade_module"
+  }
+}

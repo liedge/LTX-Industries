@@ -14,9 +14,9 @@ navigation:
 
 Sulfuric Acid is the basis of polymer chemistry, circuit etching, and organic material dissolution. It is also used
 by the [fourth stage](../ore_processing.md#stage-4) of the ore processing chain. This acid may be produced by
-[Mixing](../machines/processing/mixer.md) the [crushed pulp](vitriol_berries.md#acidic-biomass) of Vitriol Berries and
-Water. Alternatively, [Sulphurine](elements_compound.md#sulphurine) may undergo a controlled but slow reaction
-with Water in the [Chem Lab](../machines/processing/chem_lab.md) to yield Sulfuric Acid.
+[Mixing](../machines/processing/mixer.md) water and [Vitriol Berries](vitriol_berries.md). Alternatively,
+[Sulphurine](elements_compound.md#sulphurine) may be reacted with Water in the [Chem Lab](../machines/processing/chem_lab.md)
+to yield Sulfuric Acid.
 
 ## Hydrochloric Acid
 

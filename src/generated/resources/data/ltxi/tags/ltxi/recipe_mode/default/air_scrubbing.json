@@ -1,8 +1,9 @@
 {
   "values": [
     "ltxi:ambient_fluids",
-    "ltxi:ambient_gases",
     "ltxi:localized_fluids",
-    "ltxi:localized_gases"
+    "ltxi:localized_gases",
+    "ltxi:air_filtration",
+    "ltxi:inert_gas_filter"
   ]
 }

@@ -1,21 +1,16 @@
 package liedge.ltxindustries.registry.game;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-import it.unimi.dsi.fastutil.Pair;
 import liedge.limacore.util.LimaLootUtil;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.lib.upgrades.UpgradeContexts;
 import liedge.ltxindustries.lib.upgrades.effect.*;
 import liedge.ltxindustries.lib.upgrades.effect.entity.EntityUpgradeEffect;
-import liedge.ltxindustries.lib.upgrades.value.ContextlessValue;
 import liedge.ltxindustries.lib.weapons.GrenadeType;
 import liedge.ltxindustries.lib.weapons.WeaponReloadSource;
 import liedge.ltxindustries.registry.LTXIRegistries;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.damagesource.DamageType;
@@ -85,7 +80,7 @@ public final class LTXIUpgradeEffectComponents
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ValueOperation>>> TICKS_PER_OPERATION = COMPONENTS.registerValue("ticks_per_operation");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<ValueOperation>>> PARALLEL_OPERATIONS = COMPONENTS.registerValue("parallel_operations");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UnlockRecipeMode>> UNLOCK_RECIPE_MODE = COMPONENTS.register("unlock_recipe_mode", () -> UpgradeDataComponentType.create(UnlockRecipeMode.CODEC));
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<Pair<String, ContextlessValue>>>> MINING_WEIGHTS = COMPONENTS.registerMiningWeights();
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<MiningWeight>>> MINING_WEIGHTS = COMPONENTS.register("mining_weights", () -> UpgradeDataComponentType.createList(MiningWeight.CODEC));
     //#endregion
 
     private static class Register extends DeferredRegister<DataComponentType<?>>
@@ -113,16 +108,6 @@ public final class LTXIUpgradeEffectComponents
         public DeferredHolder<DataComponentType<?>, DataComponentType<List<TargetableEffect<EntityUpgradeEffect>>>> registerTargetableEntity(String name, ContextKeySet params)
         {
             return register(name, () -> UpgradeDataComponentType.customTargetable(EntityUpgradeEffect.DIRECT_CODEC, params));
-        }
-
-        public DeferredHolder<DataComponentType<?>, DataComponentType<List<Pair<String, ContextlessValue>>>> registerMiningWeights()
-        {
-            Codec<Pair<String, ContextlessValue>> codec = RecordCodecBuilder.create(i -> i.group(
-                    ExtraCodecs.NON_EMPTY_STRING.fieldOf("group").forGetter(Pair::left),
-                    ContextlessValue.CODEC.fieldOf("weight").forGetter(Pair::second))
-                    .apply(i, Pair::of));
-
-            return register("mining_weights", () -> UpgradeDataComponentType.customList(codec));
         }
     }
 }

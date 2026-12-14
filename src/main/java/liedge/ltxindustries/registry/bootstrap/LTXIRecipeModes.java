@@ -1,6 +1,5 @@
 package liedge.ltxindustries.registry.bootstrap;
 
-import liedge.ltxindustries.LTXIConstants;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.lib.icon.ItemIcon;
 import liedge.ltxindustries.lib.icon.SpriteIcon;
@@ -12,8 +11,9 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 
-import static liedge.ltxindustries.data.generation.LTXIBootstrapUtil.defaultRing;
-import static liedge.ltxindustries.data.generation.LTXIBootstrapUtil.ring;
+import static liedge.ltxindustries.LTXIConstants.ARGON_PURPLE;
+import static liedge.ltxindustries.LTXIConstants.ELECTRIC_GREEN;
+import static liedge.ltxindustries.data.generation.LTXIBootstrapUtil.*;
 import static liedge.ltxindustries.recipe.RecipeMode.builder;
 
 public final class LTXIRecipeModes
@@ -21,6 +21,7 @@ public final class LTXIRecipeModes
     private LTXIRecipeModes() {}
 
     public static final ResourceKey<RecipeMode> ELEMENT_EXTRACTION = key("element_extraction");
+    public static final ResourceKey<RecipeMode> ENHANCED_ELEMENT_EXTRACTION = key("enhanced_element_extraction");
     public static final ResourceKey<RecipeMode> DYE_EXTRACTION = key("dye_extraction");
     public static final ResourceKey<RecipeMode> CHEM_DISSOLUTION = key("chemical_dissolve");
 
@@ -34,9 +35,11 @@ public final class LTXIRecipeModes
 
     // Atmospheric Scrubber modes
     public static final ResourceKey<RecipeMode> AMBIENT_FLUIDS = key("ambient_fluids");
-    public static final ResourceKey<RecipeMode> AMBIENT_GASES = key("ambient_gases");
     public static final ResourceKey<RecipeMode> LOCALIZED_FLUIDS = key("localized_fluids");
     public static final ResourceKey<RecipeMode> LOCALIZED_GASES = key("localized_gases");
+    public static final ResourceKey<RecipeMode> AIR_FILTRATION = key("air_filtration");
+    public static final ResourceKey<RecipeMode> INERT_GAS_FILTER = key("inert_gas_filter");
+    public static final ResourceKey<RecipeMode> ENHANCED_INERT_GAS_FILTER = key("enhanced_inert_gas_filter");
 
     // Bio/ARU Garden modes
     public static final ResourceKey<RecipeMode> GS_FARMING = key("farming");
@@ -51,7 +54,8 @@ public final class LTXIRecipeModes
 
     public static void bootstrap(BootstrapContext<RecipeMode> context)
     {
-        builder(ELEMENT_EXTRACTION).icon(SpriteIcon.create("sodium_ion")).styledName(LTXIConstants.ELECTRIC_GREEN).register(context);
+        builder(ELEMENT_EXTRACTION).icon(SpriteIcon.create("sodium_ion")).styledName(ELECTRIC_GREEN).register(context);
+        builder(ENHANCED_ELEMENT_EXTRACTION).icon(SpriteIcon.create("sodium_ion").add(plusOverlay(ELECTRIC_GREEN))).styledName(ELECTRIC_GREEN).register(context);
         builder(DYE_EXTRACTION).icon(ItemIcon.of(Items.LIME_DYE)).register(context);
         builder(CHEM_DISSOLUTION).icon(ItemIcon.of(LTXIItems.SULFURIC_ACID_BUCKET)).register(context);
 
@@ -59,12 +63,14 @@ public final class LTXIRecipeModes
         builder(GEAR_PRESSING).icon(ItemIcon.of(LTXIItems.TITANIUM_GEAR)).register(context);
 
         builder(UNSHIELDED_SMELTING).icon(ItemIcon.of(LTXIItems.SLATESTEEL_INGOT)).register(context);
-        builder(INERT_SMELTING).icon(SpriteIcon.create("gas_smelting")).styledName(0x8f73f6).register(context);
+        builder(INERT_SMELTING).icon(SpriteIcon.create("gas_smelting")).styledName(ARGON_PURPLE).register(context);
 
         builder(AMBIENT_FLUIDS).icon(ItemIcon.of(Items.WATER_BUCKET).add(defaultRing())).register(context);
-        builder(AMBIENT_GASES).icon(ItemIcon.of(LTXIItems.ARGON_BUCKET).add(defaultRing())).register(context);
         builder(LOCALIZED_FLUIDS).icon(ItemIcon.of(Items.WATER_BUCKET).add(ring(0xdeff70))).styledName(ChatFormatting.YELLOW).register(context);
         builder(LOCALIZED_GASES).icon(ItemIcon.of(LTXIItems.ARGON_BUCKET).add(ring(0xdeff70))).styledName(ChatFormatting.YELLOW).register(context);
+        builder(AIR_FILTRATION).icon(SpriteIcon.create("respirator").add(defaultRing())).register(context);
+        builder(INERT_GAS_FILTER).icon(SpriteIcon.create("inert_gas_filter")).register(context);
+        builder(ENHANCED_INERT_GAS_FILTER).icon(SpriteIcon.create("inert_gas_filter").add(plusOverlay(ARGON_PURPLE))).styledName(ARGON_PURPLE).register(context);
 
         builder(GS_FARMING).icon(ItemIcon.of(Items.WHEAT)).register(context);
         builder(GS_WOODS).icon(ItemIcon.of(Items.OAK_LOG)).register(context);

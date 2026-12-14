@@ -30,6 +30,7 @@ public final class LTXIConstants
     public static final int ELECTRIC_GREEN = ARGB.opaque(0xdeff70);
     public static final int ACID_GREEN = ARGB.opaque(0x39e622);
     public static final int GLOOM_BLUE = ARGB.opaque(0x0590fa);
+    public static final int ARGON_PURPLE = ARGB.opaque(0x8f73f6);
 
     //#endregion
 }

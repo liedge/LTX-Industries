@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "ltxi:t1_circuit",
+    "g": "ltxi:titanium_glass",
+    "h": "ltxi:polymer",
+    "t": "#c:ingots/titanium"
+  },
+  "pattern": [
+    "hch",
+    "tgt"
+  ],
+  "result": {
+    "count": 4,
+    "id": "ltxi:empty_upgrade_module"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "type": "ltxi:electro_centrifuging",
-  "craft_time": 300,
+  "craft_time": 200,
   "fluid_results": [
     {
       "amount": 250,

@@ -1,0 +1,34 @@
+{
+  "display": {
+    "category": "mining_focus",
+    "description": {
+      "translate": "upgrade.ltxi.mining_focus.precious_metals.desc"
+    },
+    "icon": {
+      "type": "composite",
+      "layers": [
+        "ltxi:mining_focus_0",
+        {
+          "type": "sprite",
+          "id": "ltxi:mining_focus_1",
+          "tint": "#3da6fc"
+        }
+      ]
+    },
+    "title": {
+      "translate": "upgrade.ltxi.mining_focus.precious_metals"
+    }
+  },
+  "effects": {
+    "ltxi:mining_weights": [
+      {
+        "group": "precious_metals",
+        "weight": 1.0
+      }
+    ]
+  },
+  "exclusive_set": "#ltxi:mining_focus_groups",
+  "users": {
+    "block_entities": "ltxi:electrokinetic_miner"
+  }
+}

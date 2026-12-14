@@ -1,0 +1,32 @@
+{
+  "display": {
+    "category": "recipe_modes",
+    "description": {
+      "translate": "upgrade.ltxi.recipe_mode.enhanced_inert_gas_filter.desc"
+    },
+    "icon": {
+      "type": "composite",
+      "layers": [
+        "ltxi:inert_gas_filter",
+        {
+          "type": "sprite",
+          "height": 9,
+          "id": "ltxi:plus",
+          "tint": "#8f73f6",
+          "width": 9,
+          "x": 6,
+          "y": 6
+        }
+      ]
+    },
+    "title": {
+      "translate": "upgrade.ltxi.recipe_mode.enhanced_inert_gas_filter"
+    }
+  },
+  "effects": {
+    "ltxi:unlock_recipe_mode": "ltxi:enhanced_inert_gas_filter"
+  },
+  "users": {
+    "block_entities": "ltxi:atmospheric_scrubber"
+  }
+}

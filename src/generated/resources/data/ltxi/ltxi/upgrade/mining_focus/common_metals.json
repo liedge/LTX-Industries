@@ -1,0 +1,34 @@
+{
+  "display": {
+    "category": "mining_focus",
+    "description": {
+      "translate": "upgrade.ltxi.mining_focus.common_metals.desc"
+    },
+    "icon": {
+      "type": "composite",
+      "layers": [
+        "ltxi:mining_focus_0",
+        {
+          "type": "sprite",
+          "id": "ltxi:mining_focus_1",
+          "tint": "#1eff00"
+        }
+      ]
+    },
+    "title": {
+      "translate": "upgrade.ltxi.mining_focus.common_metals"
+    }
+  },
+  "effects": {
+    "ltxi:mining_weights": [
+      {
+        "group": "common_metals",
+        "weight": 2.0
+      }
+    ]
+  },
+  "exclusive_set": "#ltxi:mining_focus_groups",
+  "users": {
+    "block_entities": "ltxi:electrokinetic_miner"
+  }
+}

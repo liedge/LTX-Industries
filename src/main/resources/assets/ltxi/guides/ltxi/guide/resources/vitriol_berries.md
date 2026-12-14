@@ -44,13 +44,13 @@ a berry. Existing vine blocks will **not** generate berries over time.
 - Right-click a Bilevine that has berries to harvest the Vitriol Berry. This will not affect the vine.
 - You can produce a large amount of berries in a short amount of time, as long as you have enough bone meal.
 
+> Both methods of harvesting are affected by <Color id="light_purple">Fortune</Color>. Friendly reminder that the ε-Series
+> Shears comes pre-installed with Fortune III.
+
 ## Usage
 
-### Acidic Biomass
+<ItemImage id="sulfuric_acid_bucket" />
 
-<ItemImage id="acidic_biomass" />
-
-Vitriol Berries love feasting on the ambient [Sulphurine](elements_compound.md#sulphurine) of the Nether, so their
-pulp is full of organic sulfuric compounds. [Grinding](../machines/processing/grinder.md) the berries into pulp
-and [Mixing](../machines/processing/mixer.md) it with water is the easiest and likely first method you will use to
-produce [Sulfuric Acid](acids.md#sulfuric-acid).
+Vitriol Berries love feasting on the ambient [Sulphurine](elements_compound.md#sulphurine)-rich Nether air, so their
+pulp is full of organic sulfuric compounds. Blending some berries with water in a [Mixer](../machines/processing/mixer.md)
+will produce [Sulfuric Acid](acids.md#sulfuric-acid).

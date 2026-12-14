@@ -1,0 +1,22 @@
+{
+  "type": "ltxi:arc_smelting",
+  "craft_time": 600,
+  "fluid_inputs": [
+    {
+      "amount": 500,
+      "ingredient": "ltxi:argon"
+    }
+  ],
+  "item_inputs": [
+    {
+      "ingredient": "#c:dusts/tungsten_slatesteel"
+    }
+  ],
+  "item_results": [
+    {
+      "count": 1,
+      "id": "ltxi:tungsten_slatesteel_ingot"
+    }
+  ],
+  "mode": "ltxi:inert_smelting"
+}

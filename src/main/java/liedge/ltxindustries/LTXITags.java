@@ -200,6 +200,7 @@ public final class LTXITags
     {
         private BlockEntities() {}
 
+        public static final TagKey<BlockEntityType<?>> DIGITAL_COOKERS = tag("digital_cookers");
         public static final TagKey<BlockEntityType<?>> STANDARD_UPGRADABLE_MACHINES = tag("upgradable/standard");
         public static final TagKey<BlockEntityType<?>> STANDARD_PARALLEL_UPGRADABLE = tag("upgradable/standard_parallel");
         public static final TagKey<BlockEntityType<?>> TURRETS = tag("turrets");
@@ -220,6 +221,7 @@ public final class LTXITags
 
         public static final TagKey<Upgrade> MACHINE_TIER = tag("machine_tier");
         public static final TagKey<Upgrade> PARALLEL_OPS_UPGRADES = tag("parallel_ops");
+        public static final TagKey<Upgrade> MINING_FOCUS_GROUPS = tag("mining_focus_groups");
 
         private static TagKey<Upgrade> tag(String name)
         {

@@ -8,6 +8,7 @@ import liedge.limacore.world.loot.level.DispatchLevelBasedValue;
 import liedge.limacore.world.loot.number.ToolEnchantmentLevel;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.advancements.criterion.GrenadeElementSubPredicate;
+import liedge.ltxindustries.lib.upgrades.effect.MiningWeight;
 import liedge.ltxindustries.lib.weapons.GrenadeType;
 import liedge.ltxindustries.registry.bootstrap.LTXIEnchantments;
 import liedge.ltxindustries.registry.game.LTXIBlocks;
@@ -236,11 +237,11 @@ class LootTablesGen extends LimaLootTableProvider
         @Override
         protected void generateTables()
         {
-            String commonMinerals = "common_minerals";
-            String commonMetals = "common_metals";
-            String preciousMetals = "precious_metals";
-            String gems = "gems";
-            String rareMetals = "rare_metals";
+            String commonMinerals = MiningWeight.COMMON_MINERAL_GROUP;
+            String commonMetals = MiningWeight.COMMON_METAL_GROUP;
+            String preciousMetals = MiningWeight.PRECIOUS_METAL_GROUP;
+            String gems = MiningWeight.GEM_GROUP;
+            String rareMetals = MiningWeight.RARE_METAL_GROUP;
 
             LevelBasedValue rollsLBV = DispatchLevelBasedValue.create(1, LevelBasedValue.constant(1), null, LevelBasedValue.perLevel(2, 1));
             LootPool.Builder allOres = LootPool.lootPool()

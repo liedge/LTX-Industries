@@ -290,7 +290,7 @@ public class ElectroMinerBlockEntity extends UpgradableBaseBlockEntity implement
 
         Object2DoubleMap<String> weights = new Object2DoubleOpenHashMap<>();
         upgrades.forEachEffect(LTXIUpgradeEffectComponents.MINING_WEIGHTS, (effect, rank) ->
-                weights.mergeDouble(effect.left(), effect.right().calculate(rank), Double::sum));
+                weights.mergeDouble(effect.group(), effect.weight().calculate(rank), Double::sum));
         this.weights = !weights.isEmpty() ? Object2DoubleMaps.unmodifiable(weights) : Object2DoubleMaps.emptyMap();
 
         this.checkOp = true;

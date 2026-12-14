@@ -1,0 +1,17 @@
+{
+  "type": "ltxi:air_scrubbing",
+  "fluid_results": [
+    {
+      "amount": 1000,
+      "id": "ltxi:nitrogen"
+    },
+    {
+      "amount": 125,
+      "id": "ltxi:argon"
+    }
+  ],
+  "location": {
+    "dimension": "minecraft:overworld"
+  },
+  "mode": "ltxi:enhanced_inert_gas_filter"
+}

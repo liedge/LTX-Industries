@@ -2,10 +2,7 @@
   "icon": {
     "type": "composite",
     "layers": [
-      {
-        "type": "item",
-        "id": "ltxi:argon_bucket"
-      },
+      "ltxi:respirator",
       {
         "type": "sprite",
         "height": 7,
@@ -18,6 +15,6 @@
     ]
   },
   "title": {
-    "translate": "recipe_mode.ltxi.ambient_gases"
+    "translate": "recipe_mode.ltxi.air_filtration"
   }
 }

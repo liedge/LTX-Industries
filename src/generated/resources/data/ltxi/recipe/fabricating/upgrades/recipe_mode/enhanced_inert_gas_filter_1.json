@@ -1,0 +1,38 @@
+{
+  "type": "ltxi:fabricating",
+  "energy_required": 25000000,
+  "group": "upgrade/recipe_mode",
+  "item_inputs": [
+    {
+      "ingredient": "ltxi:empty_upgrade_module"
+    },
+    {
+      "ingredient": "ltxi:t4_circuit"
+    },
+    {
+      "count": 16,
+      "ingredient": "ltxi:fluoropolymer"
+    },
+    {
+      "count": 8,
+      "ingredient": "ltxi:silicone_rubber"
+    },
+    {
+      "count": 2,
+      "ingredient": "#c:gears/titanium"
+    },
+    {
+      "count": 20,
+      "ingredient": "ltxi:glacia_glass"
+    }
+  ],
+  "result": {
+    "components": {
+      "ltxi:upgrade": {
+        "upgrade": "ltxi:recipe_mode/enhanced_inert_gas_filter"
+      }
+    },
+    "count": 1,
+    "id": "ltxi:upgrade_module"
+  }
+}

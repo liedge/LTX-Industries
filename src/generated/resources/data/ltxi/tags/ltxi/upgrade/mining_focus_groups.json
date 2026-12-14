@@ -1,0 +1,9 @@
+{
+  "values": [
+    "ltxi:mining_focus/common_minerals",
+    "ltxi:mining_focus/common_metals",
+    "ltxi:mining_focus/precious_metals",
+    "ltxi:mining_focus/gems",
+    "ltxi:mining_focus/rare_metals"
+  ]
+}

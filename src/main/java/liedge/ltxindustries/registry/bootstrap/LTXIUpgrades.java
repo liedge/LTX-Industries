@@ -14,6 +14,7 @@ import liedge.ltxindustries.LTXITags;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.client.LTXILangKeys;
 import liedge.ltxindustries.lib.icon.ItemIcon;
+import liedge.ltxindustries.lib.icon.ItemLikeIcon;
 import liedge.ltxindustries.lib.icon.SpriteIcon;
 import liedge.ltxindustries.lib.upgrades.Upgrade;
 import liedge.ltxindustries.lib.upgrades.effect.*;
@@ -22,6 +23,7 @@ import liedge.ltxindustries.lib.upgrades.tooltip.*;
 import liedge.ltxindustries.lib.upgrades.value.*;
 import liedge.ltxindustries.lib.weapons.GrenadeType;
 import liedge.ltxindustries.lib.weapons.WeaponReloadSource;
+import liedge.ltxindustries.recipe.RecipeMode;
 import liedge.ltxindustries.registry.LTXIRegistries;
 import liedge.ltxindustries.registry.game.*;
 import liedge.ltxindustries.util.LTXIChatStyles;
@@ -162,7 +164,16 @@ public final class LTXIUpgrades
     public static final ResourceKey<Upgrade> FABRICATOR_UPGRADE = key("fabricator_upgrade");
     public static final ResourceKey<Upgrade> TURBINE_TIERS = key("turbine_tiers");
 
+    // Recipe mode unlocks
+    public static final ResourceKey<Upgrade> ENHANCED_INERT_GAS_FILTER = key("recipe_mode/enhanced_inert_gas_filter");
+
+    // Machine specials
     public static final ResourceKey<Upgrade> GEO_SYNTHESIZER_PARALLEL = key("geo_synthesizer_parallel");
+    public static final ResourceKey<Upgrade> COMMON_MINERALS_MINING_FOCUS = key("mining_focus/common_minerals");
+    public static final ResourceKey<Upgrade> COMMON_METALS_MINING_FOCUS = key("mining_focus/common_metals");
+    public static final ResourceKey<Upgrade> PRECIOUS_METALS_MINING_FOCUS = key("mining_focus/precious_metals");
+    public static final ResourceKey<Upgrade> GEMS_MINING_FOCUS = key("mining_focus/gems");
+    public static final ResourceKey<Upgrade> RARE_METALS_MINING_FOCUS = key("mining_focus/rare_metals");
 
     //#endregion
 
@@ -527,6 +538,7 @@ public final class LTXIUpgrades
         LevelBasedValue luckLevels = LevelBasedValue.lookup(List.of(1f, 2f, 3f, 5f, 7f), LevelBasedValue.constant(0f));
         Upgrade.builder(FORTUNE_ENCHANTMENT)
                 .forEquipment(miningTools)
+                .forMachines(LTXIBlockEntities.ELECTROKINETIC_MINER)
                 .exclusiveWith(holders, MINING_DROPS_MODIFIERS)
                 .setMaxRank(5)
                 .withEffect(ENCHANTMENT_LEVELS, AddEnchantmentLevels.add(enchantments.getOrThrow(Enchantments.FORTUNE), luckLevels))
@@ -597,6 +609,7 @@ public final class LTXIUpgrades
     private static void machineUpgrades(BootstrapContext<Upgrade> context, HolderGetter<Upgrade> holders)
     {
         HolderGetter<BlockEntityType<?>> blockEntities = context.lookup(Registries.BLOCK_ENTITY_TYPE);
+        HolderGetter<RecipeMode> recipeModes = context.lookup(LTXIRegistries.Keys.RECIPE_MODES);
 
         ContextlessValue ecaScaling = ExponentialDouble.of(2, LinearDouble.oneIncrement(3));
         Upgrade.builder(ECA_CAPACITY_UPGRADE)
@@ -678,6 +691,13 @@ public final class LTXIUpgrades
                 .effectIcon(defaultModuleIcon(LTXIBlocks.GAS_TURBINE))
                 .register(context);
 
+        Upgrade.builder(ENHANCED_INERT_GAS_FILTER)
+                .forMachines(LTXIBlockEntities.ATMOSPHERIC_SCRUBBER)
+                .withSpecialEffect(UNLOCK_RECIPE_MODE, new UnlockRecipeMode(recipeModes.getOrThrow(LTXIRecipeModes.ENHANCED_INERT_GAS_FILTER)))
+                .effectIcon(SpriteIcon.create("inert_gas_filter").add(plusOverlay(ARGON_PURPLE)))
+                .category("recipe_modes")
+                .register(context);
+
         ContextlessValue geoSynthParallel = ExponentialDouble.of(2, LinearDouble.oneIncrement(4));
         Upgrade.builder(GEO_SYNTHESIZER_PARALLEL)
                 .createDefaultTitle(ChatFormatting.AQUA)
@@ -689,5 +709,46 @@ public final class LTXIUpgrades
                 .effectIcon(ItemIcon.of(LTXIBlocks.GEO_SYNTHESIZER).add(plusOverlay(0x708ce1)))
                 .category("machine_unique")
                 .register(context);
+
+        Upgrade.builder(COMMON_MINERALS_MINING_FOCUS)
+                .forMachines(LTXIBlockEntities.ELECTROKINETIC_MINER)
+                .exclusiveWith(holders, MINING_FOCUS_GROUPS)
+                .withEffect(MINING_WEIGHTS, new MiningWeight(MiningWeight.COMMON_MINERAL_GROUP, ConstantDouble.of(2)))
+                .effectIcon(miningFocusIcon(0x825c30))
+                .category("mining_focus")
+                .register(context);
+        Upgrade.builder(COMMON_METALS_MINING_FOCUS)
+                .forMachines(LTXIBlockEntities.ELECTROKINETIC_MINER)
+                .exclusiveWith(holders, MINING_FOCUS_GROUPS)
+                .withEffect(MINING_WEIGHTS, new MiningWeight(MiningWeight.COMMON_METAL_GROUP, ConstantDouble.of(2)))
+                .effectIcon(miningFocusIcon(0x1eff00))
+                .category("mining_focus")
+                .register(context);
+        Upgrade.builder(PRECIOUS_METALS_MINING_FOCUS)
+                .forMachines(LTXIBlockEntities.ELECTROKINETIC_MINER)
+                .exclusiveWith(holders, MINING_FOCUS_GROUPS)
+                .withEffect(MINING_WEIGHTS, new MiningWeight(MiningWeight.PRECIOUS_METAL_GROUP, ConstantDouble.of(1)))
+                .effectIcon(miningFocusIcon(0x3da6fc))
+                .category("mining_focus")
+                .register(context);
+        Upgrade.builder(GEMS_MINING_FOCUS)
+                .forMachines(LTXIBlockEntities.ELECTROKINETIC_MINER)
+                .exclusiveWith(holders, MINING_FOCUS_GROUPS)
+                .withEffect(MINING_WEIGHTS, new MiningWeight(MiningWeight.GEM_GROUP, ConstantDouble.of(1)))
+                .effectIcon(miningFocusIcon(0xda9eff))
+                .category("mining_focus")
+                .register(context);
+        Upgrade.builder(RARE_METALS_MINING_FOCUS)
+                .forMachines(LTXIBlockEntities.ELECTROKINETIC_MINER)
+                .exclusiveWith(holders, MINING_FOCUS_GROUPS)
+                .withEffect(MINING_WEIGHTS, new MiningWeight(MiningWeight.RARE_METAL_GROUP, ConstantDouble.of(1)))
+                .effectIcon(miningFocusIcon(0xffc61c))
+                .category("mining_focus")
+                .register(context);
+    }
+
+    private static ItemLikeIcon miningFocusIcon(int tint)
+    {
+        return SpriteIcon.create("mining_focus_0").add(SpriteIcon.create("mining_focus_1", 16, 16, 0, 0, tint));
     }
 }

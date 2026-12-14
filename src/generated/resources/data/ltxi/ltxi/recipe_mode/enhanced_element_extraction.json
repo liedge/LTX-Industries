@@ -1,0 +1,21 @@
+{
+  "icon": {
+    "type": "composite",
+    "layers": [
+      "ltxi:sodium_ion",
+      {
+        "type": "sprite",
+        "height": 9,
+        "id": "ltxi:plus",
+        "tint": "#deff70",
+        "width": 9,
+        "x": 6,
+        "y": 6
+      }
+    ]
+  },
+  "title": {
+    "color": "#DEFF70",
+    "translate": "recipe_mode.ltxi.enhanced_element_extraction"
+  }
+}

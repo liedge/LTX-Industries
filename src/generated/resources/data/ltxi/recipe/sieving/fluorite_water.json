@@ -14,11 +14,11 @@
   "item_results": [
     {
       "count": {
-        "chance": 0.05,
+        "chance": 0.125,
         "max": 1,
         "min": 1
       },
-      "id": "ltxi:raw_fluorite"
+      "id": "ltxi:fluorite"
     }
   ]
 }

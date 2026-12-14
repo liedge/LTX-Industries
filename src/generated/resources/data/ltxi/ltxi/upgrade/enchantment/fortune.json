@@ -46,6 +46,7 @@
   "exclusive_set": "#ltxi:mining_drops_modifiers",
   "max_rank": 5,
   "users": {
+    "block_entities": "ltxi:electrokinetic_miner",
     "items": "#ltxi:tools/mining"
   }
 }

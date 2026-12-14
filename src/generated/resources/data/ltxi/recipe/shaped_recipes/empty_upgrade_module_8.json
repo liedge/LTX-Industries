@@ -4,15 +4,15 @@
   "key": {
     "c": "ltxi:t1_circuit",
     "g": "ltxi:titanium_glass",
-    "s": "#c:ingots/slatesteel",
+    "h": "ltxi:fluoropolymer",
     "t": "#c:ingots/titanium"
   },
   "pattern": [
-    "gsg",
-    "tct"
+    "hch",
+    "tgt"
   ],
   "result": {
-    "count": 2,
+    "count": 8,
     "id": "ltxi:empty_upgrade_module"
   }
 }

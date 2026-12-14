@@ -2,7 +2,7 @@
   "type": "ltxi:electro_centrifuging",
   "fluid_inputs": [
     {
-      "amount": 125,
+      "amount": 100,
       "ingredient": "ltxi:hydrochloric_acid"
     }
   ],
@@ -23,14 +23,6 @@
         "min": 1
       },
       "id": "ltxi:olivine_ore_crystal"
-    },
-    {
-      "count": {
-        "chance": 0.05,
-        "max": 1,
-        "min": 1
-      },
-      "id": "ltxi:pyroxene"
     }
   ]
 }

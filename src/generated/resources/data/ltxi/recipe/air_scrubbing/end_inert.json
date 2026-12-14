@@ -3,11 +3,11 @@
   "fluid_results": [
     {
       "amount": 500,
-      "id": "ltxi:sulphurine"
+      "id": "ltxi:argon"
     }
   ],
   "location": {
-    "dimension": "minecraft:the_nether"
+    "dimension": "minecraft:the_end"
   },
-  "mode": "ltxi:ambient_gases"
+  "mode": "ltxi:inert_gas_filter"
 }

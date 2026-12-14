@@ -1,0 +1,35 @@
+{
+  "type": "ltxi:fabricating",
+  "energy_required": 20000000,
+  "group": "0/machine",
+  "item_inputs": [
+    {
+      "count": 12,
+      "ingredient": "ltxi:machine_housing"
+    },
+    {
+      "count": 12,
+      "ingredient": "#c:ingots/slatesteel"
+    },
+    {
+      "count": 2,
+      "ingredient": "ltxi:t3_circuit"
+    },
+    {
+      "count": 4,
+      "ingredient": "ltxi:medium_voltaic_cell"
+    },
+    {
+      "count": 2,
+      "ingredient": "ltxi:slatesteel_gear"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:gems/olivine"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ltxi:electrokinetic_miner"
+  }
+}

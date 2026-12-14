@@ -9,6 +9,14 @@
     {
       "count": 2,
       "id": "ltxi:crushed_coal_ore"
+    },
+    {
+      "count": {
+        "chance": 0.25,
+        "max": 1,
+        "min": 1
+      },
+      "id": "ltxi:sulfur_dust"
     }
   ]
 }

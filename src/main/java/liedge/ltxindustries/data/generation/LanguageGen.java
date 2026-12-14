@@ -15,6 +15,7 @@ import liedge.ltxindustries.item.weapon.WeaponItem;
 import liedge.ltxindustries.lib.BuiltInOres;
 import liedge.ltxindustries.lib.upgrades.Upgrade;
 import liedge.ltxindustries.lib.upgrades.UpgradeBuilder;
+import liedge.ltxindustries.lib.upgrades.effect.MiningWeight;
 import liedge.ltxindustries.lib.weapons.GrenadeType;
 import liedge.ltxindustries.lib.weapons.WeaponReloadSource;
 import liedge.ltxindustries.recipe.RecipeMode;
@@ -189,7 +190,7 @@ class LanguageGen extends LimaLanguageProvider
         addItem(DEEPSLATE_DUST, "Deepslate Dust");
         addItem(PERIDOTITE_DUST, "Peridotite Dust");
         addItem(RESINOUS_BIOMASS, "Resinous Biomass");
-        addItem(ACIDIC_BIOMASS, "Acidic Biomass");
+        simpleLoreItem(ACIDIC_BIOMASS, "Acidic Biomass", "Obsolete. Grind Vitriol Berries directly to Sulfuric Acid");
 
         addItem(VITRIOL_BERRIES, "Vitriol Berries");
         addItem(HYDROGEN_BUCKET, "Hydrogen Bucket");
@@ -376,7 +377,13 @@ class LanguageGen extends LimaLanguageProvider
         upgrade(LTXIUpgrades.PARALLEL_TIERS, "Σ/4D Hypervisor Module", "SIGMA-4D co-processors may be deployed on select machinery for zero-cost parallelization.");
         upgrade(LTXIUpgrades.FABRICATOR_UPGRADE, "Enhanced Tool Head", "Elevate your Fabricator's manufacturing capabilities with superior internal components.");
         upgrade(LTXIUpgrades.TURBINE_TIERS, "Enhanced Turbine Engine", "Improve turbine housing and combustion chamber for higher stable fuel injection rates.");
-        upgrade(LTXIUpgrades.GEO_SYNTHESIZER_PARALLEL, "Lithic Co-Processor", "A specialized parallel processor for producing geological material.");
+        upgrade(LTXIUpgrades.ENHANCED_INERT_GAS_FILTER, "Inert Gas Filtration System", "Enhances the Atmospheric Scrubber's inert gas filtration. Produces more inert gas per cycle and in more environments.");
+        upgrade(LTXIUpgrades.GEO_SYNTHESIZER_PARALLEL, "Lithic Co-Processor", "Specialized parallel processor for producing geological material. Much more effective than standard hypervisors.");
+        upgrade(LTXIUpgrades.COMMON_MINERALS_MINING_FOCUS, "Mining Focus: Common Minerals", "Excavator sensors target common earth minerals.");
+        upgrade(LTXIUpgrades.COMMON_METALS_MINING_FOCUS, "Mining Focus: Common Metals", "Excavator sensors target abundant earth metals.");
+        upgrade(LTXIUpgrades.PRECIOUS_METALS_MINING_FOCUS, "Mining Focus: Precious Metals", "Excavator sensors target precious metals such as gold and silver.");
+        upgrade(LTXIUpgrades.GEMS_MINING_FOCUS, "Mining Focus: Gems", "Excavator sensors target crystalline minerals. Can excavate specialty gems unable to be found with regular prospecting.");
+        upgrade(LTXIUpgrades.RARE_METALS_MINING_FOCUS, "Mining Focus: Rare Metals", "Top-grade electrokinesis drivers and sensors can excavate the most valuable metals and composites.");
         //#endregion
 
         // Creative tabs
@@ -413,6 +420,7 @@ class LanguageGen extends LimaLanguageProvider
 
         // Recipe sub-modes
         recipeMode(LTXIRecipeModes.ELEMENT_EXTRACTION, "Element Extraction");
+        recipeMode(LTXIRecipeModes.ENHANCED_ELEMENT_EXTRACTION, "Enhanced Element Extraction");
         recipeMode(LTXIRecipeModes.DYE_EXTRACTION, "Dye Extraction");
         recipeMode(LTXIRecipeModes.CHEM_DISSOLUTION, "Dissolution");
         recipeMode(LTXIRecipeModes.PLATE_PRESSING, "Plate Pressing");
@@ -420,9 +428,11 @@ class LanguageGen extends LimaLanguageProvider
         recipeMode(LTXIRecipeModes.UNSHIELDED_SMELTING, "Unshielded Smelting");
         recipeMode(LTXIRecipeModes.INERT_SMELTING, "Inert Gas Smelting");
         recipeMode(LTXIRecipeModes.AMBIENT_FLUIDS, "Ambient Fluids");
-        recipeMode(LTXIRecipeModes.AMBIENT_GASES, "Ambient Gases");
         recipeMode(LTXIRecipeModes.LOCALIZED_FLUIDS, "Localized Fluids");
         recipeMode(LTXIRecipeModes.LOCALIZED_GASES, "Localized Gases");
+        recipeMode(LTXIRecipeModes.AIR_FILTRATION, "Air Filtration");
+        recipeMode(LTXIRecipeModes.INERT_GAS_FILTER, "Inert Gas Filtration");
+        recipeMode(LTXIRecipeModes.ENHANCED_INERT_GAS_FILTER, "Enhanced Inert Gas Filtration");
         recipeMode(LTXIRecipeModes.GS_FARMING, "Farming");
         recipeMode(LTXIRecipeModes.GS_WOODS, "Woods");
         recipeMode(LTXIRecipeModes.GS_ORCHARD, "Orchard");
@@ -544,6 +554,7 @@ class LanguageGen extends LimaLanguageProvider
         add(GRENADE_UNLOCK_EFFECT, "Can use %s shells");
         add(CANCEL_FALLS_EFFECT, "Cancels falls (%s)");
         add(UNLOCK_RECIPE_MODE_EFFECT, "Unlocks the %s recipe mode");
+        add(MINING_WEIGHT_EFFECT, "%s %s mining focus weight");
 
         add(WeaponReloadSource.Type.ITEM.getItemTooltip(), "Reloads with %s");
         add(WeaponReloadSource.Type.ITEM.getUpgradeTooltip(), "Replaces reload item: %s");
@@ -591,6 +602,13 @@ class LanguageGen extends LimaLanguageProvider
         addEnum(GrenadeType.class);
         addEnum(ToolSpeed.class);
         addEnum(LightColors.Channel.class, (_, value) -> value + " light channel");
+
+        // Mining weight groups
+        add(MiningWeight.groupTranslationKey(MiningWeight.COMMON_MINERAL_GROUP), "Common Minerals");
+        add(MiningWeight.groupTranslationKey(MiningWeight.COMMON_METAL_GROUP), "Common Metals");
+        add(MiningWeight.groupTranslationKey(MiningWeight.PRECIOUS_METAL_GROUP), "Precious Metals");
+        add(MiningWeight.groupTranslationKey(MiningWeight.GEM_GROUP), "Gems");
+        add(MiningWeight.groupTranslationKey(MiningWeight.RARE_METAL_GROUP), "Rare Metals");
 
         // Damage types
         damageType(LTXIDamageTypes.LIGHTFRAG, "%1$s was shot by %2$s");

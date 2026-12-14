@@ -146,10 +146,10 @@ class RecipesGen extends LimaRecipeProvider
         nuggetIngotBlockRecipes("niobium", NIOBIUM_NUGGET, NIOBIUM_INGOT, NIOBIUM_BLOCK);
         nuggetIngotBlockRecipes("slatesteel", SLATESTEEL_NUGGET, SLATESTEEL_INGOT, SLATESTEEL_BLOCK);
 
-        shaped(TITANIUM_PANEL, 16).input('m', TITANIUM_INGOTS).input('p', POLYMER).patterns("mpm", "p p", "mpm").category(CraftingBookCategory.BUILDING).save(output, "titanium_panel_p");
-        shaped(TITANIUM_PANEL, 32).input('m', TITANIUM_INGOTS).input('p', FLUOROPOLYMER).patterns("mpm", "p p", "mpm").category(CraftingBookCategory.BUILDING).save(output, "titanium_panel_fp");
-        shaped(SLATESTEEL_PANEL, 16).input('m', SLATESTEEL_INGOTS).input('p', POLYMER).patterns("mpm", "p p", "mpm").category(CraftingBookCategory.BUILDING).save(output, "slatesteel_panel_p");
-        shaped(SLATESTEEL_PANEL, 32).input('m', SLATESTEEL_INGOTS).input('p', FLUOROPOLYMER).patterns("mpm", "p p", "mpm").category(CraftingBookCategory.BUILDING).save(output, "slatesteel_panel_fp");
+        shaped(TITANIUM_PANEL, 16).input('m', TITANIUM_INGOTS).input('p', POLYMER).patterns("mpm", "p p", "mpm").category(CraftingBookCategory.BUILDING).saveWithSuffix(output, "p");
+        shaped(TITANIUM_PANEL, 32).input('m', TITANIUM_INGOTS).input('p', FLUOROPOLYMER).patterns("mpm", "p p", "mpm").category(CraftingBookCategory.BUILDING).saveWithSuffix(output, "fp");
+        shaped(SLATESTEEL_PANEL, 16).input('m', SLATESTEEL_INGOTS).input('p', POLYMER).patterns("mpm", "p p", "mpm").category(CraftingBookCategory.BUILDING).saveWithSuffix(output, "p");
+        shaped(SLATESTEEL_PANEL, 32).input('m', SLATESTEEL_INGOTS).input('p', FLUOROPOLYMER).patterns("mpm", "p p", "mpm").category(CraftingBookCategory.BUILDING).saveWithSuffix(output, "fp");
 
         shaped(TITANIUM_GEAR).input('i', TITANIUM_INGOTS).input('n', NUGGETS_IRON).patterns("ini", "n n", "ini").save(output);
         shaped(SLATESTEEL_GEAR).input('i', SLATESTEEL_INGOTS).input('n', NUGGETS_IRON).patterns("ini", "n n", "ini").save(output);
@@ -158,8 +158,11 @@ class RecipesGen extends LimaRecipeProvider
         shaped(CIRCUIT_BOARD).input('p', PAPER).input('r', REPEATER).input('c', INGOTS_COPPER).input('g', GOLD_NUGGET).patterns("gcg", "crc", "ppp").save(output);
         shaped(T1_CIRCUIT).input('b', CIRCUIT_BOARD).input('e', SMALL_VOLTAIC_CELL).input('c', INGOTS_COPPER).input('t', TITANIUM_INGOTS).patterns("ece", "cbc", "tct").save(output);
 
-        shaped(EMPTY_UPGRADE_MODULE, 2).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('g', TITANIUM_GLASS).input('s', SLATESTEEL_INGOTS).patterns("gsg", "tct").save(output);
-        shaped(EMPTY_FABRICATION_BLUEPRINT, 2).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('g', TITANIUM_GLASS).input('s', PAPER).patterns("gsg", "tct").save(output);
+        shaped(EMPTY_UPGRADE_MODULE, 2).input('t', TITANIUM_INGOTS).input('c', CIRCUIT_BOARD).input('h', INGOTS_IRON).input('g', GLASS_BLOCKS_CHEAP).patterns("hch", "tgt").saveWithSuffix(output, "2");
+        shaped(EMPTY_UPGRADE_MODULE, 4).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('h', POLYMER).input('g', TITANIUM_GLASS).patterns("hch", "tgt").saveWithSuffix(output, "4");
+        shaped(EMPTY_UPGRADE_MODULE, 8).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('h', FLUOROPOLYMER).input('g', TITANIUM_GLASS).patterns("hch", "tgt").saveWithSuffix(output, "8");
+        shaped(EMPTY_FABRICATION_BLUEPRINT, 3).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('h', POLYMER).input('g', TITANIUM_GLASS).patterns("ggg", "hch", "ttt").saveWithSuffix(output, "3");
+        shaped(EMPTY_FABRICATION_BLUEPRINT, 6).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('h', FLUOROPOLYMER).input('g', TITANIUM_GLASS).patterns("ggg", "hch", "ttt").saveWithSuffix(output, "6");
         shaped(ITEMS_IO_CONFIG_CARD).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('m', CHESTS_WOODEN).patterns(" m ", "tct", " t ").save(output);
         shaped(ENERGY_IO_CONFIG_CARD).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('m', SODIUM_DUSTS).patterns(" m ", "tct", " t ").save(output);
         shaped(FLUIDS_IO_CONFIG_CARD).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('m', BUCKET).patterns(" m ", "tct", " t ").save(output);
@@ -283,15 +286,14 @@ class RecipesGen extends LimaRecipeProvider
 
             ItemResult s3Byproduct = switch (ore)
             {
+                case COAL -> ItemResult.of(SULFUR_DUST, ResultCount.exactlyRandom(1, 0.1f));
                 case TITANIUM -> ItemResult.of(TUNGSTEN_TRIOXIDE, ResultCount.exactlyRandom(1, 0.1f));
-                case OLIVINE -> ItemResult.of(PYROXENE, ResultCount.exactlyRandom(1, 0.1f));
                 default -> null;
             };
             ItemResult s5Byproduct = switch (ore)
             {
+                case COAL -> ItemResult.of(DIAMOND, ResultCount.exactlyRandom(1, 0.05f));
                 case TITANIUM -> ItemResult.of(TUNGSTEN_TRIOXIDE, ResultCount.exactlyRandom(1, 0.05f));
-                case COPPER -> ItemResult.of(RHENIUM_7_OXIDE, ResultCount.exactlyRandom(1, 0.05f));
-                case OLIVINE -> ItemResult.of(PYROXENE, ResultCount.exactlyRandom(1, 0.05f));
                 default -> null;
             };
 
@@ -311,14 +313,14 @@ class RecipesGen extends LimaRecipeProvider
 
             chemLab()
                     .input(oreChunk.value())
-                    .fluidInput(SULFURIC_ACIDS, 125)
+                    .fluidInput(SULFURIC_ACIDS, 100)
                     .output(ItemResult.of(oreSolution))
                     .output(ItemResult.of(oreSolution, ResultCount.exactlyRandom(1, 0.5f)))
                     .save(output);
 
             electroCentrifuging()
                     .input(oreSolution.value())
-                    .fluidInput(HYDROCHLORIC_ACID, 125)
+                    .fluidInput(HYDROCHLORIC_ACID, 100)
                     .output(ItemResult.of(oreCrystal))
                     .output(ItemResult.of(oreCrystal, ResultCount.exactlyRandom(1, 0.5f)))
                     .tryOutput(s5Byproduct)
@@ -375,6 +377,16 @@ class RecipesGen extends LimaRecipeProvider
                 .input(emptyPortableTank())
                 .input(TITANIUM_GEARS, 2)
                 .output(ItemResult.of(DIGITAL_GARDEN))
+                .group(machineGroup)
+                .save(output);
+        fabricating(20_000_000)
+                .input(MACHINE_HOUSING, 12)
+                .input(SLATESTEEL_INGOTS, 12)
+                .input(T3_CIRCUIT, 2)
+                .input(MEDIUM_VOLTAIC_CELL, 4)
+                .input(SLATESTEEL_GEAR, 2)
+                .input(OLIVINE_GEMS, 8)
+                .output(ItemResult.of(ELECTROKINETIC_MINER))
                 .group(machineGroup)
                 .save(output);
         fabricating(10_000_000)
@@ -877,6 +889,14 @@ class RecipesGen extends LimaRecipeProvider
                 .input(SLATESTEEL_GEARS, 8)
                 .input(LARGE_VOLTAIC_CELL));
 
+        final String recipeModeUpgrades = "upgrade/recipe_mode";
+        upgradeFabricating(recipeModeUpgrades, ENHANCED_INERT_GAS_FILTER, 1, 25_000_000, builder -> builder
+                .input(T4_CIRCUIT)
+                .input(FLUOROPOLYMER, 16)
+                .input(SILICONE_RUBBER, 8)
+                .input(TITANIUM_GEARS, 2)
+                .input(GLACIA_GLASS, 20));
+
         final String storageUpgrades = "upgrade/storage";
         upgradeFabricating(storageUpgrades, ECA_CAPACITY_UPGRADE, 3, 10_000_000, builder -> builder
                 .input(T3_CIRCUIT, 2)
@@ -936,6 +956,43 @@ class RecipesGen extends LimaRecipeProvider
                 .input(LARGE_VOLTAIC_CELL, 2)
                 .input(LASER_TECH_PART, 2));
 
+        final String electroMinerUG = "upgrade/electrokinetic_miner";
+        upgradeFabricating(electroMinerUG, COMMON_MINERALS_MINING_FOCUS, 1, 1_000_000, builder -> builder
+                .input(T2_CIRCUIT)
+                .input(TITANIUM_INGOTS, 6)
+                .input(OPTICAL_TECH_PART)
+                .input(OLIVINE_GEMS, 3)
+                .input(STORAGE_BLOCKS_COAL));
+        upgradeFabricating(electroMinerUG, COMMON_METALS_MINING_FOCUS, 1, 1_000_000, builder -> builder
+                .input(T2_CIRCUIT)
+                .input(TITANIUM_INGOTS, 6)
+                .input(OPTICAL_TECH_PART)
+                .input(OLIVINE_GEMS, 3)
+                .input(STORAGE_BLOCKS_IRON));
+        upgradeFabricating(electroMinerUG, PRECIOUS_METALS_MINING_FOCUS, 1, 10_000_000, builder -> builder
+                .input(T3_CIRCUIT)
+                .input(TITANIUM_PLATES, 8)
+                .input(MEDIUM_VOLTAIC_CELL, 4)
+                .input(OPTICAL_TECH_PART, 2)
+                .input(OLIVINE_GEMS, 8)
+                .input(INGOTS_GOLD, 6)
+                .input(SILVER_INGOTS, 6));
+        upgradeFabricating(electroMinerUG, GEMS_MINING_FOCUS, 1, 10_000_000, builder -> builder
+                .input(T3_CIRCUIT)
+                .input(TITANIUM_PLATES, 8)
+                .input(MEDIUM_VOLTAIC_CELL, 4)
+                .input(OPTICAL_TECH_PART, 2)
+                .input(OLIVINE_GEMS, 8)
+                .input(GEMS_DIAMOND, 6)
+                .input(GEMS_EMERALD, 6));
+        upgradeFabricating(electroMinerUG, RARE_METALS_MINING_FOCUS, 1, 50_000_000, builder -> builder
+                .input(T4_CIRCUIT)
+                .input(TUNGSTEN_SLATESTEEL_PLATES, 8)
+                .input(OPTICAL_TECH_PART, 4)
+                .input(LARGE_VOLTAIC_CELL, 2)
+                .input(LASER_TECH_PART, 2)
+                .input(PYROXENE, 2));
+
         UnaryOperator<FabricatingBuilder> targetPredicates = builder -> builder
                 .input(T3_CIRCUIT)
                 .input(OPTICAL_TECH_PART)
@@ -953,7 +1010,6 @@ class RecipesGen extends LimaRecipeProvider
 
         // Element/base compounds
         grinding().needsMode(elements).input(SPARK_FRUIT).output(ItemResult.of(SODIUM_DUST)).save(output);
-        grinding().needsMode(elements).input(VITRIOL_BERRIES).output(ItemResult.of(ACIDIC_BIOMASS)).save(output);
         grinding().needsMode(elements).input(COAL).output(ItemResult.of(CARBON_DUST)).output(ItemResult.of(SULFUR_DUST, ResultCount.exactlyRandom(1, 0.25f))).save(output, "coal_carbon");
         grinding().needsMode(elements).input(CHARCOAL).output(ItemResult.of(CARBON_DUST)).save(output, "charcoal_carbon");
         grinding().needsMode(elements).input(Ingredient.of(WARPED_FUNGUS, CRIMSON_FUNGUS)).fluidOutput(FluidResult.of(AMMONIA, 200)).save(output);
@@ -990,7 +1046,7 @@ class RecipesGen extends LimaRecipeProvider
         grinding().needsMode(dyes).input(GLOOM_SHROOM).output(ItemResult.of(GLOOM_BLUE_PIGMENT, 2)).time(120).save(output);
 
         // Ore processing
-        oreProcessCrushing(BuiltInOres.COAL, ORES_COAL, null);
+        oreProcessCrushing(BuiltInOres.COAL, ORES_COAL, null, ItemResult.of(SULFUR_DUST, ResultCount.exactlyRandom(1, 0.25f)));
         oreProcessCrushing(BuiltInOres.COPPER, ORES_COPPER, RAW_MATERIALS_COPPER);
         oreProcessCrushing(BuiltInOres.IRON, ORES_IRON, RAW_MATERIALS_IRON);
         oreProcessCrushing(BuiltInOres.LAPIS, ORES_LAPIS, null);
@@ -1005,6 +1061,7 @@ class RecipesGen extends LimaRecipeProvider
         oreProcessCrushing(BuiltInOres.OLIVINE, null, RAW_OLIVINE_MATERIALS);
         oreProcessCrushing(BuiltInOres.FLUORITE, null, RAW_FLUORITE_MATERIALS);
         oreProcessCrushing(BuiltInOres.NIOBIUM, NIOBIUM_ORES, RAW_NIOBIUM_MATERIALS);
+        grinding().input(RAW_TUNGSTITE_MATERIALS).output(ItemResult.of(TUNGSTEN_TRIOXIDE, 2)).save(output);
 
         // Ore clusters
         grinding().input(RAW_TITANIUM_CLUSTER).output(ItemResult.of(RAW_TITANIUM, 5)).save(output, "grind_titanium_clusters");
@@ -1047,7 +1104,8 @@ class RecipesGen extends LimaRecipeProvider
 
         // Inert gas smelting
         arcSmelting().needsMode(inertGas).input(SILICON_DUSTS).fluidInput(NITROGEN, 125).output(ItemResult.of(SILICON_INGOT)).save(output, "silicon_ingot_gas");
-        arcSmelting().needsMode(inertGas).input(TUNGSTEN_SLATESTEEL_DUSTS).fluidInput(NITROGEN, 500).output(ItemResult.of(TUNGSTEN_SLATESTEEL_INGOT)).time(1200).save(output);
+        arcSmelting().needsMode(inertGas).input(TUNGSTEN_SLATESTEEL_DUSTS).fluidInput(NITROGEN, 1000).output(ItemResult.of(TUNGSTEN_SLATESTEEL_INGOT)).time(1200).saveWithSuffix(output, "nitrogen");
+        arcSmelting().needsMode(inertGas).input(TUNGSTEN_SLATESTEEL_DUSTS).fluidInput(ARGON, 500).output(ItemResult.of(TUNGSTEN_SLATESTEEL_INGOT)).time(600).saveWithSuffix(output, "argon");
         arcSmelting().needsMode(inertGas)
                 .input(SILICON_DUSTS, 6)
                 .input(PHOSPHORUS_DUSTS, 6)
@@ -1066,20 +1124,29 @@ class RecipesGen extends LimaRecipeProvider
                 .save(output);
         arcSmelting().needsMode(inertGas).input(RHENIUM_DUSTS).fluidInput(ARGON, 2000).output(ItemResult.of(RHENIUM_INGOT)).time(1800).save(output);
 
-        // Misc
+        // Resource stuff
         NEON_LIGHTS.forEach((color, holder) -> arcSmelting().input(PHOSPHORUS_DUSTS, 2).input(neonLightDye(color)).time(120).output(ItemResult.of(holder, 16)).save(output));
         arcSmelting().input(NETHERITE_SCRAP).input(INGOTS_GOLD, 2).output(ItemResult.of(NETHERITE_INGOT)).save(output);
         arcSmelting().input(TITANIUM_INGOTS).input(GEMS_QUARTZ, 3).output(ItemResult.of(TITANIUM_GLASS, 2)).save(output);
+        arcSmelting()
+                .input(RAW_RHENIITE_MATERIALS, 2)
+                .fluidInput(OXYGEN_FLUIDS, 7000)
+                .output(ItemResult.of(RHENIUM_7_OXIDE, 2))
+                .output(ItemResult.of(SULFUR_DUST, 4))
+                .time(600)
+                .save(output);
+
+        // Miscellaneous
         arcSmelting().input(TITANIUM_DUSTS).fluidInput(OXYGEN_FLUIDS, 1000).output(ItemResult.of(WHITE_DYE, 8)).save(output);
     }
 
     private void sievingRecipes()
     {
         sieving().water(125).input(GRAVELS).output(ItemResult.of(FLINT)).output(ItemResult.of(FLINT, ResultCount.exactlyRandom(1, 0.5f))).save(output);
-        sieving().water(1000).input(PERIDOTITE_DUSTS).output(ItemResult.of(RAW_OLIVINE, ResultCount.exactlyRandom(1, 0.05f))).save(output);
-        sieving().water(1000).input(DEEPSLATE_DUSTS).output(ItemResult.of(RAW_FLUORITE, ResultCount.exactlyRandom(1, 0.05f))).save(output);
-        sieving().fluidInput(HYDROCHLORIC_ACID, 500).input(PERIDOTITE_DUSTS).output(ItemResult.of(RAW_OLIVINE, ResultCount.exactlyRandom(1, 0.25f))).save(output, "peridotite_dusts_hcl");
-        sieving().fluidInput(HYDROCHLORIC_ACID, 500).input(DEEPSLATE_DUSTS).output(ItemResult.of(RAW_FLUORITE, ResultCount.exactlyRandom(1, 0.25f))).save(output, "deepslate_dusts_hcl");
+        sieving().water(1000).input(PERIDOTITE_DUSTS).output(ItemResult.of(OLIVINE, ResultCount.exactlyRandom(1, 0.125f))).saveWithSuffix(output, "water");
+        sieving().water(1000).input(DEEPSLATE_DUSTS).output(ItemResult.of(FLUORITE, ResultCount.exactlyRandom(1, 0.125f))).saveWithSuffix(output, "water");
+        sieving().fluidInput(HYDROCHLORIC_ACID, 500).input(PERIDOTITE_DUSTS).output(ItemResult.of(OLIVINE, ResultCount.exactlyRandom(1, 0.25f))).saveWithSuffix(output, "hcl");
+        sieving().fluidInput(HYDROCHLORIC_ACID, 500).input(DEEPSLATE_DUSTS).output(ItemResult.of(FLUORITE, ResultCount.exactlyRandom(1, 0.25f))).saveWithSuffix(output, "hcl");
     }
 
     private void electroCentrifugingRecipes()
@@ -1093,14 +1160,14 @@ class RecipesGen extends LimaRecipeProvider
                 .input(SANDS, 1)
                 .output(ItemResult.of(SILICON_DUST, ResultCount.exactlyRandom(1, 0.5f)))
                 .fluidOutput(FluidResult.of(OXYGEN, 250))
-                .time(400)
+                .time(300)
                 .save(output, "electrolyze_sand");
         electroCentrifuging()
                 .needsMode(elements)
                 .input(FLINT)
                 .output(ItemResult.of(SILICON_DUST, ResultCount.exactlyRandom(1, 0.8f)))
                 .fluidOutput(FluidResult.of(OXYGEN, 250))
-                .time(300)
+                .time(200)
                 .save(output, "electrolyze_flint");
         electroCentrifuging()
                 .needsMode(elements)
@@ -1119,13 +1186,13 @@ class RecipesGen extends LimaRecipeProvider
                 .water(1000)
                 .fluidOutput(FluidResult.of(HYDROGEN, 1000))
                 .fluidOutput(FluidResult.of(OXYGEN, 500))
-                .time(1200)
+                .time(400)
                 .save(output, "electrolyze_water");
         electroCentrifuging()
                 .needsMode(elements)
                 .input(KELP, 2)
                 .fluidOutput(FluidResult.of(CHLORINE, 250))
-                .time(600)
+                .time(400)
                 .save(output, "kelp_chlorine");
         electroCentrifuging()
                 .needsMode(elements)
@@ -1153,7 +1220,7 @@ class RecipesGen extends LimaRecipeProvider
     private void mixingRecipes()
     {
         mixing().input(DIRT).water(1000).output(ItemResult.of(MUD)).time(120).save(output);
-        mixing().input(ACIDIC_BIOMASS, 4).water(1000).fluidOutput(FluidResult.of(SULFURIC_ACID, 1000)).save(output);
+        mixing().input(Ingredient.of(VITRIOL_BERRIES, ACIDIC_BIOMASS), 4).water(1000).fluidOutput(FluidResult.of(SULFURIC_ACID, 1000)).save(output);
         mixing().input(RESINOUS_BIOMASS, 4).water(2000).fluidInput(SULFURIC_ACIDS, 1000).output(ItemResult.of(POLYMER, 2)).time(600).save(output);
         mixing().input(CHORUS_FRUIT, 2).fluidInput(SULFURIC_ACIDS, 1000).output(ItemResult.of(CHORUS_CHEMICAL)).time(600).save(output);
         mixing().input(GLOOM_SHROOM, 2).fluidInput(SULFURIC_ACIDS, 1000).output(ItemResult.of(SCULK_CHEMICAL)).time(600).save(output);
@@ -1200,8 +1267,8 @@ class RecipesGen extends LimaRecipeProvider
     {
         chemLab().fluidInput(HYDROGEN_FLUIDS, 1000).fluidInput(CHLORINE, 1000).fluidOutput(FluidResult.of(HYDROCHLORIC_ACID, 1000)).save(output);
         chemLab().fluidInput(NITROGEN, 1000).fluidInput(HYDROGEN_FLUIDS, 3000).fluidOutput(FluidResult.of(AMMONIA, 1000)).save(output);
-        chemLab().input(SULFUR_DUSTS, 4).fluidInput(OXYGEN_FLUIDS, 1000).fluidOutput(FluidResult.of(SULPHURINE, 1000)).time(400).save(output, "sulfur_to_sulphurine");
-        chemLab().fluidInput(SULPHURINE, 1000).water(1000).fluidOutput(FluidResult.of(SULFURIC_ACID, 1000)).time(900).save(output);
+        chemLab().input(SULFUR_DUSTS, 4).fluidInput(OXYGEN_FLUIDS, 1000).fluidOutput(FluidResult.of(SULPHURINE, 1000)).time(200).save(output, "sulfur_to_sulphurine");
+        chemLab().fluidInput(SULPHURINE, 1000).water(1000).fluidOutput(FluidResult.of(SULFURIC_ACID, 1000)).time(400).save(output);
         chemLab().input(FLUORITE_GEMS, 4).fluidInput(SULFURIC_ACIDS, 1000).fluidOutput(FluidResult.of(HYDROFLUORIC_ACID, 1000)).save(output);
 
         chemLab()
@@ -1221,7 +1288,7 @@ class RecipesGen extends LimaRecipeProvider
                 .fluidOutput(FluidResult.of(HYDROCHLORIC_ACID, 1000))
                 .save(output);
 
-        chemLab().input(POLYMER_SHEET, 2).input(COPPER_PLATES).fluidInput(SULFURIC_ACIDS, 500).output(ItemResult.of(CIRCUIT_BOARD)).save(output);
+        chemLab().input(POLYMER_SHEET, 2).input(COPPER_PLATES).fluidInput(SULFURIC_ACIDS, 500).output(ItemResult.of(CIRCUIT_BOARD, 2)).save(output);
         chemLab().input(FLUOROPOLYMER_SHEET, 2).input(SILVER_PLATES).fluidInput(SULFURIC_ACIDS, 1000).output(ItemResult.of(ELITE_CIRCUIT_BOARD)).save(output);
         chemLab()
                 .input(SODIUM_DUSTS, 8)
@@ -1260,34 +1327,34 @@ class RecipesGen extends LimaRecipeProvider
 
     private void assemblingRecipes()
     {
-        assembling().input(TITANIUM_PLATES, 6).input(POLYMER, 4).output(ItemResult.of(MACHINE_HOUSING)).save(output, "machine_housing_p");
-        assembling().input(TITANIUM_PLATES, 4).input(FLUOROPOLYMER, 2).output(ItemResult.of(MACHINE_HOUSING)).save(output, "machine_housing_fp");
+        assembling().input(TITANIUM_PLATES, 6).input(POLYMER, 4).output(ItemResult.of(MACHINE_HOUSING)).saveWithSuffix(output, "p");
+        assembling().input(TITANIUM_PLATES, 4).input(FLUOROPOLYMER, 2).output(ItemResult.of(MACHINE_HOUSING)).saveWithSuffix(output, "fp");
         assembling()
                 .input(POLYMER, 4)
                 .input(COPPER_PLATES, 2)
                 .input(SODIUM_DUSTS, 4)
                 .output(ItemResult.of(SMALL_VOLTAIC_CELL, 2))
-                .save(output, "small_voltaic_cell_p");
+                .saveWithSuffix(output, "p");
         assembling()
                 .input(FLUOROPOLYMER, 2)
                 .input(COPPER_PLATES, 2)
                 .input(SODIUM_DUSTS, 4)
                 .output(ItemResult.of(SMALL_VOLTAIC_CELL, 3))
-                .save(output, "small_voltaic_cell_fp");
+                .saveWithSuffix(output, "fp");
         assembling()
                 .input(POLYMER, 6)
                 .input(SILVER_PLATES, 3)
                 .input(SODIUM_DUSTS, 8)
                 .output(ItemResult.of(MEDIUM_VOLTAIC_CELL))
                 .time(600)
-                .save(output, "medium_voltaic_cell_p");
+                .saveWithSuffix(output, "p");
         assembling()
                 .input(FLUOROPOLYMER, 4)
                 .input(SILVER_PLATES, 3)
                 .input(SODIUM_DUSTS, 8)
                 .output(ItemResult.of(MEDIUM_VOLTAIC_CELL, 2))
                 .time(600)
-                .save(output, "medium_voltaic_cell_fp");
+                .saveWithSuffix(output, "fp");
         assembling()
                 .input(FLUOROPOLYMER, 8)
                 .input(GOLD_PLATES, 3)
@@ -1422,25 +1489,34 @@ class RecipesGen extends LimaRecipeProvider
     private void scrubbingRecipes()
     {
         Holder<RecipeMode> ambientFluids = registries.holderOrThrow(LTXIRecipeModes.AMBIENT_FLUIDS);
-        Holder<RecipeMode> ambientGases = registries.holderOrThrow(LTXIRecipeModes.AMBIENT_GASES);
         Holder<RecipeMode> localizedFluids = registries.holderOrThrow(LTXIRecipeModes.LOCALIZED_FLUIDS);
         Holder<RecipeMode> localizedGases = registries.holderOrThrow(LTXIRecipeModes.LOCALIZED_GASES);
+        Holder<RecipeMode> airFiltration = registries.holderOrThrow(LTXIRecipeModes.AIR_FILTRATION);
+        Holder<RecipeMode> inertFilter = registries.holderOrThrow(LTXIRecipeModes.INERT_GAS_FILTER);
+        Holder<RecipeMode> enhancedInertFilter = registries.holderOrThrow(LTXIRecipeModes.ENHANCED_INERT_GAS_FILTER);
 
-        scrubbing(ambientFluids).inDimension(Level.OVERWORLD).fluidOutput(FluidResult.of(Fluids.WATER, 1000)).save(output, "overworld_fluids");
-        scrubbing(ambientGases).inDimension(Level.OVERWORLD)
-                .output(ItemResult.of(CARBON_DUST, ResultCount.exactlyRandom(1, 0.025f), false))
-                .fluidOutput(FluidResult.of(NITROGEN, 500))
-                .save(output, "overworld_gases");
+        scrubbing(ambientFluids).inDimension(Level.OVERWORLD).fluidOutput(FluidResult.of(Fluids.WATER, 1000)).time(100).save(output, "overworld_fluids");
         scrubbing(localizedFluids).inDimension(Level.OVERWORLD).inBiomes(Tags.Biomes.IS_OCEAN).requireWaterlog().fluidOutput(FluidResult.of(SEA_WATER, 1000)).save(output);
         scrubbing(localizedGases).inDimension(Level.OVERWORLD).inBiomes(Tags.Biomes.IS_SWAMP).fluidOutput(FluidResult.of(METHANE, 250)).save(output);
+        scrubbing(airFiltration).inDimension(Level.OVERWORLD)
+                .output(ItemResult.of(CARBON_DUST, ResultCount.exactlyRandom(1, 0.05f), false))
+                .fluidOutput(FluidResult.of(OXYGEN, 200))
+                .save(output, "overworld_air");
+        scrubbing(inertFilter).inDimension(Level.OVERWORLD).fluidOutput(FluidResult.of(NITROGEN, 500)).save(output, "overworld_inert");
+        scrubbing(enhancedInertFilter).inDimension(Level.OVERWORLD)
+                .fluidOutput(FluidResult.of(NITROGEN, 1000))
+                .fluidOutput(FluidResult.of(ARGON, 125))
+                .save(output, "overworld_enhanced_inert");
 
-        scrubbing(ambientFluids).inDimension(Level.NETHER).fluidOutput(FluidResult.of(Fluids.LAVA, 1000)).save(output, "nether_fluids");
-        scrubbing(ambientGases).inDimension(Level.NETHER).fluidOutput(FluidResult.of(SULPHURINE, 500)).save(output, "nether_gases");
+        scrubbing(ambientFluids).inDimension(Level.NETHER).fluidOutput(FluidResult.of(Fluids.LAVA, 1000)).time(200).save(output, "nether_fluids");
+        scrubbing(airFiltration).inDimension(Level.NETHER).fluidOutput(FluidResult.of(SULPHURINE, 1000)).save(output, "nether_air");
 
-        scrubbing(ambientGases).inDimension(Level.END)
-                .output(ItemResult.of(CHORUS_CHEMICAL, ResultCount.exactlyRandom(1, 0.0125f), false))
-                .fluidOutput(FluidResult.of(ARGON, 250))
-                .save(output, "end_gases");
+        scrubbing(inertFilter).inDimension(Level.END)
+                .fluidOutput(FluidResult.of(ARGON, 500))
+                .save(output, "end_inert");
+        scrubbing(enhancedInertFilter).inDimension(Level.END)
+                .fluidOutput(FluidResult.of(ARGON, 1000))
+                .save(output, "end_enhanced_inert");
     }
 
     private void gardenRecipes()
@@ -1557,12 +1633,17 @@ class RecipesGen extends LimaRecipeProvider
         blasting(resultItem, resultCount).input(ingredient).xp(0.5f).save(output, name);
     }
 
-    private void oreProcessCrushing(BuiltInOres ore, @Nullable TagKey<Item> oreTag, @Nullable TagKey<Item> rawOreTag)
+    private void oreProcessCrushing(BuiltInOres ore, @Nullable TagKey<Item> oreTag, @Nullable TagKey<Item> rawOreTag, @Nullable ItemResult byproduct)
     {
         List<Ingredient> baseMaterials = Stream.of(oreTag, rawOreTag).filter(Objects::nonNull).map(tag -> Ingredient.of(items.getOrThrow(tag))).toList();
         Ingredient ingredient = baseMaterials.size() == 1 ? baseMaterials.getFirst() : new CompoundIngredient(baseMaterials).toVanilla();
 
-        grinding().input(ingredient).output(ItemResult.of(CRUSHED_ORES.get(ore), 2)).save(output, "grind_" + ore.getSerializedName() + "_ores");
+        grinding().input(ingredient).output(ItemResult.of(CRUSHED_ORES.get(ore), 2)).tryOutput(byproduct).save(output, "grind_" + ore.getSerializedName() + "_ores");
+    }
+
+    private void oreProcessCrushing(BuiltInOres ore, @Nullable TagKey<Item> oreTag, @Nullable TagKey<Item> rawOreTag)
+    {
+        oreProcessCrushing(ore, oreTag, rawOreTag, null);
     }
 
     //#endregion

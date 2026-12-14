@@ -1,5 +1,6 @@
 {
   "type": "ltxi:air_scrubbing",
+  "craft_time": 200,
   "fluid_results": [
     {
       "amount": 1000,

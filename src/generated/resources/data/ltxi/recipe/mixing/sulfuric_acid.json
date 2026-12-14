@@ -15,7 +15,10 @@
   "item_inputs": [
     {
       "count": 4,
-      "ingredient": "ltxi:acidic_biomass"
+      "ingredient": [
+        "ltxi:vitriol_berries",
+        "ltxi:acidic_biomass"
+      ]
     }
   ]
 }

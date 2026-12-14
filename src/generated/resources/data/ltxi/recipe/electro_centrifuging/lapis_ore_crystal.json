@@ -2,7 +2,7 @@
   "type": "ltxi:electro_centrifuging",
   "fluid_inputs": [
     {
-      "amount": 125,
+      "amount": 100,
       "ingredient": "ltxi:hydrochloric_acid"
     }
   ],

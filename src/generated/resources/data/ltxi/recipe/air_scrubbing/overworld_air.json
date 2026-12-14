@@ -2,23 +2,23 @@
   "type": "ltxi:air_scrubbing",
   "fluid_results": [
     {
-      "amount": 250,
-      "id": "ltxi:argon"
+      "amount": 200,
+      "id": "ltxi:oxygen"
     }
   ],
   "item_results": [
     {
       "count": {
-        "chance": 0.0125,
+        "chance": 0.05,
         "max": 1,
         "min": 1
       },
-      "id": "ltxi:chorus_chemical",
+      "id": "ltxi:carbon_dust",
       "required": false
     }
   ],
   "location": {
-    "dimension": "minecraft:the_end"
+    "dimension": "minecraft:overworld"
   },
-  "mode": "ltxi:ambient_gases"
+  "mode": "ltxi:air_filtration"
 }

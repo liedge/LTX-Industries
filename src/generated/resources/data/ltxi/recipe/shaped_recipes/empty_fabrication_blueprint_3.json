@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "ltxi:t1_circuit",
+    "g": "ltxi:titanium_glass",
+    "h": "ltxi:polymer",
+    "t": "#c:ingots/titanium"
+  },
+  "pattern": [
+    "ggg",
+    "hch",
+    "ttt"
+  ],
+  "result": {
+    "count": 3,
+    "id": "ltxi:empty_fabrication_blueprint"
+  }
+}

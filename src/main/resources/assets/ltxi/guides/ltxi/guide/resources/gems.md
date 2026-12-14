@@ -15,11 +15,11 @@ navigation:
 <ItemIcon id="olivine" />
 </ItemGrid>
 
-Olivine is a general purpose gem used for laser devices for machines, tools, and weapons. When energized it forms efficient
-digital cutting edges and - if given enough energy - can crystallize light into solid fragments.
-Raw Olivine can be found by processing [Peridotite](../building_blocks/peridotite.md) Dust through the [HydroSieve](../machines/processing/hydrosieve.md).
-This process has a low yield, it is recommended to set up an automated passive line as soon as possible to overcome
-early machine low speeds.
+Olivine crystals can efficiently channel power and elemental electricity when paired with sodium. Channeling
+power can form cutting edges, electric beams, and crystallize light into solid fragments. Olivine crystals can be obtained
+by processing [Peridotite Dust](../building_blocks/peridotite.md) through the [HydroSieve](../machines/processing/hydrosieve.md).
+Raw Olivine Ore suitable for the [Ore Processing](../ore_processing.md) line can only be obtained via the
+[Electrokinetic Excavation Unit](../machines/resource/electrokinetic_miner.md).
 
 ## Fluorite
 
@@ -28,14 +28,16 @@ early machine low speeds.
 <ItemIcon id="fluorite" />
 </ItemGrid>
 
-Fluorite contains high natural concentrations of Fluorine, extractable by dissolving the crystals in Sulfuric Acid to form
-[Hydrofluoric Acid](acids.md#hydrofluoric-acid). Raw Fluorite can be found by processing Deepslate Dust through the HydroSieve.
-Like Olivine, a dedicated setup is recommended as Hydrofluoric Acid is vital for producing the advanced Fluoropolymer.
+Fluorite contains high natural concentrations of Fluorine. Dissolving the crystals in [Sulfuric Acid](acids.md#sulfuric-acid)
+will release the fluorine and form [Hydrofluoric Acid](acids.md#hydrofluoric-acid). Like Olivine,
+[HydroSieving](../machines/processing/hydrosieve.md) Deepslate Dust will occasionally yield a Fluorite crystal while
+the raw ore can only be obtained via the [Electrokinetic Excavation Unit](../machines/resource/electrokinetic_miner.md).
 
 ## Pyroxene
 
 <ItemImage id="pyroxene" />
 
-Pyroxene is a special gem recovered from Raw Olivine through the [third stage](../ore_processing.md#stage-3) of
-the ore processing line. The unique structure of this crystal can form nano-processor logic cores used for the most
-advanced [circuits](tech_parts.md#elite-circuitry).
+Pyroxene's unique structure makes it a suitable candidate for creating crystal-based logic cores for
+[advanced circuitry](tech_parts.md#elite-circuitry) manufacturing. This valuable gem does not generate in the world
+naturally. It must be excavated with the [Electrokinetic Excavation Unit](../machines/resource/electrokinetic_miner.md)
+with the **required** Gem group mining focus upgrade module.
