@@ -18,11 +18,11 @@ public final class RecipeLayouts
             .itemsOut(119, 35, 2, 1)
             .build(86, 40);
     public static final RecipeLayout ARC_SMELTING = RecipeLayout.builder()
-            .modeSlot(25, 36)
-            .itemsIn(43, 27, 3, 1)
-            .fluidIn(43, 45)
-            .itemOut(137, 36)
-            .build(104, 41);
+            .modeSlot(25, 35)
+            .itemsIn(43, 26, 2, 1).itemIn(43, 44)
+            .fluidIn(61, 44)
+            .itemsOut(119, 35, 2, 1)
+            .build(86, 40);
     public static final RecipeLayout SIEVING = RecipeLayout.builder()
             .modeSlot(25, 35)
             .itemIn(43, 26)

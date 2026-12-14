@@ -14,7 +14,7 @@ public class ArcFurnaceBlockEntity extends LTXIRecipeMachineBlockEntity<ArcSmelt
 {
     public ArcFurnaceBlockEntity(BlockPos pos, BlockState state)
     {
-        super(LTXIBlockEntities.ARC_FURNACE.get(), LTXIRecipeTypes.ARC_SMELTING.get(), pos, state, 3, 1, 1, 0);
+        super(LTXIBlockEntities.ARC_FURNACE.get(), LTXIRecipeTypes.ARC_SMELTING.get(), pos, state, 3, 2, 1, 0);
     }
 
     @Override

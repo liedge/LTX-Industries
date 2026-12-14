@@ -27,7 +27,7 @@ public final class LTXIRecipeSerializers
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<PressingRecipe>> PRESSING = register(LTXIIdentifiers.ID_PRESSING_RECIPE, PressingRecipe::new, builder ->
             builder.withOptionalItemIngredients(2).withOptionalFluidIngredients(1).withItemResults(2));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ArcSmeltingRecipe>> ARC_SMELTING = register(LTXIIdentifiers.ID_ARC_SMELTING_RECIPE, ArcSmeltingRecipe::new, builder ->
-            builder.withItemIngredients(3).withOptionalFluidIngredients(1).withItemResults(1));
+            builder.withItemIngredients(3).withOptionalFluidIngredients(1).withItemResults(2));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SievingRecipe>> SIEVING = register(LTXIIdentifiers.ID_SIEVING_RECIPE, SievingRecipe::new, builder ->
             builder.withItemIngredients(1).withFluidIngredients(1).withItemResults(6));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ElectroCentrifugingRecipe>> ELECTRO_CENTRIFUGING = register(LTXIIdentifiers.ID_ELECTRO_CENTRIFUGING_RECIPE, ElectroCentrifugingRecipe::new, builder ->
