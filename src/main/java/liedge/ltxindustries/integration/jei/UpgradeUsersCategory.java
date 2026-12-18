@@ -1,14 +1,11 @@
 package liedge.ltxindustries.integration.jei;
 
-import com.google.common.collect.Multimap;
-import com.google.common.collect.MultimapBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import liedge.limacore.util.LimaRegistryUtil;
+import liedge.ltxindustries.client.ClientUpgradeUsers;
 import liedge.ltxindustries.client.LTXILangKeys;
 import liedge.ltxindustries.item.UpgradeModuleItem;
 import liedge.ltxindustries.lib.upgrades.Upgrade;
-import liedge.ltxindustries.lib.upgrades.UpgradeUsers;
-import liedge.ltxindustries.registry.LTXIRegistries;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotDrawablesView;
@@ -20,52 +17,42 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.types.IRecipeType;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
-import net.minecraft.core.IdMap;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import java.util.List;
-import java.util.Objects;
 
 final class UpgradeUsersCategory extends LTXIBaseCategory<UpgradeUsersCategory.Entry>
 {
     static List<Entry> getAllRecipes()
     {
-        Level level = Objects.requireNonNull(Minecraft.getInstance().level);
-
-        IdMap<Holder<Upgrade>> registry = level.registryAccess().lookupOrThrow(LTXIRegistries.Keys.UPGRADES).asHolderIdMap();
-
-        Multimap<Holder<?>, Holder<Upgrade>> userMap = MultimapBuilder.hashKeys().arrayListValues().build();
-
-        for (Holder<Upgrade> holder : registry)
-        {
-            UpgradeUsers users = holder.value().users();
-
-            users.items().forEach(key -> userMap.put(key, holder));
-            users.blockEntities().forEach(key -> userMap.put(key, holder));
-        }
-
         List<Entry> recipes = new ObjectArrayList<>();
 
-        for (Holder<?> key : userMap.keySet())
+        ClientUpgradeUsers.INSTANCE.forEachItem((key, list) ->
         {
-            List<Holder<Upgrade>> upgrades = List.copyOf(userMap.get(key));
+            Item item = BuiltInRegistries.ITEM.getValue(key);
+            ItemStack icon = item != null ? item.getDefaultInstance() : ItemStack.EMPTY;
 
-            if (key.value() instanceof Item itemKey)
+            if (!icon.isEmpty()) recipes.add(new Entry(icon, list));
+        });
+
+        ClientUpgradeUsers.INSTANCE.forEachBlockEntity((key, list) ->
+        {
+            BlockEntityType<?> beType = BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(key);
+            if (beType != null)
             {
-                recipes.add(new Entry(itemKey.getDefaultInstance(), upgrades));
+                beType.getValidBlocks()
+                        .stream()
+                        .map(b -> b.asItem().getDefaultInstance())
+                        .filter(s -> !s.isEmpty())
+                        .forEach(icon -> recipes.add(new Entry(icon, list)));
             }
-            else if (key.value() instanceof BlockEntityType<?> beKey)
-            {
-                beKey.getValidBlocks().stream().map(b -> b.asItem().getDefaultInstance()).forEach(icon -> recipes.add(new Entry(icon, upgrades)));
-            }
-        }
+        });
 
         return recipes;
     }

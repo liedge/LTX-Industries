@@ -59,6 +59,18 @@ import static liedge.ltxindustries.registry.game.LTXIAttachmentTypes.INPUT_EXTEN
 public final class LTXIClientEventHandler
 {
     @SubscribeEvent
+    private static void onRecipesReceived(final RecipesReceivedEvent event)
+    {
+        ClientUpgradeUsers.INSTANCE.load();
+    }
+
+    @SubscribeEvent
+    private static void onPlayerLoggingOut(final ClientPlayerNetworkEvent.LoggingOut event)
+    {
+        ClientUpgradeUsers.INSTANCE.clear();
+    }
+
+    @SubscribeEvent
     public static void fovModifyEvent(final ComputeFovModifierEvent event)
     {
         Player player = event.getPlayer();

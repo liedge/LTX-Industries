@@ -461,6 +461,7 @@ class LanguageGen extends LimaLanguageProvider
         add(GUI_ENABLED, "Enabled");
         add(GUI_DISABLED, "Disabled");
         add(GUI_UPGRADES, "Upgrades");
+        add(GUI_COMPATIBLE, "Compatible");
         add(GUI_LIGHT_COLORS, "Light Colors");
         add(MANAGE_UPGRADES, "Manage upgrade modules");
         add(MANAGE_LIGHT_COLORS, "Manage light colors");

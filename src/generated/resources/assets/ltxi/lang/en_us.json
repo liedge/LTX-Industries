@@ -143,6 +143,7 @@
   "grenade_type.ltxi.gloom_gas": "Gloom Gas",
   "grenade_type.ltxi.sparkler": "Sparkler",
   "gui.ltxi.apply": "Apply",
+  "gui.ltxi.compatible": "Compatible",
   "gui.ltxi.disabled": "Disabled",
   "gui.ltxi.enabled": "Enabled",
   "gui.ltxi.light_colors": "Light Colors",

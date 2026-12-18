@@ -1,8 +1,10 @@
 package liedge.ltxindustries.menu;
 
 import liedge.limacore.blockentity.BlockContentsType;
+import liedge.limacore.util.LimaRegistryUtil;
 import liedge.ltxindustries.blockentity.base.UpgradesHolderBlockEntity;
 import liedge.ltxindustries.blockentity.template.UpgradableBaseBlockEntity;
+import liedge.ltxindustries.client.ClientUpgradeUsers;
 import liedge.ltxindustries.lib.upgrades.Upgrade;
 import liedge.ltxindustries.lib.upgrades.UpgradeEntry;
 import liedge.ltxindustries.lib.upgrades.Upgrades;
@@ -17,12 +19,23 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 public class MachineUpgradeMenu extends UpgradesConfigMenu<UpgradesHolderBlockEntity>
 {
     public MachineUpgradeMenu(MenuType<?> type, int containerId, Inventory inventory, UpgradesHolderBlockEntity menuContext)
     {
         super(type, containerId, inventory, menuContext, menuContext.getItemsOrThrow(BlockContentsType.AUXILIARY), UpgradableBaseBlockEntity.AUX_MODULE_ITEM_SLOT);
+    }
+
+    @Override
+    public @Nullable List<Holder<Upgrade>> getCompatibleUpgrades()
+    {
+        ResourceKey<BlockEntityType<?>> key = LimaRegistryUtil.getNonNullResourceKey(menuContext.getAsLimaBlockEntity().typeHolder());
+        return ClientUpgradeUsers.INSTANCE.getBlockEntityUpgrades(key);
     }
 
     @Override

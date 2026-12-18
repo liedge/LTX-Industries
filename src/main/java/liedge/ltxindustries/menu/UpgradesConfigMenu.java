@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -43,9 +44,9 @@ public abstract class UpgradesConfigMenu<CTX extends ItemHolderBlockEntity & Sub
 
         this.moduleSourceInventory = moduleSourceInventory;
         this.moduleSlot = moduleSlot;
-        addSlot(new InsertSlot(24, 87));
+        addSlot(new InsertSlot(117, 10));
 
-        addDefaultPlayerSlots(190, 200);
+        addDefaultPlayerSlots(176, 170);
 
         LimaDataWatcher<Upgrades> upgradesTracker = SimpleValueTracker.create(LTXINetworkSerializers.UPGRADES, this::getUpgrades, upgrades -> {
             this.remoteUpgrades.clear();
@@ -57,6 +58,8 @@ public abstract class UpgradesConfigMenu<CTX extends ItemHolderBlockEntity & Sub
         handleUnitButton(SharedMenuButtons.EXIT_SUB_MENU, menuContext::returnToPrimaryMenuScreen);
         handleButton(UPGRADE_REMOVAL_BUTTON_ID, LimaCoreNetworkSerializers.IDENTIFIER, this::tryRemoveUpgrade);
     }
+
+    public abstract @Nullable List<Holder<Upgrade>> getCompatibleUpgrades();
 
     protected abstract Upgrades getUpgrades();
 

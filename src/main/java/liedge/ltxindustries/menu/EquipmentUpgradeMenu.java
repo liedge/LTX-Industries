@@ -2,7 +2,9 @@ package liedge.ltxindustries.menu;
 
 import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.util.LimaLootUtil;
+import liedge.limacore.util.LimaRegistryUtil;
 import liedge.ltxindustries.blockentity.UpgradeStationBlockEntity;
+import liedge.ltxindustries.client.ClientUpgradeUsers;
 import liedge.ltxindustries.item.UpgradableEquipmentItem;
 import liedge.ltxindustries.lib.upgrades.Upgrade;
 import liedge.ltxindustries.lib.upgrades.UpgradeEntry;
@@ -20,6 +22,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 import static liedge.ltxindustries.blockentity.UpgradeStationBlockEntity.EQUIPMENT_ITEM_SLOT;
 import static liedge.ltxindustries.blockentity.UpgradeStationBlockEntity.UPGRADE_MODULE_SLOT;
@@ -42,6 +47,17 @@ public class EquipmentUpgradeMenu extends UpgradesConfigMenu<UpgradeStationBlock
         {
             return menuContext.getAsLimaBlockEntity().validForMenu(player) && menuContext.hasValidItem();
         }
+    }
+
+    @Override
+    public @Nullable List<Holder<Upgrade>> getCompatibleUpgrades()
+    {
+        ItemResource resource = moduleSourceInventory.getResource(EQUIPMENT_ITEM_SLOT);
+
+        if (resource.getItem() instanceof UpgradableEquipmentItem)
+            return ClientUpgradeUsers.INSTANCE.getItemUpgrades(LimaRegistryUtil.getNonNullResourceKey(resource.typeHolder()));
+        else
+            return null;
     }
 
     @Override

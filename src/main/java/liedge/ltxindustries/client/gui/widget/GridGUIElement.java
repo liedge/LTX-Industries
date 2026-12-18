@@ -7,6 +7,7 @@ import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.ltxindustries.client.gui.screen.LTXIScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 
@@ -66,12 +67,18 @@ public interface GridGUIElement<T> extends LimaRenderable
 
     void onElementClicked(T element, double mouseX, double mouseY, int button, int gridIndex, int elementIndex);
 
+    default boolean isDarkPanel()
+    {
+        return true;
+    }
+
     @Override
     default void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a)
     {
         int x = getX();
         int y = getY();
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LTXIScreen.DARK_PANEL, x - 1, y - 1, getWidth() + 2, getHeight() + 2);
+        Identifier bgSprite = isDarkPanel() ? LTXIScreen.DARK_PANEL : LTXIScreen.LIGHT_PANEL;
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, bgSprite, x - 1, y - 1, getWidth() + 2, getHeight() + 2);
 
         if (getElements().isEmpty()) return;
 
