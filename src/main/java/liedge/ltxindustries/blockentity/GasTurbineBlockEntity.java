@@ -169,9 +169,9 @@ public class GasTurbineBlockEntity extends UpgradableBaseBlockEntity implements 
     }
 
     @Override
-    public int getBaseFluidTransferRate(BlockContentsType contentsType)
+    public int getBaseFluidTransferRate(BlockContentsType contentsType, int capacity)
     {
-        return getBaseFluidCapacity(contentsType) / 10;
+        return capacity / 10;
     }
 
     // Save/load stuff
@@ -180,8 +180,8 @@ public class GasTurbineBlockEntity extends UpgradableBaseBlockEntity implements 
     public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
     {
         EnergyGeneratorBlockEntity.onUpgradeRefresh(this, context, upgrades);
-        super.onUpgradeRefresh(context, upgrades);
-        LTXIUpgradeUtil.applyFluidMachineUpgrades(this, upgrades, context, i -> i / 10);
+        LTXIUpgradeUtil.applyEnergyMachineUpgrades(this, context, upgrades);
+        LTXIUpgradeUtil.applyFluidMachineUpgrades(this, context, upgrades);
     }
 
     @Override

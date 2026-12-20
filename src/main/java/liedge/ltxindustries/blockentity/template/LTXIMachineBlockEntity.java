@@ -6,6 +6,8 @@ import liedge.limacore.blockentity.LimaBlockEntityType;
 import liedge.limacore.transfer.energy.EnergyHolderBlockEntity;
 import liedge.limacore.transfer.energy.LimaBlockEntityEnergy;
 import liedge.limacore.transfer.energy.LimaEnergyHandler;
+import liedge.ltxindustries.lib.upgrades.Upgrades;
+import liedge.ltxindustries.util.LTXIUpgradeUtil;
 import liedge.ltxindustries.util.SidedResourceUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
@@ -13,6 +15,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.loot.LootContext;
 import org.jspecify.annotations.Nullable;
 
 public abstract class LTXIMachineBlockEntity extends ConfigurableSidesBlockEntity implements EnergyHolderBlockEntity
@@ -67,6 +70,12 @@ public abstract class LTXIMachineBlockEntity extends ConfigurableSidesBlockEntit
     {
         super.removeComponentsFromTag(output);
         output.discard(LimaCommonConstants.KEY_ENERGY_CONTAINER);
+    }
+
+    @Override
+    public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
+    {
+        LTXIUpgradeUtil.applyEnergyMachineUpgrades(this, context, upgrades);
     }
 
     @Override

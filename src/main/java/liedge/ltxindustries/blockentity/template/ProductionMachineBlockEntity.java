@@ -80,9 +80,9 @@ public abstract class ProductionMachineBlockEntity extends LTXIMachineBlockEntit
     }
 
     @Override
-    public int getBaseFluidTransferRate(BlockContentsType contentsType)
+    public int getBaseFluidTransferRate(BlockContentsType contentsType, int capacity)
     {
-        return getBaseFluidCapacity(contentsType) / 4;
+        return capacity / 4;
     }
 
     //#endregion
@@ -92,7 +92,7 @@ public abstract class ProductionMachineBlockEntity extends LTXIMachineBlockEntit
     public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
     {
         super.onUpgradeRefresh(context, upgrades);
-        LTXIUpgradeUtil.applyFluidMachineUpgrades(this, upgrades, context, i -> i / 4);
+        LTXIUpgradeUtil.applyFluidMachineUpgrades(this, context, upgrades);
     }
 
     @Override

@@ -3,6 +3,8 @@ package liedge.ltxindustries.util;
 import com.google.common.base.Preconditions;
 import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.lib.math.LimaCoreMath;
+import liedge.limacore.transfer.energy.EnergyHolderBlockEntity;
+import liedge.limacore.transfer.energy.LimaEnergyHandler;
 import liedge.limacore.transfer.fluid.FluidHolderBlockEntity;
 import liedge.limacore.transfer.fluid.LimaBlockEntityFluids;
 import liedge.limacore.util.LimaCoreObjects;
@@ -51,24 +53,29 @@ public final class LTXIUpgradeUtil
         return calculateValues(effects, context, base, base);
     }
 
-    public static void applyFluidMachineUpgrades(FluidHolderBlockEntity blockEntity, Upgrades upgrades, LootContext context, IntUnaryOperator transferFunction)
+    public static void applyEnergyMachineUpgrades(EnergyHolderBlockEntity blockEntity, LootContext context, Upgrades upgrades)
+    {
+        LimaEnergyHandler handler = blockEntity.getEnergy();
+
+        int newCapacity = upgrades.runRoundedIntValueOps(LTXIUpgradeEffectComponents.ENERGY_CAPACITY, context, 0, blockEntity.getBaseEnergyCapacity());
+        handler.setCapacity(newCapacity);
+
+        int newTransferRate = upgrades.runRoundedIntValueOps(LTXIUpgradeEffectComponents.ENERGY_TRANSFER_RATE, context, 0, blockEntity.getBaseEnergyTransferRate());
+        handler.setTransferRate(newTransferRate);
+    }
+
+    public static void applyFluidMachineUpgrades(FluidHolderBlockEntity blockEntity, LootContext context, Upgrades upgrades)
     {
         for (BlockContentsType contentsType : BlockContentsType.values())
         {
             LimaBlockEntityFluids handler = blockEntity.getFluids(contentsType);
             if (handler == null) continue;
 
-            int baseCapacity = blockEntity.getBaseFluidCapacity(contentsType);
-            int newCapacity = upgrades.runRoundedIntValueOps(LTXIUpgradeEffectComponents.FLUID_CAPACITY, context, 0, baseCapacity);
-            int newTransferRate = baseCapacity == newCapacity ? blockEntity.getBaseFluidTransferRate(contentsType) : Math.max(0, transferFunction.applyAsInt(newCapacity));
+            int newCapacity = upgrades.runRoundedIntValueOps(LTXIUpgradeEffectComponents.FLUID_CAPACITY, context, 0, blockEntity.getBaseFluidCapacity(contentsType));
+            handler.setCapacity(newCapacity, true);
 
-            handler.setCapacity(newCapacity);
+            int newTransferRate = blockEntity.getBaseFluidTransferRate(contentsType, newCapacity);
             handler.setTransferRate(newTransferRate);
-
-            for (int slot = 0; slot < handler.size(); slot++)
-            {
-                if (handler.getAmountAsInt(slot) > newCapacity) handler.set(slot, handler.getResource(slot), newCapacity);
-            }
         }
     }
 

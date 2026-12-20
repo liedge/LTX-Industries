@@ -7,12 +7,14 @@ import liedge.limacore.transfer.LimaInfiniteResources;
 import liedge.limacore.transfer.fluid.FluidHolderBlockEntity;
 import liedge.limacore.transfer.fluid.LimaBlockEntityFluids;
 import liedge.ltxindustries.blockentity.template.ConfigurableSidesBlockEntity;
+import liedge.ltxindustries.lib.upgrades.Upgrades;
 import liedge.ltxindustries.registry.game.LTXIBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.storage.loot.LootContext;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
@@ -70,7 +72,7 @@ public final class SpecialInfiniteTankBlockEntity extends ConfigurableSidesBlock
     }
 
     @Override
-    public int getBaseFluidTransferRate(BlockContentsType contentsType)
+    public int getBaseFluidTransferRate(BlockContentsType contentsType, int capacity)
     {
         return Integer.MAX_VALUE;
     }
@@ -80,4 +82,7 @@ public final class SpecialInfiniteTankBlockEntity extends ConfigurableSidesBlock
     {
         return false;
     }
+
+    @Override
+    public void onUpgradeRefresh(LootContext context, Upgrades upgrades) { }
 }

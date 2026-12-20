@@ -1,6 +1,9 @@
 package liedge.ltxindustries.blockentity;
 
-import it.unimi.dsi.fastutil.objects.*;
+import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
+import it.unimi.dsi.fastutil.objects.Object2DoubleMaps;
+import it.unimi.dsi.fastutil.objects.Object2DoubleOpenHashMap;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import liedge.limacore.LimaCommonConstants;
 import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.client.gui.TooltipLineConsumer;
@@ -21,6 +24,7 @@ import liedge.ltxindustries.registry.LTXILootTables;
 import liedge.ltxindustries.registry.game.LTXIBlockEntities;
 import liedge.ltxindustries.registry.game.LTXIUpgradeEffectComponents;
 import liedge.ltxindustries.util.LTXITooltipUtil;
+import liedge.ltxindustries.util.LTXIUpgradeUtil;
 import liedge.ltxindustries.util.SidedResourceUtil;
 import liedge.ltxindustries.util.config.LTXIMachinesConfig;
 import net.minecraft.core.BlockPos;
@@ -280,8 +284,7 @@ public class ElectroMinerBlockEntity extends UpgradableBaseBlockEntity implement
     @Override
     public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
     {
-        super.onUpgradeRefresh(context, upgrades);
-
+        LTXIUpgradeUtil.applyEnergyMachineUpgrades(this, context, upgrades);
         EnergyConsumerBlockEntity.onUpgradeRefresh(this, context, upgrades);
         TimedProcessBlockEntity.FixedBaseDuration.onUpgradeRefresh(this, context, upgrades);
 
