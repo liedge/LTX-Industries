@@ -125,9 +125,9 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
         setChanged();
     }
 
-    public @Nullable LivingEntity getTarget()
+    public @Nullable LivingEntity getTarget(ServerLevel level)
     {
-        return level != null ? EntityReference.getLivingEntity(target, level) : null;
+        return EntityReference.getLivingEntity(target, level);
     }
 
     public void setTarget(@Nullable LivingEntity target)
@@ -173,9 +173,9 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
         return entity != null && LTXIEntityUtil.isEntityAlive(entity) && attackArea.intersects(entity.getBoundingBox());
     }
 
-    protected void setNextTarget(TurretTargetTracker tracker)
+    protected void setNextTarget(ServerLevel level, TurretTargetTracker tracker)
     {
-        tracker.remove(getTarget());
+        tracker.remove(getTarget(level));
         setTarget(null);
 
         while (!targetQueue.isEmpty())
@@ -197,9 +197,9 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
         setTurretState(TurretState.SEARCHING);
     }
 
-    protected void purgeTargets(TurretTargetTracker tracker)
+    protected void purgeTargets(ServerLevel level, TurretTargetTracker tracker)
     {
-        tracker.remove(getTarget());
+        tracker.remove(getTarget(level));
         tracker.removeAll(targetQueue);
 
         setTarget(null);
@@ -217,7 +217,7 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
     public void preRemoveSideEffects(BlockPos pos, BlockState state)
     {
         super.preRemoveSideEffects(pos, state);
-        purgeTargets(TurretTargetTracker.getOrDefault(getOwner()));
+        if (level instanceof ServerLevel sl) purgeTargets(sl, TurretTargetTracker.getOrDefault(getOwner()));
     }
 
     @Override
@@ -297,7 +297,7 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
                 {
                     if (hasMinimumEnergy())
                     {
-                        if (!targetQueue.isEmpty()) purgeTargets(tracker);
+                        if (!targetQueue.isEmpty()) purgeTargets(level, tracker);
 
                         List<LivingEntity> foundTargets = level.getEntities(owner, searchArea, e -> e instanceof LivingEntity && LTXIEntityUtil.isValidContextTarget(e, owner, targetFilter) && !tracker.contains(e))
                                 .stream()
@@ -339,7 +339,7 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
             {
                 int duration = turretState == TurretState.CHARGING ? getChargingDuration() : getCooldownDuration();
 
-                if (targetStillValid(getTarget()))
+                if (targetStillValid(getTarget(level)))
                 {
                     if (advanceServerTimer(duration))
                     {
@@ -348,7 +348,7 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
                 }
                 else
                 {
-                    setNextTarget(tracker);
+                    setNextTarget(level, tracker);
                 }
             }
             case FIRING -> turretFiringTick(level, pos, state, owner, tracker);

@@ -82,7 +82,7 @@ public class ArcTurretBlockEntity extends TurretBlockEntity
     @Override
     protected void turretFiringTick(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player owner, TurretTargetTracker tracker)
     {
-        Entity currentTarget = getTarget();
+        Entity currentTarget = getTarget(level);
         if (targetStillValid(currentTarget))
         {
             if (consumeUsageEnergy())
@@ -96,19 +96,19 @@ public class ArcTurretBlockEntity extends TurretBlockEntity
                 }
                 else
                 {
-                    setNextTarget(tracker);
+                    setNextTarget(level, tracker);
                     setTurretState(TurretState.COOLDOWN);
                 }
             }
             else
             {
-                purgeTargets(tracker);
+                purgeTargets(level, tracker);
                 setTurretState(TurretState.INACTIVE);
             }
         }
         else
         {
-            setNextTarget(tracker);
+            setNextTarget(level, tracker);
             setTurretState(TurretState.COOLDOWN);
         }
     }

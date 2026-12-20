@@ -72,10 +72,10 @@ public class PortableTankBlockEntity extends ConfigurableSidesBlockEntity implem
     {
         setChanged();
 
-        if (checkServerSide())
+        if (level != null && level instanceof ServerLevel sl)
         {
-            fluidTracker.checkForChanges();
-            fluidLevelTracker.checkForChanges();
+            fluidTracker.checkForChanges(sl);
+            fluidLevelTracker.checkForChanges(sl);
         }
     }
 
@@ -119,7 +119,7 @@ public class PortableTankBlockEntity extends ConfigurableSidesBlockEntity implem
         super.onUpgradeRefresh(context, upgrades);
 
         LTXIUpgradeUtil.applyFluidMachineUpgrades(this, upgrades, context, i -> i / 10);
-        fluidLevelTracker.checkForChanges();
+        fluidLevelTracker.checkForChanges(context.getLevel());
     }
 
     @Override

@@ -21,24 +21,24 @@ public abstract class SemiAutoTurretBlockEntity extends TurretBlockEntity
     @Override
     protected void turretFiringTick(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player owner, TurretTargetTracker tracker)
     {
-        LivingEntity currentTarget = getTarget();
+        LivingEntity currentTarget = getTarget(level);
         if (targetStillValid(currentTarget))
         {
             if (consumeUsageEnergy())
             {
                 attackTarget(level, pos, state, owner, currentTarget);
                 setTurretState(TurretState.COOLDOWN);
-                setNextTarget(tracker);
+                setNextTarget(level, tracker);
             }
             else
             {
-                purgeTargets(tracker);
+                purgeTargets(level, tracker);
                 setTurretState(TurretState.INACTIVE);
             }
         }
         else
         {
-            setNextTarget(tracker);
+            setNextTarget(level, tracker);
         }
     }
 }
