@@ -35,7 +35,7 @@ public class EnergyCellArrayBlockEntity extends BaseECABlockEntity
     }
 
     @Override
-    public int getBaseEnergyTransferRate()
+    public int getBaseEnergyTransferRate(int capacity)
     {
         return ECA_BASE_TRANSFER_RATE.getAsInt();
     }

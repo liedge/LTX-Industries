@@ -15,7 +15,6 @@ import liedge.limacore.network.sync.ValueTracker;
 import liedge.limacore.registry.game.LimaCoreDataComponents;
 import liedge.limacore.registry.game.LimaCoreNetworkSerializers;
 import liedge.ltxindustries.LTXIConstants;
-import liedge.ltxindustries.blockentity.base.EnergyConsumerBlockEntity;
 import liedge.ltxindustries.blockentity.template.ProductionMachineBlockEntity;
 import liedge.ltxindustries.entity.LTXIEntityUtil;
 import liedge.ltxindustries.entity.TargetPredicate;
@@ -50,7 +49,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
-public abstract class TurretBlockEntity extends ProductionMachineBlockEntity implements EnergyConsumerBlockEntity, OwnableBlockEntity
+public abstract class TurretBlockEntity extends ProductionMachineBlockEntity implements OwnableBlockEntity
 {
     // General properties
     protected final Vec3 traceStart;
@@ -262,7 +261,6 @@ public abstract class TurretBlockEntity extends ProductionMachineBlockEntity imp
     public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
     {
         super.onUpgradeRefresh(context, upgrades);
-        EnergyConsumerBlockEntity.onUpgradeRefresh(this, context, upgrades);
         this.targetFilter = TargetPredicate.create(upgrades, defaultFilter);
     }
 

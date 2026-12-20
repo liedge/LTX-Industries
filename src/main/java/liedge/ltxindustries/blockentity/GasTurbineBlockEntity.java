@@ -143,7 +143,7 @@ public class GasTurbineBlockEntity extends UpgradableBaseBlockEntity implements 
     }
 
     @Override
-    public int getBaseEnergyTransferRate()
+    public int getBaseEnergyTransferRate(int capacity)
     {
         return Ints.saturatedCast(energyGeneration * 4L);
     }

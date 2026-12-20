@@ -25,7 +25,7 @@ public class InfiniteECABlockEntity extends BaseECABlockEntity
     }
 
     @Override
-    public int getBaseEnergyTransferRate()
+    public int getBaseEnergyTransferRate(int capacity)
     {
         return Integer.MAX_VALUE;
     }

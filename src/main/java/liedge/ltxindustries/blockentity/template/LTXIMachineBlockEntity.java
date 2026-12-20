@@ -41,12 +41,6 @@ public abstract class LTXIMachineBlockEntity extends ConfigurableSidesBlockEntit
         return energy;
     }
 
-    @Override
-    public int getBaseEnergyTransferRate()
-    {
-        return getBaseEnergyCapacity() / 20;
-    }
-
     //#endregion
 
     //#region Serialization

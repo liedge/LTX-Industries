@@ -60,7 +60,7 @@ public final class LTXIUpgradeUtil
         int newCapacity = upgrades.runRoundedIntValueOps(LTXIUpgradeEffectComponents.ENERGY_CAPACITY, context, 0, blockEntity.getBaseEnergyCapacity());
         handler.setCapacity(newCapacity);
 
-        int newTransferRate = upgrades.runRoundedIntValueOps(LTXIUpgradeEffectComponents.ENERGY_TRANSFER_RATE, context, 0, blockEntity.getBaseEnergyTransferRate());
+        int newTransferRate = upgrades.runRoundedIntValueOps(LTXIUpgradeEffectComponents.ENERGY_TRANSFER_RATE, context, 0, blockEntity.getBaseEnergyTransferRate(newCapacity));
         handler.setTransferRate(newTransferRate);
     }
 

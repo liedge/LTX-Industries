@@ -6,7 +6,6 @@ import liedge.limacore.client.gui.TooltipLineConsumer;
 import liedge.limacore.transfer.item.LimaBlockEntityItems;
 import liedge.ltxindustries.LTXITags;
 import liedge.ltxindustries.block.LTXIBlockProperties;
-import liedge.ltxindustries.blockentity.base.EnergyConsumerBlockEntity;
 import liedge.ltxindustries.blockentity.base.TimedProcessBlockEntity;
 import liedge.ltxindustries.blockentity.template.ProductionMachineBlockEntity;
 import liedge.ltxindustries.lib.upgrades.Upgrades;
@@ -29,7 +28,7 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 import java.util.function.IntUnaryOperator;
 
-public class RepairStationBlockEntity extends ProductionMachineBlockEntity implements EnergyConsumerBlockEntity, TimedProcessBlockEntity
+public class RepairStationBlockEntity extends ProductionMachineBlockEntity implements TimedProcessBlockEntity
 {
     private static final String KEY_SNAPSHOT = "input_snapshot";
 
@@ -233,7 +232,6 @@ public class RepairStationBlockEntity extends ProductionMachineBlockEntity imple
     {
         super.onUpgradeRefresh(context, upgrades);
 
-        EnergyConsumerBlockEntity.onUpgradeRefresh(this, context, upgrades);
         this.repairTimeFunction = LTXIUpgradeUtil.createMachineSpeedFunction(upgrades, context);
 
         this.checkItem = true;

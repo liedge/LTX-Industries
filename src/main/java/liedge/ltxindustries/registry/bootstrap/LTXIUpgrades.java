@@ -639,11 +639,9 @@ public final class LTXIUpgrades
                 .forMachines(blockEntities, LTXITags.BlockEntities.STANDARD_UPGRADABLE_MACHINES)
                 .exclusiveWith(holders, MACHINE_TIER)
                 .withEffect(ENERGY_CAPACITY, ValueOperation.of(sptEnergyStorage, MathOperation.ADD_PERCENT_OF_BASE))
-                .withEffect(ENERGY_TRANSFER_RATE, ValueOperation.of(sptEnergyStorage, MathOperation.ADD_PERCENT_OF_BASE))
                 .withEffect(TICKS_PER_OPERATION, ValueOperation.of(ExponentialDouble.linearExponent(0.5d), MathOperation.MULTIPLY))
                 .withEffect(ENERGY_USAGE, ValueOperation.of(sptEnergyUsage, MathOperation.MULTIPLY))
                 .tooltip(energyCapacityTooltip(sptEnergyStorage, ValueFormat.SIGNED_PERCENTAGE, ValueSentiment.POSITIVE))
-                .tooltip(energyTransferTooltip(sptEnergyStorage, ValueFormat.SIGNED_PERCENTAGE, ValueSentiment.POSITIVE))
                 .tooltip(energyUsageTooltip(sptEnergyUsage, ValueFormat.MULTIPLICATIVE, ValueSentiment.NEGATIVE))
                 .tooltip(TranslatableTooltip.create(LTXILangKeys.MACHINE_SPEED_UPGRADE, ValueComponent.of(ExponentialDouble.negativeLinearExponent(0.5d), ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE)))
                 .setMaxRank(5)
@@ -664,15 +662,12 @@ public final class LTXIUpgrades
                 .register(context);
 
         ContextlessValue fabCapacity = LinearDouble.linearIncrement(2);
-        ContextlessValue fabTransfer = LinearDouble.linearIncrement(3);
         ContextlessValue fabUsage = ExponentialDouble.of(2, LinearDouble.oneIncrement(2));
         Upgrade.builder(FABRICATOR_UPGRADE)
                 .forMachines(LTXIBlockEntities.FABRICATOR, LTXIBlockEntities.AUTO_FABRICATOR)
                 .withEffect(ENERGY_CAPACITY, ValueOperation.of(fabCapacity, MathOperation.ADD_PERCENT_OF_BASE))
-                .withEffect(ENERGY_TRANSFER_RATE, ValueOperation.of(fabTransfer, MathOperation.ADD_PERCENT_OF_BASE))
                 .withEffect(ENERGY_USAGE, ValueOperation.of(fabUsage, MathOperation.MULTIPLY))
                 .tooltip(energyCapacityTooltip(fabCapacity, ValueFormat.SIGNED_PERCENTAGE, ValueSentiment.POSITIVE))
-                .tooltip(energyTransferTooltip(fabTransfer, ValueFormat.SIGNED_PERCENTAGE, ValueSentiment.POSITIVE))
                 .tooltip(energyUsageTooltip(fabUsage, ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE))
                 .setMaxRank(4)
                 .effectIcon(SpriteIcon.create("fabricator_upgrade"))

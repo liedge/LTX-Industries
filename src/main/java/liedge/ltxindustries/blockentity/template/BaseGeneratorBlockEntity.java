@@ -63,7 +63,7 @@ public abstract class BaseGeneratorBlockEntity extends LTXIMachineBlockEntity im
     }
 
     @Override
-    public final int getBaseEnergyTransferRate()
+    public final int getBaseEnergyTransferRate(int capacity)
     {
         return Ints.saturatedCast(energyGeneration * 4L);
     }

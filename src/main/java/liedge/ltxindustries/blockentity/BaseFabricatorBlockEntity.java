@@ -8,10 +8,8 @@ import liedge.limacore.network.sync.SimpleValueTracker;
 import liedge.limacore.recipe.LimaRecipeCheck;
 import liedge.limacore.recipe.RecipeInputAccess;
 import liedge.limacore.registry.game.LimaCoreNetworkSerializers;
-import liedge.ltxindustries.blockentity.base.EnergyConsumerBlockEntity;
 import liedge.ltxindustries.blockentity.base.RecipeMachineBlockEntity;
 import liedge.ltxindustries.blockentity.template.ProductionMachineBlockEntity;
-import liedge.ltxindustries.lib.upgrades.Upgrades;
 import liedge.ltxindustries.recipe.FabricatingRecipe;
 import liedge.ltxindustries.registry.game.LTXIRecipeTypes;
 import liedge.ltxindustries.util.LTXITooltipUtil;
@@ -22,10 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.level.storage.loot.LootContext;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEntity implements EnergyConsumerBlockEntity, RecipeMachineBlockEntity<RecipeInputAccess, FabricatingRecipe>
+public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEntity implements RecipeMachineBlockEntity<RecipeInputAccess, FabricatingRecipe>
 {
     public static final int AUX_BLUEPRINT_SLOT = 2;
 
@@ -71,13 +68,6 @@ public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEn
     public void appendStatsTooltips(TooltipLineConsumer consumer)
     {
         LTXITooltipUtil.appendEnergyUsagePerTickTooltip(consumer, getEnergyUsage());
-    }
-
-    @Override
-    public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
-    {
-        super.onUpgradeRefresh(context, upgrades);
-        EnergyConsumerBlockEntity.onUpgradeRefresh(this, context, upgrades);
     }
 
     @Override

@@ -11,9 +11,7 @@ import liedge.limacore.network.sync.ValueTracker;
 import liedge.limacore.recipe.LimaRecipeCheck;
 import liedge.limacore.util.LimaCollectionsUtil;
 import liedge.ltxindustries.block.LTXIBlockProperties;
-import liedge.ltxindustries.blockentity.base.EnergyConsumerBlockEntity;
 import liedge.ltxindustries.blockentity.base.RecipeMachineBlockEntity;
-import liedge.ltxindustries.blockentity.base.TimedProcessBlockEntity;
 import liedge.ltxindustries.lib.upgrades.Upgrades;
 import liedge.ltxindustries.registry.game.LTXINetworkSerializers;
 import liedge.ltxindustries.registry.game.LTXIUpgradeEffectComponents;
@@ -45,8 +43,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Optional;
 import java.util.function.IntUnaryOperator;
 
-public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R extends Recipe<I>> extends ProductionMachineBlockEntity
-        implements TimedProcessBlockEntity, EnergyConsumerBlockEntity, RecipeMachineBlockEntity.TimedRecipe<I, R>
+public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R extends Recipe<I>> extends ProductionMachineBlockEntity implements RecipeMachineBlockEntity.TimedRecipe<I, R>
 {
     private static final Codec<NonNullList<ItemResource>> ITEM_FILTER_CODEC = LimaCoreCodecs.mutableNonNullList(ItemResource.OPTIONAL_CODEC);
     private static final Codec<NonNullList<FluidResource>> FLUID_FILTER_CODEC = LimaCoreCodecs.mutableNonNullList(FluidResource.OPTIONAL_CODEC);
@@ -372,7 +369,7 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
     public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
     {
         super.onUpgradeRefresh(context, upgrades);
-        EnergyConsumerBlockEntity.onUpgradeRefresh(this, context, upgrades);
+
         this.recipeTimeFunction = LTXIUpgradeUtil.createMachineSpeedFunction(upgrades, context);
         int parallel = Mth.floor(upgrades.runValueOps(LTXIUpgradeEffectComponents.PARALLEL_OPERATIONS, context, 1));
         this.operationCount = Mth.clamp(parallel, 1, 64);

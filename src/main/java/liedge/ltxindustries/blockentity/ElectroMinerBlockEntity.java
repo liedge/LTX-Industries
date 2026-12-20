@@ -254,9 +254,9 @@ public class ElectroMinerBlockEntity extends UpgradableBaseBlockEntity implement
     }
 
     @Override
-    public int getBaseEnergyTransferRate()
+    public int getBaseEnergyTransferRate(int capacity)
     {
-        return getBaseEnergyCapacity() / 20;
+        return EnergyConsumerBlockEntity.autoEnergyTransferRate(this, capacity);
     }
 
     // Energy consumer impl
@@ -284,8 +284,8 @@ public class ElectroMinerBlockEntity extends UpgradableBaseBlockEntity implement
     @Override
     public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
     {
-        LTXIUpgradeUtil.applyEnergyMachineUpgrades(this, context, upgrades);
         EnergyConsumerBlockEntity.onUpgradeRefresh(this, context, upgrades);
+        LTXIUpgradeUtil.applyEnergyMachineUpgrades(this, context, upgrades);
         TimedProcessBlockEntity.FixedBaseDuration.onUpgradeRefresh(this, context, upgrades);
 
         this.tool = new ItemStack(Items.STICK);

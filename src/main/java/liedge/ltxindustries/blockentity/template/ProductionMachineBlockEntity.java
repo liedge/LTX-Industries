@@ -5,6 +5,7 @@ import liedge.limacore.blockentity.LimaBlockEntityType;
 import liedge.limacore.transfer.fluid.FluidHolderBlockEntity;
 import liedge.limacore.transfer.fluid.LimaBlockEntityFluids;
 import liedge.limacore.transfer.item.LimaBlockEntityItems;
+import liedge.ltxindustries.blockentity.base.EnergyConsumerBlockEntity;
 import liedge.ltxindustries.lib.upgrades.Upgrades;
 import liedge.ltxindustries.util.LTXIUpgradeUtil;
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootContext;
 import org.jspecify.annotations.Nullable;
 
-public abstract class ProductionMachineBlockEntity extends LTXIMachineBlockEntity implements FluidHolderBlockEntity
+public abstract class ProductionMachineBlockEntity extends LTXIMachineBlockEntity implements FluidHolderBlockEntity, EnergyConsumerBlockEntity
 {
     public static final int INPUT_TANK_CAPACITY = 32_000;
     public static final int OUTPUT_TANK_CAPACITY = 64_000;
@@ -55,6 +56,14 @@ public abstract class ProductionMachineBlockEntity extends LTXIMachineBlockEntit
 
     //#endregion
 
+    // Energy impl
+
+    @Override
+    public int getBaseEnergyTransferRate(int capacity)
+    {
+        return EnergyConsumerBlockEntity.autoEnergyTransferRate(this, capacity);
+    }
+
     //#region Fluid holder impl
 
     @Override
@@ -91,6 +100,7 @@ public abstract class ProductionMachineBlockEntity extends LTXIMachineBlockEntit
     @Override
     public void onUpgradeRefresh(LootContext context, Upgrades upgrades)
     {
+        EnergyConsumerBlockEntity.onUpgradeRefresh(this, context, upgrades);
         super.onUpgradeRefresh(context, upgrades);
         LTXIUpgradeUtil.applyFluidMachineUpgrades(this, context, upgrades);
     }

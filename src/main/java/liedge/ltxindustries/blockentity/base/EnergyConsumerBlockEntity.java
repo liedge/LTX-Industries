@@ -1,5 +1,6 @@
 package liedge.ltxindustries.blockentity.base;
 
+import com.google.common.primitives.Ints;
 import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.limacore.network.sync.DataWatcherHolder;
 import liedge.limacore.network.sync.SimpleValueTracker;
@@ -16,6 +17,14 @@ public interface EnergyConsumerBlockEntity extends EnergyHolderBlockEntity
     {
         double newEnergyUsage = upgrades.runValueOps(LTXIUpgradeEffectComponents.ENERGY_USAGE, context, blockEntity.getBaseEnergyUsage());
         blockEntity.setEnergyUsage(Math.max(0, LimaCoreMath.roundInt(newEnergyUsage)));
+    }
+
+    static int autoEnergyTransferRate(EnergyConsumerBlockEntity blockEntity, int capacity)
+    {
+        long a = blockEntity.getEnergyUsage() * 4L;
+        long b = capacity / 20;
+
+        return Ints.saturatedCast(Math.max(a, b));
     }
 
     int getBaseEnergyUsage();
