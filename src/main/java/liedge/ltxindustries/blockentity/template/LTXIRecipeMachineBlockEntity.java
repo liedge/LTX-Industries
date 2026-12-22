@@ -2,6 +2,7 @@ package liedge.ltxindustries.blockentity.template;
 
 import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.blockentity.LimaBlockEntityType;
+import liedge.limacore.recipe.LimaRecipeUtil;
 import liedge.ltxindustries.blockentity.base.RecipeModeHolderBlockEntity;
 import liedge.ltxindustries.lib.upgrades.Upgrades;
 import liedge.ltxindustries.recipe.LTXIRecipe;
@@ -11,18 +12,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.resource.ResourceStack;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
-
-import java.util.List;
 
 public abstract class LTXIRecipeMachineBlockEntity<R extends LTXIRecipe> extends BaseRecipeMachineBlockEntity<LTXIRecipeInput, R> implements RecipeModeHolderBlockEntity
 {
@@ -77,52 +75,52 @@ public abstract class LTXIRecipeMachineBlockEntity<R extends LTXIRecipe> extends
     }
 
     @Override
-    protected void consumeIngredients(LTXIRecipeInput inputAccess, R recipe, Level level)
+    public boolean canInsertResults(R recipe, @Nullable LTXIRecipeInput inputAccess)
     {
-        recipe.consumeItemInputs(inputAccess, level.getRandom());
-        recipe.consumeFluidInputs(inputAccess, level.getRandom());
+        return LimaRecipeUtil.canInsertResults(getItems(BlockContentsType.OUTPUT), recipe.getItemResults()) && LimaRecipeUtil.canInsertResults(getFluids(BlockContentsType.OUTPUT), recipe.getFluidResults());
     }
 
     @Override
-    public boolean canInsertRecipeResults(ServerLevel level, R recipe, LTXIRecipeInput inputAccess)
-    {
-        boolean itemsCheck = canInsertResourceResults(recipe.getItemResults(), getItems(BlockContentsType.OUTPUT));
-        boolean fluidsCheck = canInsertResourceResults(recipe.getFluidResults(), getFluids(BlockContentsType.OUTPUT));
-
-        return itemsCheck && fluidsCheck;
-    }
-
-    @Override
-    protected void insertRecipeResults(Level level, R recipe, LTXIRecipeInput recipeInput)
-    {
-        // Insert item results
-        List<ResourceStack<ItemResource>> itemResults = recipe.generateItemResults(level.getRandom());
-        insertResourceResults(itemResults, getItems(BlockContentsType.OUTPUT));
-
-        // Insert fluid results
-        List<ResourceStack<FluidResource>> fluidResults = recipe.generateFluidResults(level.getRandom());
-        insertResourceResults(fluidResults, getFluids(BlockContentsType.OUTPUT));
-    }
-
-    @Override
-    protected void craftRecipe(ServerLevel level, R recipe, int maxOperations)
+    protected boolean craftRecipe(ServerLevel level, R recipe, int maxOperations)
     {
         LTXIRecipeInput input = getRecipeInput(level);
+        boolean skipInputCheck = recipe.inputsNotConsumed();
 
-        boolean a = recipe.getItemInputs().stream().allMatch(o -> o.consumeChance() == 0f);
-        boolean b = recipe.getFluidInputs().stream().allMatch(o -> o.consumeChance() == 0f);
-        boolean skipInputCheck = a && b;
-
+        int crafted = 0;
         for (int i = 0 ; i < maxOperations; i++)
         {
             if (i > 0)
             {
-                boolean canContinue = (skipInputCheck || recipe.matches(input, level)) && canInsertRecipeResults(level, recipe, input);
+                boolean canContinue = (skipInputCheck || recipe.matches(input, level)) && canInsertResults(recipe, null);
                 if (!canContinue) break;
             }
 
-            insertRecipeResults(level, recipe, input);
-            consumeIngredients(input, recipe, level);
+            if (craftSingle(level.getRandom(), recipe, input))
+                crafted++;
+            else
+                break;
+        }
+
+        return crafted > 0;
+    }
+
+    private boolean craftSingle(RandomSource random, R recipe, LTXIRecipeInput input)
+    {
+        try (Transaction tx = Transaction.openRoot())
+        {
+            if (!(recipe.consumeItemInputs(input, random, tx) && recipe.consumeFluidInputs(input, random, tx)))
+                return false;
+
+            if (LimaRecipeUtil.insertResults(getItems(BlockContentsType.OUTPUT), recipe.getItemResults(), random, tx)
+                    && LimaRecipeUtil.insertResults(getFluids(BlockContentsType.OUTPUT), recipe.getFluidResults(), random, tx))
+            {
+                tx.commit();
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
     }
 

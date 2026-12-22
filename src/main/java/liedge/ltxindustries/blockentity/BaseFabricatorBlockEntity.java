@@ -6,6 +6,7 @@ import liedge.limacore.client.gui.TooltipLineConsumer;
 import liedge.limacore.network.sync.LimaDataWatcher;
 import liedge.limacore.network.sync.SimpleValueTracker;
 import liedge.limacore.recipe.LimaRecipeCheck;
+import liedge.limacore.recipe.LimaRecipeUtil;
 import liedge.limacore.recipe.RecipeInputAccess;
 import liedge.limacore.registry.game.LimaCoreNetworkSerializers;
 import liedge.ltxindustries.blockentity.base.RecipeMachineBlockEntity;
@@ -17,17 +18,20 @@ import liedge.ltxindustries.util.config.LTXIMachinesConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import org.jspecify.annotations.Nullable;
 
 public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEntity implements RecipeMachineBlockEntity<RecipeInputAccess, FabricatingRecipe>
 {
     public static final int AUX_BLUEPRINT_SLOT = 2;
 
     // Common properties
-    private final LimaRecipeCheck<RecipeInputAccess, FabricatingRecipe> recipeCheck = LimaRecipeCheck.create(LTXIRecipeTypes.FABRICATING);
+    private final LimaRecipeCheck<RecipeInputAccess, FabricatingRecipe> lookup = LimaRecipeCheck.create(LTXIRecipeTypes.FABRICATING);
     private int energyUsage = getBaseEnergyUsage();
     private boolean crafting;
     protected int energyCraftProgress;
@@ -70,16 +74,21 @@ public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEn
         LTXITooltipUtil.appendEnergyUsagePerTickTooltip(consumer, getEnergyUsage());
     }
 
-    @Override
-    public LimaRecipeCheck<RecipeInputAccess, FabricatingRecipe> getRecipeCheck()
+    public LimaRecipeCheck<RecipeInputAccess, FabricatingRecipe> getLookup()
     {
-        return recipeCheck;
+        return lookup;
     }
 
     @Override
-    public boolean canInsertRecipeResults(ServerLevel level, FabricatingRecipe recipe, RecipeInputAccess inputAccess)
+    public RecipeType<FabricatingRecipe> getRecipeType()
     {
-        return canInsertResourceResults(recipe.getItemResults(), getItems(BlockContentsType.OUTPUT));
+        return lookup.getRecipeType();
+    }
+
+    @Override
+    public boolean canInsertResults(FabricatingRecipe recipe, @Nullable RecipeInputAccess inputAccess)
+    {
+        return LimaRecipeUtil.canInsertResults(getItems(BlockContentsType.OUTPUT), recipe.getItemResults());
     }
 
     @Override
@@ -126,6 +135,12 @@ public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEn
         tickAutoResourceOutput(20, getItems(BlockContentsType.OUTPUT), null);
     }
 
+    protected void fabricateItem(ServerLevel level, BlockPos pos, FabricatingRecipe recipe)
+    {
+        Vec3 origin = new Vec3(pos.getX() + 0.5d, pos.getY() + 1d, pos.getZ() + 0.5d);
+        LimaRecipeUtil.insertOrDropItemResults(level, origin, getItems(BlockContentsType.OUTPUT), recipe.getItemResults(), level.getRandom());
+    }
+
     protected abstract void tickServerFabricator(ServerLevel level, BlockPos pos, BlockState state);
 
     public abstract boolean isValidBlueprintItem(ItemResource resource);
@@ -141,7 +156,7 @@ public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEn
     {
         super.loadAdditional(input);
 
-        recipeCheck.deserialize(input);
+        lookup.deserialize(input);
         crafting = input.getBooleanOr("crafting", false);
         energyCraftProgress = input.getIntOr("recipe_energy", 0);
     }
@@ -151,7 +166,7 @@ public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEn
     {
         super.saveAdditional(output);
 
-        recipeCheck.serialize(output);
+        lookup.serialize(output);
         output.putBoolean("crafting", crafting);
         output.putInt("recipe_energy", energyCraftProgress);
     }
@@ -163,7 +178,7 @@ public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEn
 
         if (isCrafting() && level instanceof ServerLevel serverLevel)
         {
-            return recipeCheck.getLastUsedRecipe(serverLevel).map(holder -> holder.value().getFirstItemResult().getResource()).orElse(resource);
+            return lookup.getLastUsedRecipe(serverLevel).map(holder -> holder.value().getFirstItemResult().getResource()).orElse(resource);
         }
 
         return resource;

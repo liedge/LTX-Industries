@@ -71,7 +71,7 @@ public final class RecipeLayoutMenu<BE extends BaseRecipeMachineBlockEntity<?, ?
                 switch (slotType)
                 {
                     case ITEM_INPUT -> addSlot(contentsType, i, s.x(), s.y());
-                    case ITEM_OUTPUT -> addRecipeOutputSlot(i, s.x(), s.y(), menuContext.getRecipeCheck().getRecipeType());
+                    case ITEM_OUTPUT -> addRecipeOutputSlot(i, s.x(), s.y(), menuContext.getRecipeType());
                     case FLUID_INPUT -> addFluidIOSlot(contentsType, s.x(), s.y(), i, true);
                     case FLUID_OUTPUT -> addFluidIOSlot(contentsType, s.x(), s.y(), i, false);
                 }

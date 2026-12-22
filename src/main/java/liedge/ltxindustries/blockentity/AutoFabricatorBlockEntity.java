@@ -19,7 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
-import java.util.List;
 import java.util.Optional;
 
 public class AutoFabricatorBlockEntity extends BaseFabricatorBlockEntity
@@ -42,7 +41,7 @@ public class AutoFabricatorBlockEntity extends BaseFabricatorBlockEntity
 
         if (recipeKey != null) holder = LimaRegistryUtil.getRecipeByKey(level, recipeKey, LTXIRecipeTypes.FABRICATING).orElse(null);
 
-        getRecipeCheck().setLastUsedRecipe(holder);
+        getLookup().setLastUsedRecipe(holder);
     }
 
     @Override
@@ -56,7 +55,7 @@ public class AutoFabricatorBlockEntity extends BaseFabricatorBlockEntity
         {
             shouldCheckRecipe = false;
 
-            Optional<RecipeHolder<FabricatingRecipe>> optional = getRecipeCheck().getLastUsedRecipe(level);
+            Optional<RecipeHolder<FabricatingRecipe>> optional = getLookup().getLastUsedRecipe(level);
             boolean willCraft = false;
 
             if (optional.isPresent())
@@ -64,10 +63,9 @@ public class AutoFabricatorBlockEntity extends BaseFabricatorBlockEntity
                 FabricatingRecipe recipe = optional.get().value();
 
                 RecipeInputAccess inputAccess = new SimpleResourceAccess(getItems(BlockContentsType.INPUT), null);
-                if (canInsertRecipeResults(level, recipe, inputAccess) && recipe.matches(inputAccess, level))
+                if (canInsertResults(recipe, null))
                 {
-                    recipe.consumeItemInputs(inputAccess, level.getRandom());
-                    willCraft = true; // Consume ingredients here and start crafting. Last used recipe will persist until crafting completes.
+                    willCraft = recipe.consumeItemInputs(inputAccess, level.getRandom(), null);
                 }
             }
 
@@ -75,8 +73,8 @@ public class AutoFabricatorBlockEntity extends BaseFabricatorBlockEntity
         }
 
         // Tick recipe progress
-        FabricatingRecipe recipe = getRecipeCheck().getLastUsedRecipe(level).map(RecipeHolder::value).orElse(null);
-        if (isCrafting() && recipe != null && canInsertRecipeResults(level, recipe, new SimpleResourceAccess(getItems(BlockContentsType.INPUT), null)))
+        FabricatingRecipe recipe = getLookup().getLastUsedRecipe(level).map(RecipeHolder::value).orElse(null);
+        if (isCrafting() && recipe != null)
         {
             // Accumulate energy for recipe
             if (energyCraftProgress < recipe.getEnergyRequired())
@@ -90,7 +88,7 @@ public class AutoFabricatorBlockEntity extends BaseFabricatorBlockEntity
             }
             else // When done crafting
             {
-                insertResourceResults(List.of(recipe.generateItemResult(level)), getItems(BlockContentsType.OUTPUT));
+                fabricateItem(level, pos, recipe);
 
                 // Reset state & check recipe after every craft
                 energyCraftProgress = 0;

@@ -21,6 +21,6 @@ public class AutoFabricatorMenu extends LTXIMachineMenu<AutoFabricatorBlockEntit
         menuContext.getEnergy().syncAllProperties(this);
         menuContext.keepEnergyConsumerPropertiesSynced(this);
         addDataWatcher(menuContext.keepProgressSynced());
-        addDataWatcher(menuContext.getRecipeCheck().keepLastUsedSynced());
+        addDataWatcher(menuContext.getLookup().keepLastUsedSynced());
     }
 }

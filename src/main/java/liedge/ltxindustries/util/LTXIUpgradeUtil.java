@@ -17,6 +17,7 @@ import liedge.ltxindustries.lib.upgrades.effect.MinimumMachineSpeed;
 import liedge.ltxindustries.lib.upgrades.effect.ValueOperation;
 import liedge.ltxindustries.registry.game.LTXIUpgradeEffectComponents;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -110,6 +111,12 @@ public final class LTXIUpgradeUtil
             double calculated = calculateValues(list, context, baseSpeed, baseSpeed);
             return Math.max(minimumSpeed, LimaCoreMath.roundInt(calculated));
         };
+    }
+
+    public static int calculateCycleOperations(LootContext context, Upgrades upgrades)
+    {
+        double ops = upgrades.runValueOps(LTXIUpgradeEffectComponents.PARALLEL_OPERATIONS, context, 1);
+        return Math.clamp(Mth.floor(ops), 1, 64);
     }
 
     public static boolean iterateEquipmentSlots(LivingEntity sourceEntity, EquipmentSlot[] slots, EquipmentSlotVisitor visitor)

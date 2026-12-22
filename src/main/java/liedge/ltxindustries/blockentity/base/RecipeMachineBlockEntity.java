@@ -1,49 +1,20 @@
 package liedge.ltxindustries.blockentity.base;
 
-import liedge.limacore.recipe.LimaRecipeCheck;
-import liedge.limacore.recipe.LimaRecipeUtil;
-import liedge.limacore.recipe.result.RecipeResult;
 import liedge.limacore.transfer.item.ItemHolderBlockEntity;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.resource.ResourceStack;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Collection;
-import java.util.List;
+import net.minecraft.world.item.crafting.RecipeType;
+import org.jspecify.annotations.Nullable;
 
 public interface RecipeMachineBlockEntity<I extends RecipeInput, R extends Recipe<I>> extends ItemHolderBlockEntity
 {
-    LimaRecipeCheck<I, R> getRecipeCheck();
+    RecipeType<R> getRecipeType();
 
     boolean isCrafting();
 
     void setCrafting(boolean crafting);
 
-    boolean canInsertRecipeResults(ServerLevel level, R recipe, I inputAccess);
-
-    default <RES extends Resource> void insertResourceResults(List<ResourceStack<RES>> stacks, @Nullable ResourceHandler<RES> inventory)
-    {
-        try (Transaction tx = Transaction.openRoot())
-        {
-            for (ResourceStack<RES> stack : stacks)
-            {
-                ResourceHandlerUtil.insertStacking(inventory, stack.resource(), stack.amount(), tx);
-            }
-
-            tx.commit();
-        }
-    }
-
-    default <RES extends Resource> boolean canInsertResourceResults(Collection<? extends RecipeResult<?, RES>> results, @Nullable ResourceHandler<RES> inventory)
-    {
-        return LimaRecipeUtil.canInsertResults(inventory, results);
-    }
+    boolean canInsertResults(R recipe, @Nullable I inputAccess);
 
     interface TimedRecipe<I extends RecipeInput, R extends Recipe<I>> extends RecipeMachineBlockEntity<I, R>, TimedProcessBlockEntity
     {

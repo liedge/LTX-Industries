@@ -13,8 +13,6 @@ import net.minecraft.world.level.storage.loot.LootContext;
 
 public interface TimedProcessBlockEntity extends LimaBlockEntityAccess
 {
-    String TAG_KEY_PROGRESS = "progress";
-
     boolean isActive();
 
     void setActive(boolean active);

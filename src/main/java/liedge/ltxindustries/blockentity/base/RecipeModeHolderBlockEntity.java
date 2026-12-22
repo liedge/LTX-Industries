@@ -58,7 +58,7 @@ public interface RecipeModeHolderBlockEntity extends ItemHolderBlockEntity, SubM
     {
         if (this instanceof RecipeMachineBlockEntity<?, ?> recipeMachine)
         {
-            HolderSet<RecipeMode> modes = BuiltInRegistries.RECIPE_TYPE.wrapAsHolder(recipeMachine.getRecipeCheck().getRecipeType()).getData(LTXIDataMaps.DEFAULT_RECIPE_MODES);
+            HolderSet<RecipeMode> modes = BuiltInRegistries.RECIPE_TYPE.wrapAsHolder(recipeMachine.getRecipeType()).getData(LTXIDataMaps.DEFAULT_RECIPE_MODES);
             return modes != null ? modes : HolderSet.empty();
         }
 

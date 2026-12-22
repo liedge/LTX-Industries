@@ -195,7 +195,7 @@ public class FabricatorScreen extends MachineBaseScreen<FabricatorMenu>
 
         private boolean gridRecipeMatches(FabricatingRecipe gridRecipe)
         {
-            ResourceKey<Recipe<?>> key = blockEntity.getRecipeCheck().getLastUsedRecipeKey();
+            ResourceKey<Recipe<?>> key = blockEntity.getLookup().getLastUsedRecipeKey();
             RecipeHolder<FabricatingRecipe> holder = LimaCoreClient.getClientRecipes().byKey(LTXIRecipeTypes.FABRICATING, key);
 
             return holder != null && holder.value() == gridRecipe;

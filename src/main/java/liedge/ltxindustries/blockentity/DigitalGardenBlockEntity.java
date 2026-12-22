@@ -50,7 +50,7 @@ public class DigitalGardenBlockEntity extends LTXIRecipeMachineBlockEntity<Garde
 
         if (isCrafting() && level instanceof ServerLevel serverLevel)
         {
-            return getRecipeCheck().getLastUsedRecipe(serverLevel).map(holder -> holder.value().getFirstItemResult().getResource()).orElse(resource);
+            return getLookup().getLastUsedRecipe(serverLevel).map(holder -> holder.value().getFirstItemResult().getResource()).orElse(resource);
         }
 
         return resource;

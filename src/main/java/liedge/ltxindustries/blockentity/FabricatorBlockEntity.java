@@ -1,6 +1,5 @@
 package liedge.ltxindustries.blockentity;
 
-import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.recipe.RecipeInputAccess;
 import liedge.ltxindustries.recipe.FabricatingRecipe;
 import liedge.ltxindustries.registry.game.LTXIBlockEntities;
@@ -11,8 +10,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
-
-import java.util.List;
 
 public class FabricatorBlockEntity extends BaseFabricatorBlockEntity
 {
@@ -25,33 +22,29 @@ public class FabricatorBlockEntity extends BaseFabricatorBlockEntity
     {
         FabricatingRecipe recipe = holder.value();
 
-        if (!isCrafting() && canInsertRecipeResults(level, recipe, inputAccess))
+        if (!isCrafting() && canInsertResults(recipe, null))
         {
             if (forceStart)
             {
                 setCrafting(true);
-                getRecipeCheck().setLastUsedRecipe(holder);
+                getLookup().setLastUsedRecipe(holder);
             }
-            else if (recipe.matches(inputAccess, level))
+            else if (recipe.matches(inputAccess, level) && recipe.consumeItemInputs(inputAccess, level.getRandom(), null))
             {
-                recipe.consumeItemInputs(inputAccess, level.getRandom());
                 setCrafting(true);
-                getRecipeCheck().setLastUsedRecipe(holder);
+                getLookup().setLastUsedRecipe(holder);
             }
         }
     }
 
-    private void stopCrafting(boolean insertResult, ServerLevel level)
+    private void stopCrafting(ServerLevel level, BlockPos pos, boolean success)
     {
-        getRecipeCheck().getLastUsedRecipe(level).ifPresent(holder ->
-        {
-            if (insertResult)
-            {
-                insertResourceResults(List.of(holder.value().generateItemResult(level)), getItems(BlockContentsType.OUTPUT));
-            }
+        energyCraftProgress = 0;
+        setCrafting(false);
 
-            energyCraftProgress = 0;
-            setCrafting(false);
+        getLookup().getLastUsedRecipe(level).ifPresent(holder ->
+        {
+            if (success) fabricateItem(level, pos, holder.value());
         });
     }
 
@@ -59,7 +52,7 @@ public class FabricatorBlockEntity extends BaseFabricatorBlockEntity
     protected void tickServerFabricator(ServerLevel level, BlockPos pos, BlockState state)
     {
         // Try progressing crafting recipe
-        FabricatingRecipe recipe = getRecipeCheck().getLastUsedRecipe(level).map(RecipeHolder::value).orElse(null);
+        FabricatingRecipe recipe = getLookup().getLastUsedRecipe(level).map(RecipeHolder::value).orElse(null);
         if (isCrafting() && recipe != null)
         {
             if (energyCraftProgress < recipe.getEnergyRequired())
@@ -73,12 +66,12 @@ public class FabricatorBlockEntity extends BaseFabricatorBlockEntity
             }
             else
             {
-                stopCrafting(true, level);
+                stopCrafting(level, pos, true);
             }
         }
         else
         {
-            stopCrafting(false, level);
+            stopCrafting(level, pos, false);
         }
     }
 

@@ -1,6 +1,7 @@
 package liedge.ltxindustries.blockentity.template;
 
 import com.mojang.serialization.Codec;
+import liedge.limacore.LimaCommonConstants;
 import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.blockentity.LimaBlockEntityType;
 import liedge.limacore.client.gui.TooltipLineConsumer;
@@ -14,7 +15,6 @@ import liedge.ltxindustries.block.LTXIBlockProperties;
 import liedge.ltxindustries.blockentity.base.RecipeMachineBlockEntity;
 import liedge.ltxindustries.lib.upgrades.Upgrades;
 import liedge.ltxindustries.registry.game.LTXINetworkSerializers;
-import liedge.ltxindustries.registry.game.LTXIUpgradeEffectComponents;
 import liedge.ltxindustries.util.LTXITooltipUtil;
 import liedge.ltxindustries.util.LTXIUpgradeUtil;
 import net.minecraft.core.BlockPos;
@@ -23,7 +23,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -55,11 +54,11 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
     private @Nullable NonNullList<FluidResource> fluidFilters;
 
     // Recipe things
-    private final LimaRecipeCheck<I, R> recipeCheck;
+    private final LimaRecipeCheck<I, R> recipeLookup;
     private int energyUsage = getBaseEnergyUsage();
-    private IntUnaryOperator recipeTimeFunction = IntUnaryOperator.identity();
+    private IntUnaryOperator durationFunction = IntUnaryOperator.identity();
     private int recipeCraftingTime;
-    private int operationCount = 1;
+    private int opsPerCycle = 1;
     private int craftingProgress;
     private boolean crafting;
     private boolean shouldCheckRecipe;
@@ -68,7 +67,7 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
     protected BaseRecipeMachineBlockEntity(LimaBlockEntityType<?> type, RecipeType<R> recipeType, BlockPos pos, BlockState state, int inputSlots, int outputSlots, int inputTanks, int outputTanks)
     {
         super(type, pos, state, 2, inputSlots, outputSlots, inputTanks, outputTanks);
-        this.recipeCheck = LimaRecipeCheck.create(recipeType);
+        this.recipeLookup = LimaRecipeCheck.create(recipeType);
     }
 
     @Override
@@ -113,10 +112,15 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
         LTXITooltipUtil.appendEnergyUsagePerTickTooltip(consumer, getEnergyUsage());
     }
 
-    @Override
-    public LimaRecipeCheck<I, R> getRecipeCheck()
+    public LimaRecipeCheck<I, R> getLookup()
     {
-        return recipeCheck;
+        return recipeLookup;
+    }
+
+    @Override
+    public RecipeType<R> getRecipeType()
+    {
+        return recipeLookup.getRecipeType();
     }
 
     @Override
@@ -141,11 +145,7 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
 
     protected abstract int getBaseRecipeCraftingTime(R recipe);
 
-    protected abstract void consumeIngredients(I inputAccess, R recipe, Level level);
-
-    protected abstract void insertRecipeResults(Level level, R recipe, I recipeInput);
-
-    protected abstract void craftRecipe(ServerLevel level, R recipe, int maxOperations);
+    protected abstract boolean craftRecipe(ServerLevel level, R recipe, int maxOperations);
 
     protected void reCheckRecipe()
     {
@@ -304,15 +304,15 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
         // Perform recipe check if required - set crafting state accordingly
         if (shouldCheckRecipe)
         {
-            Optional<RecipeHolder<R>> lastUsed = recipeCheck.getLastUsedRecipe(level);
+            Optional<RecipeHolder<R>> lastUsed = recipeLookup.getLastUsedRecipe(level);
             I recipeInput = getRecipeInput(level);
-            Optional<RecipeHolder<R>> lookup = recipeCheck.getRecipeFor(recipeInput, level);
+            Optional<RecipeHolder<R>> result = recipeLookup.getRecipeFor(recipeInput, level);
 
             boolean hasValidRecipe = false;
 
-            if (lookup.isPresent())
+            if (result.isPresent())
             {
-                RecipeHolder<R> recipeHolder = lookup.get();
+                RecipeHolder<R> recipeHolder = result.get();
                 boolean recipeChanged = lastUsed.filter(recipeHolder::equals).isEmpty();
 
                 if (recipeChanged)
@@ -321,11 +321,11 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
                     this.shouldCheckCraftingTime = true;
                 }
 
-                hasValidRecipe = canInsertRecipeResults(level, recipeHolder.value(), recipeInput);
+                hasValidRecipe = canInsertResults(recipeHolder.value(), recipeInput);
                 if (hasValidRecipe && shouldCheckCraftingTime)
                 {
                     int baseTime = getBaseRecipeCraftingTime(recipeHolder.value());
-                    int time = recipeTimeFunction.applyAsInt(baseTime);
+                    int time = durationFunction.applyAsInt(baseTime);
                     setTicksPerOperation(time);
                     shouldCheckCraftingTime = false;
                 }
@@ -339,24 +339,30 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
         }
 
         // Tick recipe progress
-        RecipeHolder<R> lastUsedRecipe = recipeCheck.getLastUsedRecipe(level).orElse(null);
+        RecipeHolder<R> lastUsedRecipe = recipeLookup.getLastUsedRecipe(level).orElse(null);
         if (crafting && lastUsedRecipe != null)
         {
-            if (consumeUsageEnergy())
+            // step
+            if (craftingProgress < getTicksPerOperation())
             {
-                craftingProgress++; // Set changed already called by energy storage extraction (which must pass to get here)
+                if (consumeUsageEnergy())
+                    craftingProgress++;
+                else
+                    setCrafting(false);
+            }
 
-                if (craftingProgress >= getTicksPerOperation()) // Fixed the N+1 tick duration, we now have true N tick duration
+            // check
+            if (craftingProgress >= getTicksPerOperation())
+            {
+                if (craftRecipe(level, lastUsedRecipe.value(), this.opsPerCycle))
                 {
-                    // Check state of recipe after every successful craft. Last recipe is used first so should be *relatively* quick.
-                    craftRecipe(level, lastUsedRecipe.value(), this.operationCount);
                     craftingProgress = 0;
                     reCheckRecipe();
                 }
-            }
-            else
-            {
-                setCrafting(false);
+                else
+                {
+                    setCrafting(false);
+                }
             }
         }
 
@@ -370,9 +376,8 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
     {
         super.onUpgradeRefresh(context, upgrades);
 
-        this.recipeTimeFunction = LTXIUpgradeUtil.createMachineSpeedFunction(upgrades, context);
-        int parallel = Mth.floor(upgrades.runValueOps(LTXIUpgradeEffectComponents.PARALLEL_OPERATIONS, context, 1));
-        this.operationCount = Mth.clamp(parallel, 1, 64);
+        this.durationFunction = LTXIUpgradeUtil.createMachineSpeedFunction(upgrades, context);
+        this.opsPerCycle = LTXIUpgradeUtil.calculateCycleOperations(context, upgrades);
 
         this.shouldCheckCraftingTime = true;
         reCheckRecipe();
@@ -382,8 +387,8 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
     protected void loadAdditional(ValueInput input)
     {
         super.loadAdditional(input);
-        craftingProgress = input.getIntOr(TAG_KEY_PROGRESS, 0);
-        recipeCheck.deserialize(input);
+        craftingProgress = input.getIntOr(LimaCommonConstants.KEY_PROGRESS, 0);
+        recipeLookup.deserialize(input);
 
         input.read("item_filters", ITEM_FILTER_CODEC).ifPresent(list -> this.itemFilters = list);
         input.read("fluid_filters", FLUID_FILTER_CODEC).ifPresent(list -> this.fluidFilters = list);
@@ -393,8 +398,8 @@ public abstract class BaseRecipeMachineBlockEntity<I extends RecipeInput, R exte
     protected void saveAdditional(ValueOutput output)
     {
         super.saveAdditional(output);
-        output.putInt(TAG_KEY_PROGRESS, craftingProgress);
-        recipeCheck.serialize(output);
+        output.putInt(LimaCommonConstants.KEY_PROGRESS, craftingProgress);
+        recipeLookup.serialize(output);
 
         output.storeNullable("item_filters", ITEM_FILTER_CODEC, itemFilters);
         output.storeNullable("fluid_filters", FLUID_FILTER_CODEC, fluidFilters);

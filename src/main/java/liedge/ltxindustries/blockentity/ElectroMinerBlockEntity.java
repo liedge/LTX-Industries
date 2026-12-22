@@ -327,7 +327,7 @@ public class ElectroMinerBlockEntity extends UpgradableBaseBlockEntity implement
 
         loadItemResources(input);
         loadEnergyStorage(input);
-        this.currentProcessTime = input.getIntOr(TAG_KEY_PROGRESS, 0);
+        this.currentProcessTime = input.getIntOr(LimaCommonConstants.KEY_PROGRESS, 0);
 
         input.listOrEmpty("overflow", ItemStack.CODEC).forEach(overflowBuffer::add);
     }
@@ -339,7 +339,7 @@ public class ElectroMinerBlockEntity extends UpgradableBaseBlockEntity implement
 
         saveItemResources(output);
         saveEnergyStorage(output);
-        output.putInt(TAG_KEY_PROGRESS, currentProcessTime);
+        output.putInt(LimaCommonConstants.KEY_PROGRESS, currentProcessTime);
 
         if (!overflowBuffer.isEmpty())
         {

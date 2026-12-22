@@ -9,12 +9,11 @@ import appeng.api.stacks.KeyCounter;
 import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.blockentity.IOAccess;
 import liedge.limacore.blockentity.RelativeHorizontalSide;
-import liedge.limacore.recipe.SimpleResourceAccess;
 import liedge.limacore.util.LimaCoreObjects;
 import liedge.ltxindustries.blockentity.AutoFabricatorBlockEntity;
 import liedge.ltxindustries.blockentity.BaseFabricatorBlockEntity;
-import liedge.ltxindustries.blockentity.base.ResourceType;
 import liedge.ltxindustries.blockentity.base.BlockIOConfiguration;
+import liedge.ltxindustries.blockentity.base.ResourceType;
 import liedge.ltxindustries.registry.game.LTXIBlockEntities;
 import liedge.ltxindustries.registry.game.LTXIBlocks;
 import liedge.ltxindustries.util.config.LTXIMachinesConfig;
@@ -52,7 +51,7 @@ public final class AutoFabricatorCraftingMachine implements ICraftingMachine
         if (patternDetails instanceof AEFabricationPattern fabricationPattern)
         {
             ServerLevel level = LimaCoreObjects.tryCast(ServerLevel.class, blockEntity.getLevel());
-            if (level != null && blockEntity.canInsertRecipeResults(level, fabricationPattern.recipe().value(), new SimpleResourceAccess(blockEntity.getItems(BlockContentsType.INPUT), null)))
+            if (level != null && blockEntity.canInsertResults(fabricationPattern.recipe().value(), null))
             {
                 // If enabled, auto-reconfigure the item IO config
                 if (LTXIMachinesConfig.FABRICATOR_AE2_AUTO_RECONFIGURE_IO.getAsBoolean())
@@ -65,7 +64,7 @@ public final class AutoFabricatorCraftingMachine implements ICraftingMachine
                 }
 
                 // Set crafting state
-                blockEntity.getRecipeCheck().setLastUsedRecipe(fabricationPattern.recipe());
+                blockEntity.getLookup().setLastUsedRecipe(fabricationPattern.recipe());
                 blockEntity.setCrafting(true);
 
                 return true;

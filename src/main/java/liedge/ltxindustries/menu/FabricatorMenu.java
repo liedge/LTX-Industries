@@ -40,7 +40,7 @@ public class FabricatorMenu extends LTXIMachineMenu<FabricatorBlockEntity>
         menuContext.getEnergy().syncAllProperties(this);
         menuContext.keepEnergyConsumerPropertiesSynced(this);
         addDataWatcher(menuContext.keepProgressSynced());
-        addDataWatcher(menuContext.getRecipeCheck().keepLastUsedSynced());
+        addDataWatcher(menuContext.getLookup().keepLastUsedSynced());
 
         handleButton(CRAFT_BUTTON_ID, LimaCoreNetworkSerializers.RECIPE_KEY, this::receiveCraftCommand);
         handleButton(ENCODE_BLUEPRINT_BUTTON_ID, LimaCoreNetworkSerializers.RECIPE_KEY, this::receiveEncodeCommand);

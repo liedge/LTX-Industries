@@ -1,6 +1,7 @@
 package liedge.ltxindustries.blockentity;
 
 import com.google.common.base.Predicates;
+import liedge.limacore.LimaCommonConstants;
 import liedge.limacore.blockentity.BlockContentsType;
 import liedge.limacore.client.gui.TooltipLineConsumer;
 import liedge.limacore.transfer.item.LimaBlockEntityItems;
@@ -242,7 +243,7 @@ public class RepairStationBlockEntity extends ProductionMachineBlockEntity imple
     protected void loadAdditional(ValueInput input)
     {
         super.loadAdditional(input);
-        currentProcessTime = input.getIntOr(TAG_KEY_PROGRESS, 0);
+        currentProcessTime = input.getIntOr(LimaCommonConstants.KEY_PROGRESS, 0);
         repairItemSnapshot = input.read(KEY_SNAPSHOT, ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
     }
 
@@ -250,7 +251,7 @@ public class RepairStationBlockEntity extends ProductionMachineBlockEntity imple
     protected void saveAdditional(ValueOutput output)
     {
         super.saveAdditional(output);
-        output.putInt(TAG_KEY_PROGRESS, currentProcessTime);
+        output.putInt(LimaCommonConstants.KEY_PROGRESS, currentProcessTime);
         output.store(KEY_SNAPSHOT, ItemStack.OPTIONAL_CODEC, repairItemSnapshot);
     }
 }

@@ -34,7 +34,7 @@ public class FabricatorProgressWidget extends FillBarWidget.VerticalBar
     @Override
     protected float getFill()
     {
-        RecipeHolder<FabricatingRecipe> lastUsedRecipe = LimaCoreClient.getClientRecipes().byKey(LTXIRecipeTypes.FABRICATING, blockEntity.getRecipeCheck().getLastUsedRecipeKey());
+        RecipeHolder<FabricatingRecipe> lastUsedRecipe = LimaCoreClient.getClientRecipes().byKey(LTXIRecipeTypes.FABRICATING, blockEntity.getLookup().getLastUsedRecipeKey());
         int recipeEnergy = lastUsedRecipe != null ? lastUsedRecipe.value().getEnergyRequired() : 0;
         return LimaCoreMath.divideFloat(blockEntity.getEnergyCraftProgress(), recipeEnergy);
     }
@@ -56,7 +56,7 @@ public class FabricatorProgressWidget extends FillBarWidget.VerticalBar
     {
         if (!blockEntity.isCrafting()) return;
 
-        RecipeHolder<FabricatingRecipe> lastUsedRecipe = LimaCoreClient.getClientRecipes().byKey(LTXIRecipeTypes.FABRICATING, blockEntity.getRecipeCheck().getLastUsedRecipeKey());
+        RecipeHolder<FabricatingRecipe> lastUsedRecipe = LimaCoreClient.getClientRecipes().byKey(LTXIRecipeTypes.FABRICATING, blockEntity.getLookup().getLastUsedRecipeKey());
         if (lastUsedRecipe != null)
         {
             FabricatingRecipe recipe = lastUsedRecipe.value();

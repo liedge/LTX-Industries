@@ -22,7 +22,7 @@ final class FabricatorProgressExtension extends ProgressExtension<BaseFabricator
     {
         if (blockEntity.isCrafting() && accessor.getLevel() instanceof ServerLevel serverLevel)
         {
-            int total = blockEntity.getRecipeCheck().getLastUsedRecipe(serverLevel).map(o -> o.value().getEnergyRequired()).orElse(0);
+            int total = blockEntity.getLookup().getLastUsedRecipe(serverLevel).map(o -> o.value().getEnergyRequired()).orElse(0);
             float progress = LimaCoreMath.getFloatRatio(blockEntity.getEnergyCraftProgress(), total);
             return new ProgressView.Data(progress);
         }
