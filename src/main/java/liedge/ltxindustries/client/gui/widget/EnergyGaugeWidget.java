@@ -21,7 +21,7 @@ public class EnergyGaugeWidget extends FillBarWidget.VerticalBar
 
     public EnergyGaugeWidget(LimaEnergyHandler energy, int x, int y)
     {
-        super(x, y, 12, 40, 10, 38);
+        super(x, y, 12, 40, 1, false);
         this.energy = energy;
     }
 
@@ -31,7 +31,7 @@ public class EnergyGaugeWidget extends FillBarWidget.VerticalBar
     }
 
     @Override
-    protected float getFillPercentage()
+    protected float getFill()
     {
         return LimaEnergyUtil.getFillPercentage(energy);
     }

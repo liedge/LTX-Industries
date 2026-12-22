@@ -16,8 +16,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 
 public class FabricatorProgressWidget extends FillBarWidget.VerticalBar
 {
-    public static final Identifier BACKGROUND_SPRITE = LTXIndustries.RESOURCES.id("widget/fabricator_progress_background");
-    public static final Identifier FILL_SPRITE = LTXIndustries.RESOURCES.id("widget/fabricator_progress_fill");
+    public static final Identifier BACKGROUND_SPRITE = LTXIndustries.RESOURCES.id("widget/fabricator_progress_bg");
+    public static final Identifier FILL_SPRITE = LTXIndustries.RESOURCES.id("widget/fabricator_progress_fg");
     public static final int BACKGROUND_WIDTH = 5;
     public static final int BACKGROUND_HEIGHT = 22;
     public static final int FILL_WIDTH = 3;
@@ -27,12 +27,12 @@ public class FabricatorProgressWidget extends FillBarWidget.VerticalBar
 
     public FabricatorProgressWidget(int x, int y, BaseFabricatorBlockEntity blockEntity)
     {
-        super(x, y, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, FILL_WIDTH, FILL_HEIGHT);
+        super(x, y, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, 1, true);
         this.blockEntity = blockEntity;
     }
 
     @Override
-    protected float getFillPercentage()
+    protected float getFill()
     {
         RecipeHolder<FabricatingRecipe> lastUsedRecipe = LimaCoreClient.getClientRecipes().byKey(LTXIRecipeTypes.FABRICATING, blockEntity.getRecipeCheck().getLastUsedRecipeKey());
         int recipeEnergy = lastUsedRecipe != null ? lastUsedRecipe.value().getEnergyRequired() : 0;

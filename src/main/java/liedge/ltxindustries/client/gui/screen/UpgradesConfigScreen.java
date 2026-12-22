@@ -8,7 +8,6 @@ import liedge.limacore.lib.math.LimaCoreMath;
 import liedge.limacore.registry.game.LimaCoreNetworkSerializers;
 import liedge.limacore.util.LimaCollectionsUtil;
 import liedge.limacore.util.LimaRegistryUtil;
-import liedge.ltxindustries.LTXIConstants;
 import liedge.ltxindustries.LTXIndustries;
 import liedge.ltxindustries.client.LTXILangKeys;
 import liedge.ltxindustries.client.gui.ItemLikeIconsRenderer;
@@ -38,6 +37,7 @@ public final class UpgradesConfigScreen extends LTXIScreen<UpgradesConfigMenu<?>
 {
     public static final Identifier SELECTOR_SPRITE = LTXIndustries.RESOURCES.id("widget/upgrade_selector");
     private static final Identifier SELECTOR_SPRITE_FOCUS = LTXIndustries.RESOURCES.id("widget/upgrade_selector_focus");
+    private static final Identifier RANK_BAR_SPRITE = LTXIndustries.RESOURCES.id("widget/upgrade_selector_rank");
     private static final Identifier SLOT_SPRITE = LTXIndustries.RESOURCES.id("slot/upgrade_module");
     public static final Identifier MODULE_SPRITE = LTXIndustries.RESOURCES.id("upgrade_module");
 
@@ -121,8 +121,8 @@ public final class UpgradesConfigScreen extends LTXIScreen<UpgradesConfigMenu<?>
 
     public static void extractRankBar(GuiGraphicsExtractor graphics, Holder<Upgrade> holder, int rank, int x, int y)
     {
-        float yo = 16f - 16f * LimaCoreMath.divideFloat(rank, holder.value().maxRank());
-        LimaGuiUtil.fillVerticalGradient(graphics, RenderPipelines.GUI, x, y + yo, x + 2, y + 16, LTXIConstants.UPGRADE_RANK_MAGENTA_1, LTXIConstants.UPGRADE_RANK_MAGENTA_2);
+        float fill = LimaCoreMath.divideFloat(rank, holder.value().maxRank());
+        LimaGuiUtil.verticalProgressSprite(graphics, RenderPipelines.GUI_TEXTURED, RANK_BAR_SPRITE, x, y, 2, 16, fill, -1);
     }
 
     public static void extractUpgradeTooltip(Consumer<Component> consumer, Holder<Upgrade> holder, int rank)

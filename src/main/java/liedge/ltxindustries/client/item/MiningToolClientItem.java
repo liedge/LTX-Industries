@@ -36,8 +36,7 @@ public final class MiningToolClientItem implements EquipmentHUDLayer.Renderer
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE, x, y, 45, 17);
 
         ToolSpeed speed = item.getToolSpeed(heldItem);
-        float fill = 41f * (speed.ordinal() / 4f);
-        LimaGuiUtil.fillHorizontalGradient(graphics, RenderPipelines.GUI, x + 2, y + 13, x + 2 + fill, y + 15, 0xff83cf19, 0xffd3ff3c);
+        LimaGuiUtil.horizontalGradientProgress(graphics, RenderPipelines.GUI, x + 2, y + 13, 41, 2, speed.ordinal() / 4f, LTXIConstants.LIME_GREEN, LTXIConstants.SECONDARY_LIME);
 
         Font font = Minecraft.getInstance().font;
 

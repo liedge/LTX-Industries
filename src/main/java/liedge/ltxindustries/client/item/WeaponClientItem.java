@@ -20,7 +20,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -183,8 +182,7 @@ public abstract class WeaponClientItem implements EquipmentHUDLayer.Renderer
 
         if (energyFill != NO_ENERGY)
         {
-            TextureAtlasSprite energySprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI).getSprite(ENERGY_FILL_SPRITE);
-            LimaGuiUtil.partialHorizontalBlit(graphics, RenderPipelines.GUI_TEXTURED, energySprite, x + 2, y + 13, 40, 4, energyFill, -1);
+            LimaGuiUtil.horizontalProgressSprite(graphics, RenderPipelines.GUI_TEXTURED, ENERGY_FILL_SPRITE, x + 2, y + 13, 40, 4, energyFill, -1);
         }
     }
 
@@ -209,19 +207,18 @@ public abstract class WeaponClientItem implements EquipmentHUDLayer.Renderer
 
     protected void blitSprite(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier spriteId, float x, float y, int width, int height, int color)
     {
-        TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI).getSprite(spriteId);
-        LimaGuiUtil.floatBlit(graphics, pipeline, sprite, x, y, width, height, color);
+        LimaGuiUtil.floatSpriteBlit(graphics, pipeline, spriteId, x, y, width, height, color);
     }
 
     protected void blitSpriteMirrorU(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier spriteId, float x, float y, int width, int height, int color)
     {
-        TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI).getSprite(spriteId);
+        TextureAtlasSprite sprite = LimaGuiUtil.getSprite(spriteId);
         LimaGuiUtil.floatBlit(graphics, pipeline, sprite.atlasLocation(), x, y, x + width, y + height, sprite.getU1(), sprite.getU0(), sprite.getV0(), sprite.getV1(), color);
     }
 
     protected void blitSpriteMirrorV(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier spriteId, float x, float y, int width, int height, int color)
     {
-        TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI).getSprite(spriteId);
+        TextureAtlasSprite sprite = LimaGuiUtil.getSprite(spriteId);
         LimaGuiUtil.floatBlit(graphics, pipeline, sprite.atlasLocation(), x, y, x + width, y + height, sprite.getU0(), sprite.getU1(), sprite.getV1(), sprite.getV0(), color);
     }
 

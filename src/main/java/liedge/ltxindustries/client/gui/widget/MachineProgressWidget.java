@@ -7,8 +7,8 @@ import net.minecraft.resources.Identifier;
 
 public class MachineProgressWidget extends FillBarWidget.HorizontalBar
 {
-    public static final Identifier BACKGROUND_SPRITE = LTXIndustries.RESOURCES.id("widget/machine_progress_background");
-    public static final Identifier FILL_SPRITE = LTXIndustries.RESOURCES.id("widget/machine_progress_fill");
+    public static final Identifier BACKGROUND_SPRITE = LTXIndustries.RESOURCES.id("widget/machine_progress_bg");
+    public static final Identifier FILL_SPRITE = LTXIndustries.RESOURCES.id("widget/machine_progress_fg");
     public static final int BACKGROUND_WIDTH = 24;
     public static final int BACKGROUND_HEIGHT = 6;
     public static final int FILL_WIDTH = 22;
@@ -18,12 +18,12 @@ public class MachineProgressWidget extends FillBarWidget.HorizontalBar
 
     public MachineProgressWidget(TimedProcessBlockEntity blockEntity, int x, int y)
     {
-        super(x, y, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, FILL_WIDTH, FILL_HEIGHT);
+        super(x, y, BACKGROUND_WIDTH, BACKGROUND_HEIGHT, 1, true);
         this.blockEntity = blockEntity;
     }
 
     @Override
-    protected float getFillPercentage()
+    protected float getFill()
     {
         return blockEntity.getProcessTimePercent();
     }

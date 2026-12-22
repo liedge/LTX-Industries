@@ -14,10 +14,10 @@ public final class LTXIConstants
 
     // Primary mod colors
     public static final int LIME_GREEN = ARGB.opaque(0x9df143);
+    public static final int SECONDARY_LIME = ARGB.opaque(0xd3ff3c);
     public static final int REM_BLUE = ARGB.opaque(0x8bd1f0);
     public static final int BUBBLE_SHIELD_BLUE = ARGB.opaque(0x74f7ec);
     public static final int UPGRADE_RANK_MAGENTA_1 = ARGB.opaque(0xff3f8e);
-    public static final int UPGRADE_RANK_MAGENTA_2 = ARGB.opaque(0xd13ff0);
     public static final int HOSTILE_ORANGE = ARGB.opaque(0xfc501c);
     public static final int INPUT_BLUE = ARGB.opaque(0x007ddd);
     public static final int OUTPUT_ORANGE = ARGB.opaque(0xfa9a00);

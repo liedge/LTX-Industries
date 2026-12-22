@@ -9,8 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -50,8 +48,7 @@ public final class WeaponCrosshairLayer extends LimaGuiLayer
             final int centerY = (screenHeight - 9) / 2;
 
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, RELOAD_SPRITE, centerX, centerY, 21, 9);
-            TextureAtlasSprite fillSprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI).getSprite(RELOAD_SPRITE_FILL);
-            LimaGuiUtil.partialHorizontalBlit(graphics, RenderPipelines.GUI_TEXTURED, fillSprite, centerX + 5, centerY + 3, 14, 3, controls.getReloadTimer().lerpProgressNotPaused(partialTicks), -1);
+            LimaGuiUtil.horizontalFloatProgressSprite(graphics, RenderPipelines.GUI_TEXTURED, RELOAD_SPRITE_FILL, centerX + 5, centerY + 3, 14, 3, controls.getReloadTimer().lerpProgressNotPaused(partialTicks), -1);
         }
         else
         {
