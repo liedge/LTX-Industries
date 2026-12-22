@@ -256,7 +256,7 @@ public class ElectroMinerBlockEntity extends UpgradableBaseBlockEntity implement
     @Override
     public int getBaseEnergyTransferRate(int capacity)
     {
-        return EnergyConsumerBlockEntity.autoEnergyTransferRate(this, capacity);
+        return EnergyConsumerBlockEntity.autoEnergyTransferRate(this, 2, capacity);
     }
 
     // Energy consumer impl

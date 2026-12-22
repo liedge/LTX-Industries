@@ -145,9 +145,9 @@ public class LTXIndustriesClient
             event.register(LTXIMenus.ENERGY_CELL_ARRAY.get(), EnergyCellArrayScreen::new);
             event.register(LTXIMenus.PORTABLE_TANK.get(), PortableTankScreen::new);
             event.register(LTXIMenus.SPECIAL_INFINITE_TANK.get(), SpecialInfiniteTankScreen::new);
-            event.register(LTXIMenus.DIGITAL_FURNACE.get(), RecipeLayoutScreen::new);
-            event.register(LTXIMenus.DIGITAL_SMOKER.get(), RecipeLayoutScreen::new);
-            event.register(LTXIMenus.DIGITAL_BLAST_FURNACE.get(), RecipeLayoutScreen::new);
+            event.register(LTXIMenus.DIGITAL_FURNACE.get(), MultiCookScreen::new);
+            event.register(LTXIMenus.DIGITAL_SMOKER.get(), MultiCookScreen::new);
+            event.register(LTXIMenus.DIGITAL_BLAST_FURNACE.get(), MultiCookScreen::new);
             event.register(LTXIMenus.GRINDER.get(), RecipeLayoutScreen::new);
             event.register(LTXIMenus.MATERIAL_PRESS.get(), RecipeLayoutScreen::new);
             event.register(LTXIMenus.ARC_FURNACE.get(), RecipeLayoutScreen::new);

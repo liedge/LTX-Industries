@@ -81,7 +81,7 @@ public final class RecipeLayoutMenu<BE extends BaseRecipeMachineBlockEntity<?, ?
 
     private void addFluidIOSlot(BlockContentsType contentsType, int x, int y, int resourceIndex, boolean allowPlace)
     {
-        addFluidSlot(si -> new FluidIOSlot(x, y, si, menuContext.getFluidsOrThrow(contentsType), resourceIndex).setAllowPlace(allowPlace));
+        addFluidSlot(menuIndex -> new FluidIOSlot(x, y, resourceIndex, menuIndex, menuContext.getFluidsOrThrow(contentsType)).setAllowPlace(allowPlace));
     }
 
     private void tryOpenModesMenu(ServerPlayer sender)
@@ -106,9 +106,9 @@ public final class RecipeLayoutMenu<BE extends BaseRecipeMachineBlockEntity<?, ?
 
     private static class FluidIOSlot extends FluidResourceSlot
     {
-        FluidIOSlot(int x, int y, int slotIndex, LimaBlockEntityFluids handler, int resourceIndex)
+        FluidIOSlot(int x, int y, int slotIndex, int menuIndex, LimaBlockEntityFluids handler)
         {
-            super(x, y, slotIndex, handler, resourceIndex);
+            super(x, y, slotIndex, menuIndex, handler);
         }
 
         @Override
@@ -123,7 +123,7 @@ public final class RecipeLayoutMenu<BE extends BaseRecipeMachineBlockEntity<?, ?
             if (getAmount() > 0)
             {
                 LimaBlockEntityFluids fluids = (LimaBlockEntityFluids) getResourceHandler();
-                fluids.set(getResourceIndex(), FluidResource.EMPTY, 0);
+                fluids.set(getSlotIndex(), FluidResource.EMPTY, 0);
 
                 return true;
             }

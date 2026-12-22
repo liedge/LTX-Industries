@@ -19,9 +19,9 @@ public interface EnergyConsumerBlockEntity extends EnergyHolderBlockEntity
         blockEntity.setEnergyUsage(Math.max(0, LimaCoreMath.roundInt(newEnergyUsage)));
     }
 
-    static int autoEnergyTransferRate(EnergyConsumerBlockEntity blockEntity, int capacity)
+    static int autoEnergyTransferRate(EnergyConsumerBlockEntity blockEntity, int usageFactor, int capacity)
     {
-        long a = blockEntity.getEnergyUsage() * 4L;
+        long a = blockEntity.getEnergyUsage() * (long) usageFactor;
         long b = capacity / 20;
 
         return Ints.saturatedCast(Math.max(a, b));

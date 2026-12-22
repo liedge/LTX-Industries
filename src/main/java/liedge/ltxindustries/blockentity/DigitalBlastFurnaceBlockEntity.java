@@ -7,7 +7,7 @@ import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class DigitalBlastFurnaceBlockEntity extends CookingBlockEntity<BlastingRecipe>
+public class DigitalBlastFurnaceBlockEntity extends MultiCookBlockEntity<BlastingRecipe>
 {
     public DigitalBlastFurnaceBlockEntity(BlockPos pos, BlockState state)
     {

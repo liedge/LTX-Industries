@@ -44,13 +44,13 @@ public class DigitalGardenBlockEntity extends LTXIRecipeMachineBlockEntity<Garde
         return LTXIMachinesConfig.DIGITAL_GARDEN_ENERGY_USAGE.getAsInt();
     }
 
-    private ItemResource writePreviewResource()
+    private ItemResource writePreviewResource(ServerLevel level)
     {
         ItemResource resource = getItemsOrThrow(BlockContentsType.OUTPUT).getResource(0);
 
-        if (isCrafting() && level instanceof ServerLevel serverLevel)
+        if (isCrafting())
         {
-            return getLookup().getLastUsedRecipe(serverLevel).map(holder -> holder.value().getFirstItemResult().getResource()).orElse(resource);
+            return getLookup().getLastUsedRecipe(level).map(holder -> holder.value().getFirstItemResult().getResource()).orElse(resource);
         }
 
         return resource;

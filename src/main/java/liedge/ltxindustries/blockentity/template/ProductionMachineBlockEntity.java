@@ -61,7 +61,7 @@ public abstract class ProductionMachineBlockEntity extends LTXIMachineBlockEntit
     @Override
     public int getBaseEnergyTransferRate(int capacity)
     {
-        return EnergyConsumerBlockEntity.autoEnergyTransferRate(this, capacity);
+        return EnergyConsumerBlockEntity.autoEnergyTransferRate(this, 2, capacity);
     }
 
     //#region Fluid holder impl

@@ -7,7 +7,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class DigitalSmokerBlockEntity extends CookingBlockEntity<SmokingRecipe>
+public class DigitalSmokerBlockEntity extends MultiCookBlockEntity<SmokingRecipe>
 {
     public DigitalSmokerBlockEntity(BlockPos pos, BlockState state)
     {

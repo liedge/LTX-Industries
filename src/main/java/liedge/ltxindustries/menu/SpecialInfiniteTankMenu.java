@@ -17,17 +17,17 @@ public final class SpecialInfiniteTankMenu extends MachineBaseMenu<SpecialInfini
     {
         super(type, containerId, inventory, menuContext);
         addDefaultPlayerSlots(DEFAULT_SCREEN_WIDTH, DEFAULT_SCREEN_HEIGHT);
-        addFluidSlot(si -> new FluidSlot(80, 36, si, menuContext.getInfiniteFluids()));
+        addFluidSlot(menuIndex -> new FluidSlot(80, 36, menuIndex, menuContext.getInfiniteFluids()));
     }
 
     private static class FluidSlot extends LimaFluidSlot
     {
         private final FluidResource resource;
 
-        FluidSlot(int x, int y, int slotIndex, ResourceHandler<FluidResource> handler)
+        FluidSlot(int x, int y, int menuIndex, ResourceHandler<FluidResource> handler)
         {
-            super(x, y, slotIndex);
-            this.resource = handler.getResource(0);
+            super(x, y, 0, menuIndex);
+            this.resource = handler.getResource(getSlotIndex());
         }
 
         @Override

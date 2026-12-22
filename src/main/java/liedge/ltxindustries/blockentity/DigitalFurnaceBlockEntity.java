@@ -7,7 +7,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class DigitalFurnaceBlockEntity extends CookingBlockEntity<SmeltingRecipe>
+public class DigitalFurnaceBlockEntity extends MultiCookBlockEntity<SmeltingRecipe>
 {
     public DigitalFurnaceBlockEntity(BlockPos pos, BlockState state)
     {

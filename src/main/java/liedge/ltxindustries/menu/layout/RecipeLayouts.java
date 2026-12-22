@@ -4,7 +4,6 @@ import liedge.limacore.menu.LimaMenu;
 
 public final class RecipeLayouts
 {
-    public static final RecipeLayout COOKING_LAYOUT = RecipeLayout.builder().itemIn(54, 35).itemOut(112, 35).build(79, 40);
     public static final RecipeLayout GRINDING = RecipeLayout.builder()
             .modeSlot(25, 35)
             .itemIn(43, 35)

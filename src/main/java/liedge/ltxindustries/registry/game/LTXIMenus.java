@@ -46,9 +46,9 @@ public final class LTXIMenus
     public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<PortableTankBlockEntity, PortableTankMenu>> PORTABLE_TANK = registerBE(LTXIIdentifiers.ID_PORTABLE_TANK, PortableTankBlockEntity.class, PortableTankMenu::new);
     public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<SpecialInfiniteTankBlockEntity, SpecialInfiniteTankMenu>> SPECIAL_INFINITE_TANK = registerBE("special_infinite_tank", SpecialInfiniteTankBlockEntity.class, SpecialInfiniteTankMenu::new);
 
-    public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<DigitalFurnaceBlockEntity, RecipeLayoutMenu<DigitalFurnaceBlockEntity>>> DIGITAL_FURNACE = registerLayoutRecipeMenu(LTXIIdentifiers.ID_DIGITAL_FURNACE, DigitalFurnaceBlockEntity.class, RecipeLayouts.COOKING_LAYOUT);
-    public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<DigitalSmokerBlockEntity, RecipeLayoutMenu<DigitalSmokerBlockEntity>>> DIGITAL_SMOKER = registerLayoutRecipeMenu(LTXIIdentifiers.ID_DIGITAL_SMOKER, DigitalSmokerBlockEntity.class, RecipeLayouts.COOKING_LAYOUT);
-    public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<DigitalBlastFurnaceBlockEntity, RecipeLayoutMenu<DigitalBlastFurnaceBlockEntity>>> DIGITAL_BLAST_FURNACE = registerLayoutRecipeMenu(LTXIIdentifiers.ID_DIGITAL_BLAST_FURNACE, DigitalBlastFurnaceBlockEntity.class, RecipeLayouts.COOKING_LAYOUT);
+    public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<DigitalFurnaceBlockEntity, MultiCookMenu<DigitalFurnaceBlockEntity>>> DIGITAL_FURNACE = registerMultiCook(LTXIIdentifiers.ID_DIGITAL_FURNACE, DigitalFurnaceBlockEntity.class);
+    public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<DigitalSmokerBlockEntity, MultiCookMenu<DigitalSmokerBlockEntity>>> DIGITAL_SMOKER = registerMultiCook(LTXIIdentifiers.ID_DIGITAL_SMOKER, DigitalSmokerBlockEntity.class);
+    public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<DigitalBlastFurnaceBlockEntity, MultiCookMenu<DigitalBlastFurnaceBlockEntity>>> DIGITAL_BLAST_FURNACE = registerMultiCook(LTXIIdentifiers.ID_DIGITAL_BLAST_FURNACE, DigitalBlastFurnaceBlockEntity.class);
     public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<GrinderBlockEntity, RecipeLayoutMenu<GrinderBlockEntity>>> GRINDER = registerLayoutRecipeMenu(LTXIIdentifiers.ID_GRINDER, GrinderBlockEntity.class, RecipeLayouts.GRINDING);
     public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<MaterialPressBlockEntity, RecipeLayoutMenu<MaterialPressBlockEntity>>> MATERIAL_PRESS = registerLayoutRecipeMenu(LTXIIdentifiers.ID_MATERIAL_PRESS, MaterialPressBlockEntity.class, RecipeLayouts.PRESSING);
     public static final DeferredHolder<MenuType<?>, BlockEntityMenuType<ArcFurnaceBlockEntity, RecipeLayoutMenu<ArcFurnaceBlockEntity>>> ARC_FURNACE = registerLayoutRecipeMenu(LTXIIdentifiers.ID_ARC_FURNACE, ArcFurnaceBlockEntity.class, RecipeLayouts.ARC_SMELTING);
@@ -79,6 +79,12 @@ public final class LTXIMenus
     private static <BE extends LimaBlockEntityAccess, M extends BlockEntityMenu<BE>> DeferredHolder<MenuType<?>, BlockEntityMenuType<BE, M>> registerBE(String name, Class<BE> beClass, BlockEntityMenuType.TypedFactory<BE, M> factory)
     {
         return TYPES.register(name, id -> BlockEntityMenuType.create(id, beClass, factory));
+    }
+
+    private static <BE extends MultiCookBlockEntity<?>> DeferredHolder<MenuType<?>, BlockEntityMenuType<BE, MultiCookMenu<BE>>> registerMultiCook(String name, Class<BE> beClass)
+    {
+        //noinspection RedundantTypeArguments
+        return LTXIMenus.<BE, MultiCookMenu<BE>>registerBE(name, beClass, MultiCookMenu::new);
     }
 
     private static <BE extends BaseRecipeMachineBlockEntity<?, ?>> DeferredHolder<MenuType<?>, BlockEntityMenuType<BE, RecipeLayoutMenu<BE>>> registerLayoutRecipeMenu(String name, Class<BE> beClass, RecipeLayout layout)
