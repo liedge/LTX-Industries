@@ -22,7 +22,6 @@
   ],
   "item_inputs": [
     {
-      "consume_chance": 0.0,
       "ingredient": "#c:dusts/titanium"
     }
   ],
@@ -30,6 +29,10 @@
     {
       "count": 2,
       "id": "ltxi:fluoropolymer"
+    },
+    {
+      "count": 1,
+      "id": "ltxi:titanium_dust"
     }
   ]
 }
