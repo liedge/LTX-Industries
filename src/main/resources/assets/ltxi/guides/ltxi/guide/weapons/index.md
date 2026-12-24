@@ -13,7 +13,7 @@ The perfected combination of efficient, sleek beauty and lethality. All of our w
 ## Controls
 
 - **Left Click**: Fire weapon.
-- **Right Click**: Focus reticle, if applicable.
+- **Use Item (right click by default)**: Focus reticle, if applicable. The optional Aim Weapon binding in Controls overrides this when assigned.
 - **<KeyBind id="key.ltxi.reload_weapon" />** key: Reload weapon.
 - **SHIFT+Scroll Wheel up/down**: Switch equipment mode, if applicable.
 
