@@ -15,8 +15,9 @@ public final class LTXIKeyMappings
     public static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(LTXIndustries.RESOURCES.id("controls"));
 
     public static final String RELOAD_KEY_SUBTITLE = LTXIndustries.RESOURCES.translationKey("key.{}.reload_weapon");
+    public static final String AIM_KEY_SUBTITLE = LTXIndustries.RESOURCES.translationKey("key.{}.aim_weapon");
 
-    private static final IKeyConflictContext RELOAD_CONFLICT_CONTEXT = new IKeyConflictContext()
+    private static final IKeyConflictContext WEAPON_CONFLICT_CONTEXT = new IKeyConflictContext()
     {
         @Override
         public boolean isActive()
@@ -31,5 +32,6 @@ public final class LTXIKeyMappings
         }
     };
 
-    public static final KeyMapping RELOAD_KEY = new KeyMapping(RELOAD_KEY_SUBTITLE, RELOAD_CONFLICT_CONTEXT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, KEY_CATEGORY);
+    public static final KeyMapping RELOAD_KEY = new KeyMapping(RELOAD_KEY_SUBTITLE, WEAPON_CONFLICT_CONTEXT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, KEY_CATEGORY);
+    public static final KeyMapping AIM_KEY = new KeyMapping(AIM_KEY_SUBTITLE, WEAPON_CONFLICT_CONTEXT, InputConstants.UNKNOWN, KEY_CATEGORY);
 }

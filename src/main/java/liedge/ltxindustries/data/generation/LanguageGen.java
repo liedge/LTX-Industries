@@ -635,6 +635,7 @@ class LanguageGen extends LimaLanguageProvider
         // Key mapping
         add(LTXIKeyMappings.KEY_CATEGORY.id().toLanguageKey("key.category"), "LTX Industries");
         add(LTXIKeyMappings.RELOAD_KEY_SUBTITLE, "Reload Weapon");
+        add(LTXIKeyMappings.AIM_KEY_SUBTITLE, "Aim Weapon (Unbound: Use Item)");
 
         // Jade
         add(LTXIJadePlugin.optionLangKey(LTXIJadePlugin.UID_RECIPE_MODE), "Recipe Mode");

@@ -284,6 +284,7 @@ public class LTXIndustriesClient
         public void registerKeyMappings(final RegisterKeyMappingsEvent event)
         {
             event.register(LTXIKeyMappings.RELOAD_KEY);
+            event.register(LTXIKeyMappings.AIM_KEY);
         }
 
         @SubscribeEvent
