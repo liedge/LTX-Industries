@@ -1,0 +1,89 @@
+{
+  "display": {
+    "category": "machine_special",
+    "description": {
+      "translate": "upgrade.ltxi.digital_smoker_passive.desc"
+    },
+    "icon": {
+      "type": "composite",
+      "layers": [
+        {
+          "type": "item",
+          "id": "minecraft:campfire"
+        },
+        {
+          "type": "sprite",
+          "height": 7,
+          "id": "ltxi:ring",
+          "tint": "#ff7700",
+          "width": 7,
+          "x": 8,
+          "y": 8
+        }
+      ]
+    },
+    "title": {
+      "color": "yellow",
+      "translate": "upgrade.ltxi.digital_smoker_passive"
+    },
+    "tooltips": [
+      {
+        "type": "custom_args",
+        "args": [
+          {
+            "type": "value",
+            "format": "signed_percentage",
+            "sentiment": "negative",
+            "value": -1.0
+          }
+        ],
+        "key": "upgrade_effect.ltxi.energy_usage",
+        "style": {
+          "color": "#8BD1F0"
+        }
+      },
+      {
+        "type": "static",
+        "tooltip": {
+          "color": "#8BD1F0",
+          "translate": "upgrade.ltxi.digital_smoker_passive.tooltip0"
+        }
+      },
+      {
+        "type": "custom_args",
+        "args": [
+          {
+            "type": "value",
+            "format": "multiplicative",
+            "sentiment": "positive",
+            "value": -4.0
+          }
+        ],
+        "key": "upgrade_effect.ltxi.machine_speed"
+      }
+    ]
+  },
+  "effects": {
+    "ltxi:energy_capacity": [
+      {
+        "op": "replace",
+        "value": 0.0
+      }
+    ],
+    "ltxi:energy_usage": [
+      {
+        "op": "replace",
+        "value": 0.0
+      }
+    ],
+    "ltxi:ticks_per_operation": [
+      {
+        "op": "multiply",
+        "value": 4.0
+      }
+    ]
+  },
+  "users": {
+    "block_entities": "ltxi:digital_smoker"
+  }
+}

@@ -100,9 +100,9 @@ class LanguageGen extends LimaLanguageProvider
         addBlock(LTXIBlocks.PORTABLE_TANK, "Portable Tank");
         addBlock(LTXIBlocks.INFINITE_WATER_TANK, "Bathyal Water Tank");
         addBlock(LTXIBlocks.INFINITE_LAVA_TANK, "Infernal Lava Tank");
-        addBlock(LTXIBlocks.DIGITAL_FURNACE, "Digital Furnace");
-        addBlock(LTXIBlocks.DIGITAL_SMOKER, "Digital Smoker");
-        addBlock(LTXIBlocks.DIGITAL_BLAST_FURNACE, "Digital Blast Furnace");
+        addBlock(LTXIBlocks.DIGITAL_FURNACE, "Pyro/6U Furnace");
+        addBlock(LTXIBlocks.DIGITAL_SMOKER, "Pyro/6U Smoker");
+        addBlock(LTXIBlocks.DIGITAL_BLAST_FURNACE, "Pyro/6U Blast Furnace");
         addBlock(LTXIBlocks.GRINDER, "Grinder");
         addBlock(LTXIBlocks.MATERIAL_PRESS, "Material Press");
         addBlock(LTXIBlocks.ARC_FURNACE, "Arc Furnace");
@@ -378,6 +378,8 @@ class LanguageGen extends LimaLanguageProvider
         upgrade(LTXIUpgrades.FABRICATOR_UPGRADE, "Enhanced Tool Head", "Elevate your Fabricator's manufacturing capabilities with superior internal components.");
         upgrade(LTXIUpgrades.TURBINE_TIERS, "Enhanced Turbine Engine", "Improve turbine housing and combustion chamber for higher stable fuel injection rates.");
         upgrade(LTXIUpgrades.ENHANCED_INERT_GAS_FILTER, "Inert Gas Filtration System", "Enhances the Atmospheric Scrubber's inert gas filtration. Produces more inert gas per cycle and in more environments.");
+        upgrade(LTXIUpgrades.DIGITAL_SMOKER_PASSIVE, "Self-Powered Dehydrator", "Replaces the standard Pyro/6U engine with a self-sustaining smoke dehydration system. Can run without power at the cost of processing speed.");
+        upgradeTooltip(LTXIUpgrades.DIGITAL_SMOKER_PASSIVE, 0, "Removes energy storage");
         upgrade(LTXIUpgrades.GEO_SYNTHESIZER_PARALLEL, "Lithic Co-Processor", "Specialized parallel processor for producing geological material. Much more effective than standard hypervisors.");
         upgrade(LTXIUpgrades.COMMON_MINERALS_MINING_FOCUS, "Mining Focus: Common Minerals", "Excavator sensors target common earth minerals.");
         upgrade(LTXIUpgrades.COMMON_METALS_MINING_FOCUS, "Mining Focus: Common Metals", "Excavator sensors target abundant earth metals.");

@@ -361,9 +361,9 @@ class ModelsGen extends ModelProvider
         createIdentityMachine(models, LTXIBlocks.INFINITE_WATER_TANK, id -> ItemModelUtils.tintedModel(id, ItemModelUtils.constantTint(waterTint)));
         createIdentityMachine(models, LTXIBlocks.INFINITE_LAVA_TANK);
 
-        createBasicBinaryMachine(models, LTXIBlocks.DIGITAL_FURNACE, Templates.BASIC_MACHINE_IDLE, Templates.BASIC_MACHINE_ACTIVE);
-        createBasicBinaryMachine(models, LTXIBlocks.DIGITAL_SMOKER, Templates.BASIC_MACHINE_IDLE, Templates.BASIC_MACHINE_ACTIVE);
-        createBasicBinaryMachine(models, LTXIBlocks.DIGITAL_BLAST_FURNACE, Templates.BASIC_MACHINE_IDLE, Templates.BASIC_MACHINE_ACTIVE);
+        createCompositeBinaryMachine(models, LTXIBlocks.DIGITAL_FURNACE, List.of(Parts.ACTIVE), List.of(Parts.IDLE), List.of(Parts.ACTIVE));
+        createCompositeBinaryMachine(models, LTXIBlocks.DIGITAL_SMOKER, List.of(Parts.ACTIVE), List.of(Parts.IDLE), List.of(Parts.ACTIVE));
+        createCompositeBinaryMachine(models, LTXIBlocks.DIGITAL_BLAST_FURNACE, List.of(Parts.ACTIVE), List.of(Parts.IDLE), List.of(Parts.ACTIVE));
         createCompositeBinaryMachine(models, LTXIBlocks.GRINDER,
                 List.of(Parts.EMISSIVE_ACTIVE, "front_crusher", "rear_crusher"), List.of("front_crusher", "rear_crusher"), List.of(Parts.EMISSIVE_ACTIVE));
         createCompositeBinaryMachine(models, LTXIBlocks.MATERIAL_PRESS, List.of(Parts.EMISSIVE_ACTIVE, "hammer"), List.of("hammer"), List.of(Parts.EMISSIVE_ACTIVE));
@@ -600,18 +600,6 @@ class ModelsGen extends ModelProvider
         models.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(itemModel));
     }
 
-    private void createBasicBinaryMachine(BlockModelGenerators models, Holder<Block> holder, ModelTemplate idleTemplate, @Nullable ModelTemplate activeTemplate)
-    {
-        Block block = holder.value();
-
-        Identifier idleModel = idleTemplate.createWithSuffix(block, idleTemplate.suffix.orElse("_idle"), Textures.idleFront(block), models.modelOutput);
-        if (activeTemplate == null) activeTemplate = idleTemplate;
-        Identifier activeModel = activeTemplate.createWithSuffix(block, activeTemplate.suffix.orElse("_active"), Textures.activeFront(block), models.modelOutput);
-
-        models.blockStateOutput.accept(binaryMachineState(block, idleModel, activeModel));
-        createEmissiveParentItem(models, block, idleModel);
-    }
-
     private void createCompositeBinaryMachine(BlockModelGenerators models, Holder<Block> holder, List<String> idleExclusions, List<String> activeExclusions, List<String> itemExclusions)
     {
         createCompositeBinaryMachine(models, holder, idleExclusions, activeExclusions, itemExclusions, null, ItemModelUtils::plainModel);
@@ -657,12 +645,6 @@ class ModelsGen extends ModelProvider
                         .select(MachineState.IDLE, BlockModelGenerators.plainVariant(idleModel))
                         .select(MachineState.ACTIVE, BlockModelGenerators.plainVariant(activeModel)))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING);
-    }
-
-    private void createEmissiveParentItem(BlockModelGenerators models, Block block, Identifier blockModel)
-    {
-        Identifier model = unlitParent(blockModel).create(block.asItem(), new TextureMapping(), models.modelOutput);
-        models.itemModelOutput.accept(block.asItem(), ItemModelUtils.plainModel(model));
     }
 
     private void createIdentityMachine(BlockModelGenerators models, Holder<Block> holder, Function<Identifier, ItemModel.Unbaked> itemModelMapper)
@@ -913,6 +895,8 @@ class ModelsGen extends ModelProvider
     private static class Parts
     {
         private static final String FRAME = "frame";
+        private static final String IDLE = "idle";
+        private static final String ACTIVE = "active";
         private static final String EMISSIVE_IDLE = "emissive_idle";
         private static final String EMISSIVE_ACTIVE = "emissive_active";
         private static final String IMPELLER = "impeller";

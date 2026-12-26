@@ -1,4 +1,7 @@
 {
-  "parent": "ltxi:block/digital_furnace_idle",
-  "loader": "limacore:extended_cuboid"
+  "parent": "ltxi:block/digital_furnace",
+  "loader": "limacore:extended_cuboid",
+  "visibility": {
+    "active": false
+  }
 }

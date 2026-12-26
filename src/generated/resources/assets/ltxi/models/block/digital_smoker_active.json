@@ -1,7 +1,6 @@
 {
-  "parent": "ltxi:block/basic_machine_active",
-  "textures": {
-    "front": "ltxi:block/digital_smoker_active",
-    "front_emissive": "ltxi:block/digital_smoker_active_emissive"
+  "parent": "ltxi:block/digital_smoker",
+  "visibility": {
+    "idle": false
   }
 }

@@ -1,6 +1,6 @@
 {
-  "parent": "ltxi:block/basic_machine_idle",
-  "textures": {
-    "front": "ltxi:block/digital_furnace_idle"
+  "parent": "ltxi:block/digital_furnace",
+  "visibility": {
+    "active": false
   }
 }

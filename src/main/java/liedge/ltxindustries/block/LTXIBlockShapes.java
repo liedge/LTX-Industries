@@ -45,20 +45,12 @@ public final class LTXIBlockShapes
             .build();
 
     public static final VoxelShape COOKING_MACHINE = VoxelShapeBuilder.create()
-            // Bottom frame base
-            .absBox(0, 0, 0, 16, 4, 16)
-            // Vertical frame pieces
-            .absBox(0, 0, 0, 1, 16, 1)
-            .absBox(15, 0, 0, 16, 16, 1)
-            .absBox(0, 0, 15, 1, 16, 16)
-            .absBox(15, 0, 15, 16, 16, 16)
-            // Top frame pieces
-            .absBox(0, 15, 0, 16, 16, 1)
-            .absBox(0, 15, 15, 16, 16, 16)
-            .absBox(0, 15, 0, 1, 16, 16)
-            .absBox(15, 15, 0, 16, 16, 16)
-            // Center box
-            .box(0.5d, 3.5d, 0.5d, 15, 12, 15)
+            .box(0, 0, 1, 16, 4, 14)
+            .box(0, 4, 1, 3, 8, 3)
+            .box(13, 4, 1, 3, 8, 3)
+            .box(0, 12, 1, 16, 3, 14)
+            .box(1, 4, 2, 14, 8, 12)
+            .box(5, 12, 1, 6, 4, 2)
             .build();
 
     public static final VoxelShape GRINDER = VoxelShapeBuilder.create()

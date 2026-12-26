@@ -2,16 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "0": "#c:ingots/copper",
     "b": "minecraft:bricks",
     "c": "ltxi:t1_circuit",
     "h": "ltxi:machine_housing",
-    "k": "minecraft:furnace"
+    "k": "minecraft:furnace",
+    "m": "#c:storage_blocks/copper"
   },
   "pattern": [
     " k ",
     "bhb",
-    "0c0"
+    "cmc"
   ],
   "result": {
     "id": "ltxi:digital_furnace"

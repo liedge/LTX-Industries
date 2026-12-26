@@ -1,7 +1,6 @@
 {
-  "parent": "ltxi:block/basic_machine_active",
-  "textures": {
-    "front": "ltxi:block/digital_blast_furnace_active",
-    "front_emissive": "ltxi:block/digital_blast_furnace_active_emissive"
+  "parent": "ltxi:block/digital_blast_furnace",
+  "visibility": {
+    "idle": false
   }
 }

@@ -1,4 +1,7 @@
 {
-  "parent": "ltxi:block/digital_smoker_idle",
-  "loader": "limacore:extended_cuboid"
+  "parent": "ltxi:block/digital_smoker",
+  "loader": "limacore:extended_cuboid",
+  "visibility": {
+    "active": false
+  }
 }

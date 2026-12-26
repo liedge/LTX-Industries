@@ -168,7 +168,10 @@ public final class LTXIUpgrades
     public static final ResourceKey<Upgrade> ENHANCED_INERT_GAS_FILTER = key("recipe_mode/enhanced_inert_gas_filter");
 
     // Machine specials
+    public static final ResourceKey<Upgrade> DIGITAL_SMOKER_PASSIVE = key("digital_smoker_passive");
     public static final ResourceKey<Upgrade> GEO_SYNTHESIZER_PARALLEL = key("geo_synthesizer_parallel");
+
+    // Mining focus groups
     public static final ResourceKey<Upgrade> COMMON_MINERALS_MINING_FOCUS = key("mining_focus/common_minerals");
     public static final ResourceKey<Upgrade> COMMON_METALS_MINING_FOCUS = key("mining_focus/common_metals");
     public static final ResourceKey<Upgrade> PRECIOUS_METALS_MINING_FOCUS = key("mining_focus/precious_metals");
@@ -643,7 +646,7 @@ public final class LTXIUpgrades
                 .withEffect(ENERGY_USAGE, ValueOperation.of(sptEnergyUsage, MathOperation.MULTIPLY))
                 .tooltip(energyCapacityTooltip(sptEnergyStorage, ValueFormat.SIGNED_PERCENTAGE, ValueSentiment.POSITIVE))
                 .tooltip(energyUsageTooltip(sptEnergyUsage, ValueFormat.MULTIPLICATIVE, ValueSentiment.NEGATIVE))
-                .tooltip(TranslatableTooltip.create(LTXILangKeys.MACHINE_SPEED_UPGRADE, ValueComponent.of(ExponentialDouble.negativeLinearExponent(0.5d), ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE)))
+                .tooltip(machineSpeedTooltip(ExponentialDouble.negativeLinearExponent(0.5d), ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE))
                 .setMaxRank(5)
                 .effectIcon(SpriteIcon.create("power_tiers"))
                 .category("machine")
@@ -691,6 +694,19 @@ public final class LTXIUpgrades
                 .withSpecialEffect(UNLOCK_RECIPE_MODE, new UnlockRecipeMode(recipeModes.getOrThrow(LTXIRecipeModes.ENHANCED_INERT_GAS_FILTER)))
                 .effectIcon(SpriteIcon.create("inert_gas_filter").add(plusOverlay(ARGON_PURPLE)))
                 .category("recipe_modes")
+                .register(context);
+
+        Upgrade.builder(DIGITAL_SMOKER_PASSIVE)
+                .createDefaultTitle(ChatFormatting.YELLOW)
+                .forMachines(LTXIBlockEntities.DIGITAL_SMOKER)
+                .withEffect(ENERGY_CAPACITY, ValueOperation.of(ConstantDouble.of(0), MathOperation.REPLACE))
+                .withEffect(ENERGY_USAGE, ValueOperation.of(ConstantDouble.of(0), MathOperation.REPLACE))
+                .withEffect(TICKS_PER_OPERATION, ValueOperation.of(ConstantDouble.of(4), MathOperation.MULTIPLY))
+                .tooltip(energyUsageTooltip(ConstantDouble.of(-1), ValueFormat.SIGNED_PERCENTAGE, ValueSentiment.NEGATIVE))
+                .simpleTooltip(REM_BLUE)
+                .tooltip(machineSpeedTooltip(ConstantDouble.of(-4), ValueFormat.MULTIPLICATIVE, ValueSentiment.POSITIVE))
+                .effectIcon(ItemIcon.of(Items.CAMPFIRE).add(ring(0xff7700)))
+                .category("machine_special")
                 .register(context);
 
         ContextlessValue geoSynthParallel = ExponentialDouble.of(2, LinearDouble.oneIncrement(4));

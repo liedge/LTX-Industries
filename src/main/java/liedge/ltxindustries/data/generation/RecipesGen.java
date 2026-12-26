@@ -173,9 +173,9 @@ class RecipesGen extends LimaRecipeProvider
         // Machine recipes
         shaped(ENERGY_CELL_ARRAY).input('h', MACHINE_HOUSING).input('t', INGOTS_COPPER).input('c', T1_CIRCUIT).input('e', SMALL_VOLTAIC_CELL).patterns("ttt", "ehe", "ece").save(output);
         shaped(PORTABLE_TANK).input('t', TITANIUM_INGOTS).input('b', BUCKET).input('g', GLASS_BLOCKS_CHEAP).input('G', TITANIUM_GEARS).patterns(" t ", "gbg", " G ").save(output);
-        shaped(DIGITAL_FURNACE).input('h', MACHINE_HOUSING).input('c', T1_CIRCUIT).input('b', Items.BRICKS).input('0', INGOTS_COPPER).input('k', FURNACE).patterns(" k ", "bhb", "0c0").save(output);
-        shaped(DIGITAL_SMOKER).input('h', MACHINE_HOUSING).input('c', T1_CIRCUIT).input('b', Items.BRICKS).input('0', INGOTS_COPPER).input('k', SMOKER).patterns(" k ", "bhb", "0c0").save(output);
-        shaped(DIGITAL_BLAST_FURNACE).input('h', MACHINE_HOUSING).input('c', T1_CIRCUIT).input('b', Items.BRICKS).input('0', INGOTS_COPPER).input('k', BLAST_FURNACE).patterns(" k ", "bhb", "0c0").save(output);
+        shaped(DIGITAL_FURNACE).input('h', MACHINE_HOUSING).input('c', T1_CIRCUIT).input('b', Items.BRICKS).input('m', STORAGE_BLOCKS_COPPER).input('k', FURNACE).patterns(" k ", "bhb", "cmc").save(output);
+        shaped(DIGITAL_SMOKER).input('h', MACHINE_HOUSING).input('c', T1_CIRCUIT).input('b', Items.BRICKS).input('m', STORAGE_BLOCKS_COPPER).input('k', SMOKER).patterns(" k ", "bhb", "cmc").save(output);
+        shaped(DIGITAL_BLAST_FURNACE).input('h', MACHINE_HOUSING).input('c', T1_CIRCUIT).input('b', Items.BRICKS).input('m', STORAGE_BLOCKS_COPPER).input('k', BLAST_FURNACE).patterns(" k ", "bhb", "cmc").save(output);
         shaped(GRINDER).input('h', MACHINE_HOUSING).input('t', TITANIUM_INGOTS).input('g', TITANIUM_GEARS).input('c', T1_CIRCUIT).input('i', INGOTS_IRON)
                 .patterns("t t", "gig", "chc").save(output);
         shaped(MATERIAL_PRESS).input('h', MACHINE_HOUSING).input('t', TITANIUM_INGOTS).input('c', T1_CIRCUIT).input('s', SLATESTEEL_INGOTS).input('g', SLATESTEEL_GEARS)
@@ -866,6 +866,13 @@ class RecipesGen extends LimaRecipeProvider
                 .input(LARGE_VOLTAIC_CELL, 3)
                 .input(TITANIUM_GEARS, 4)
                 .input(SLATESTEEL_GEARS, 8));
+
+        final String machineUnique = "upgrade/machine_special";
+        upgradeFabricating(machineUnique, DIGITAL_SMOKER_PASSIVE, 1, 5_000_000, builder -> builder
+                .input(T2_CIRCUIT, 2)
+                .input(MEDIUM_VOLTAIC_CELL)
+                .input(PHOSPHORUS_DUSTS, 8)
+                .input(SLATESTEEL_GEARS));
 
         final String turbineUpgrades = "upgrade/turbine";
         upgradeFabricating(turbineUpgrades, TURBINE_TIERS, 1, 2_000_000, builder -> builder

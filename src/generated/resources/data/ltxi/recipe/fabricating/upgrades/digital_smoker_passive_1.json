@@ -1,0 +1,33 @@
+{
+  "type": "ltxi:fabricating",
+  "energy_required": 5000000,
+  "group": "upgrade/machine_special",
+  "item_inputs": [
+    {
+      "ingredient": "ltxi:empty_upgrade_module"
+    },
+    {
+      "count": 2,
+      "ingredient": "ltxi:t2_circuit"
+    },
+    {
+      "ingredient": "ltxi:medium_voltaic_cell"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:dusts/phosphorus"
+    },
+    {
+      "ingredient": "#c:gears/slatesteel"
+    }
+  ],
+  "result": {
+    "components": {
+      "ltxi:upgrade": {
+        "upgrade": "ltxi:digital_smoker_passive"
+      }
+    },
+    "count": 1,
+    "id": "ltxi:upgrade_module"
+  }
+}
