@@ -51,7 +51,7 @@ public final class LTXIBlockEntities
                 DIGITAL_SMOKER,
                 DIGITAL_BLAST_FURNACE,
                 VOLTAIC_INJECTOR,
-                FABRICATOR,
+                FABRICATOR, // need item cap for jade
                 AUTO_FABRICATOR,
                 PORTABLE_GENERATOR,
                 REPAIR_STATION,
@@ -153,13 +153,9 @@ public final class LTXIBlockEntities
     private static final IORules OUTPUT_ONLY_AUTO_PUSH = IORules.builder().permits(IOAccessSets.OUTPUT_ONLY_OR_DISABLED).withDefaultIOAccess(IOAccess.OUTPUT_ONLY).autoOutputByDefault().build();
     private static final IORules STORAGE_RULES = IORules.builder().permits(IOAccessSets.INPUT_XOR_OUTPUT_OR_DISABLED).withDefaultIOAccess(IOAccess.INPUT_ONLY).allowsAutoInput().allowsAutoOutput().build();
 
-    private static final Set<RelativeHorizontalSide> FABRICATOR_VALID_SIDES = EnumSet.of(RelativeHorizontalSide.BOTTOM, RelativeHorizontalSide.FRONT, RelativeHorizontalSide.REAR, RelativeHorizontalSide.LEFT);
-    private static final IORules FABRICATOR_ITEM_RULES = IORules.builder()
-            .forSides(FABRICATOR_VALID_SIDES)
-            .permits(IOAccessSets.OUTPUT_ONLY_OR_DISABLED)
-            .withDefaultIOAccess(IOAccess.OUTPUT_ONLY)
-            .allowsAutoOutput().build();
-    private static final IORules FABRICATOR_ENERGY_RULES = IORules.builder().forSides(FABRICATOR_VALID_SIDES).permits(IOAccessSets.INPUT_ONLY_OR_DISABLED).withDefaultIOAccess(IOAccess.INPUT_ONLY).build();
+    private static final IORules FABRICATOR_ENERGY_RULES = IORules.builder()
+            .forSides(RelativeHorizontalSide.BOTTOM, RelativeHorizontalSide.FRONT, RelativeHorizontalSide.REAR, RelativeHorizontalSide.LEFT)
+            .permits(IOAccessSets.INPUT_ONLY_OR_DISABLED).withDefaultIOAccess(IOAccess.INPUT_ONLY).build();
 
     private static final Set<RelativeHorizontalSide> DOUBLE_BLOCK_VALID_SIDES = EnumSet.of(RelativeHorizontalSide.BOTTOM, RelativeHorizontalSide.FRONT, RelativeHorizontalSide.REAR, RelativeHorizontalSide.LEFT, RelativeHorizontalSide.RIGHT);
     private static final IORules DOUBLE_BLOCK_STANDARD_PUSH_ONLY = IORules.builder()
@@ -223,7 +219,8 @@ public final class LTXIBlockEntities
             builder -> builder.withBlock(LTXIBlocks.CHEM_LAB).hasMenu(LTXIMenus.CHEM_LAB));
     public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<AssemblerBlockEntity>> ASSEMBLER = registerItemEnergyFluidMachine(LTXIIdentifiers.ID_ASSEMBLER, AssemblerBlockEntity::new, STANDARD_PUSH_PULL, INPUT_ONLY_NO_PULL, INPUT_ONLY_PULL, builder -> builder.withBlock(LTXIBlocks.ASSEMBLER).hasMenu(LTXIMenus.ASSEMBLER));
     public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<GeoSynthesizerBlockEntity>> GEO_SYNTHESIZER = registerItemEnergyFluidMachine(LTXIIdentifiers.ID_GEO_SYNTHESIZER, GeoSynthesizerBlockEntity::new, STANDARD_PUSH_PULL, INPUT_ONLY_NO_PULL, INPUT_ONLY_PULL, builder -> builder.withBlock(LTXIBlocks.GEO_SYNTHESIZER).hasMenu(LTXIMenus.GEO_SYNTHESIZER));
-    public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<FabricatorBlockEntity>> FABRICATOR = registerItemEnergyMachine(LTXIIdentifiers.ID_FABRICATOR, FabricatorBlockEntity::new, FABRICATOR_ITEM_RULES, FABRICATOR_ENERGY_RULES, builder -> builder.withBlock(LTXIBlocks.FABRICATOR).hasMenu(LTXIMenus.FABRICATOR));
+    public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<FabricatorBlockEntity>> FABRICATOR = registerSided(LTXIIdentifiers.ID_FABRICATOR, FabricatorBlockEntity::new, rules -> rules.energy(FABRICATOR_ENERGY_RULES), builder -> builder
+            .withBlock(LTXIBlocks.FABRICATOR).hasMenu(LTXIMenus.FABRICATOR));
     public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<AutoFabricatorBlockEntity>> AUTO_FABRICATOR = registerItemEnergyMachine(LTXIIdentifiers.ID_AUTO_FABRICATOR, AutoFabricatorBlockEntity::new, STANDARD_PUSH_ONLY, INPUT_ONLY_NO_PULL, builder -> builder.withBlock(LTXIBlocks.AUTO_FABRICATOR).hasMenu(LTXIMenus.AUTO_FABRICATOR));
     public static final DeferredHolder<BlockEntityType<?>, LimaBlockEntityType<AirScrubberBlockEntity>> ATMOSPHERIC_SCRUBBER = registerItemEnergyFluidMachine(LTXIIdentifiers.ID_ATMOSPHERIC_SCRUBBER, AirScrubberBlockEntity::new, OUTPUT_ONLY_PUSH, INPUT_ONLY_NO_PULL, OUTPUT_ONLY_PUSH,
             builder -> builder.withBlock(LTXIBlocks.ATMOSPHERIC_SCRUBBER).hasMenu(LTXIMenus.ATMOSPHERIC_SCRUBBER));

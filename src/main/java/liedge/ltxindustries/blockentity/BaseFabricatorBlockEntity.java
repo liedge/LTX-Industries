@@ -172,13 +172,13 @@ public abstract class BaseFabricatorBlockEntity extends ProductionMachineBlockEn
     }
 
     // For data watcher use only, called on server
-    private ItemResource writePreviewResource()
+    private ItemResource writePreviewResource(ServerLevel level)
     {
         ItemResource resource = getItemsOrThrow(BlockContentsType.OUTPUT).getResource(0);
 
-        if (isCrafting() && level instanceof ServerLevel serverLevel)
+        if (isCrafting())
         {
-            return lookup.getLastUsedRecipe(serverLevel).map(holder -> holder.value().getFirstItemResult().getResource()).orElse(resource);
+            return lookup.getLastUsedRecipe(level).map(holder -> holder.value().getFirstItemResult().getResource()).orElse(resource);
         }
 
         return resource;
