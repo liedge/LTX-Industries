@@ -37,6 +37,7 @@ import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerSpawnPhantomsEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.apache.commons.lang3.mutable.MutableFloat;
@@ -60,15 +61,10 @@ public final class LTXIEventHandler
         // Players only
         if (event.getCause() instanceof Player player)
         {
-            for (EquipmentSlot slot : EquipmentSlot.values())
-            {
-                Upgrades upgrades = UpgradableEquipmentItem.getUpgradesFrom(player.getItemBySlot(slot));
-                if (upgrades.anyMatch(LTXIUpgradeEffectComponents.SUPPRESS_VIBRATIONS, (effect, ignored) -> effect.test(slot, event.getVanillaEvent())))
-                {
-                    event.setCanceled(true);
-                    break;
-                }
-            }
+            boolean cancel = LTXIUpgradeUtil.iterateEquipmentSlots(player, LTXIUpgradeUtil.HUMAN_ARMOR_HANDS, (upgrades, equipmentInUse) ->
+                    upgrades.anyMatch(LTXIUpgradeEffectComponents.SUPPRESS_VIBRATIONS, (effect, _) -> effect.test(event.getVanillaEvent(), equipmentInUse)));
+
+            if (cancel) event.setCanceled(true);
         }
     }
 
@@ -353,5 +349,20 @@ public final class LTXIEventHandler
             LootContext context = LimaLootUtil.entityLootContext(level, event.getEntity(), event.getSource());
             upgrades.applyDamageEntityEffects(LTXIUpgradeEffectComponents.ENTITY_KILLED, level, context, EffectTarget.ATTACKER, equipmentInUse);
         });
+    }
+
+    @SubscribeEvent
+    private static void onPhantomSpawn(final PlayerSpawnPhantomsEvent event)
+    {
+        Player player = event.getEntity();
+        if (player.level() instanceof ServerLevel level)
+        {
+            LootContext context = UpgradeContexts.entityContext(level, player);
+
+            boolean cancel = LTXIUpgradeUtil.iterateEquipmentSlots(player, LTXIUpgradeUtil.ARMOR_SLOTS, (upgrades, _) ->
+                    upgrades.anyMatch(LTXIUpgradeEffectComponents.BLOCK_PHANTOM_SPAWNS, (effect, _) -> effect.test(context)));
+
+            if (cancel) event.setResult(PlayerSpawnPhantomsEvent.Result.DENY);
+        }
     }
 }

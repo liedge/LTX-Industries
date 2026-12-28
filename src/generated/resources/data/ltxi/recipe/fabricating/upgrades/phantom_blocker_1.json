@@ -1,0 +1,37 @@
+{
+  "type": "ltxi:fabricating",
+  "energy_required": 5000000,
+  "group": "upgrade/armor",
+  "item_inputs": [
+    {
+      "ingredient": "ltxi:empty_upgrade_module"
+    },
+    {
+      "ingredient": "ltxi:t3_circuit"
+    },
+    {
+      "count": 8,
+      "ingredient": "#c:plates/titanium"
+    },
+    {
+      "count": 2,
+      "ingredient": "ltxi:optical_tech_part"
+    },
+    {
+      "count": 5,
+      "ingredient": "minecraft:phantom_membrane"
+    },
+    {
+      "ingredient": "ltxi:impulse_tech_part"
+    }
+  ],
+  "result": {
+    "components": {
+      "ltxi:upgrade": {
+        "upgrade": "ltxi:phantom_blocker"
+      }
+    },
+    "count": 1,
+    "id": "ltxi:upgrade_module"
+  }
+}

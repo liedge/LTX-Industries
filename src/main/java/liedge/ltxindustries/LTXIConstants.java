@@ -32,5 +32,8 @@ public final class LTXIConstants
     public static final int GLOOM_BLUE = ARGB.opaque(0x0590fa);
     public static final int ARGON_PURPLE = ARGB.opaque(0x8f73f6);
 
+    // Misc colors
+    public static final int SCULK_CYAN = ARGB.opaque(0x61c3cb);
+
     //#endregion
 }

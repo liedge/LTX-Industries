@@ -1,0 +1,39 @@
+{
+  "display": {
+    "category": "armor",
+    "description": {
+      "translate": "upgrade.ltxi.phantom_blocker.desc"
+    },
+    "icon": {
+      "type": "composite",
+      "layers": [
+        {
+          "type": "item",
+          "id": "minecraft:phantom_spawn_egg"
+        },
+        {
+          "type": "sprite",
+          "height": 10,
+          "id": "ltxi:signal_overlay",
+          "tint": "#fc501c",
+          "width": 11,
+          "x": 4,
+          "y": 5
+        }
+      ]
+    },
+    "title": {
+      "translate": "upgrade.ltxi.phantom_blocker"
+    }
+  },
+  "effects": {
+    "ltxi:block_phantom_spawns": [
+      {
+        "effect": {}
+      }
+    ]
+  },
+  "users": {
+    "items": "ltxi:wonderland_head"
+  }
+}

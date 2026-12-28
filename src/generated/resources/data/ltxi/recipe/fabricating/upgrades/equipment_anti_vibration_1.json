@@ -1,32 +1,28 @@
 {
   "type": "ltxi:fabricating",
   "energy_required": 500000,
-  "group": "eum/weapon",
+  "group": "upgrade/equipment",
   "item_inputs": [
     {
       "ingredient": "ltxi:empty_upgrade_module"
     },
     {
       "count": 2,
-      "ingredient": "ltxi:t3_circuit"
-    },
-    {
-      "count": 6,
-      "ingredient": "ltxi:fluoropolymer"
-    },
-    {
-      "count": 16,
-      "ingredient": "ltxi:silicone_rubber"
+      "ingredient": "ltxi:t2_circuit"
     },
     {
       "count": 8,
-      "ingredient": "ltxi:sculk_chemical"
+      "ingredient": "#ltxi:polymer_sheets"
+    },
+    {
+      "count": 12,
+      "ingredient": "ltxi:silicone_rubber"
     }
   ],
   "result": {
     "components": {
       "ltxi:upgrade": {
-        "upgrade": "ltxi:weapon_vibration_cancel"
+        "upgrade": "ltxi:equipment_anti_vibration"
       }
     },
     "count": 1,

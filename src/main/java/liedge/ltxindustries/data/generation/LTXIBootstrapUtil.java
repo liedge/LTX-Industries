@@ -68,9 +68,9 @@ public final class LTXIBootstrapUtil
         return ItemIcon.of(item).add(bottomRightOverlay("luck_overlay", 7, 7, -1));
     }
 
-    public static ItemLikeIcon redXOverlay(ItemLikeIcon bg)
+    public static ItemLikeIcon signalOverlay(int tint)
     {
-        return bg.add(bottomRightOverlay("red_x_overlay", 9, 9, -1));
+        return bottomRightOverlay("signal_overlay", 11, 10, tint);
     }
 
     // Upgrade tooltips

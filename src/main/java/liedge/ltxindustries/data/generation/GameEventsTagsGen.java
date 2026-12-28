@@ -9,8 +9,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.concurrent.CompletableFuture;
 
-import static liedge.ltxindustries.LTXITags.GameEvents.HANDHELD_EQUIPMENT;
-import static liedge.ltxindustries.LTXITags.GameEvents.WEAPON_VIBRATIONS;
+import static liedge.ltxindustries.LTXITags.GameEvents.*;
 import static liedge.ltxindustries.registry.game.LTXIGameEvents.PROJECTILE_IMPACT;
 import static liedge.ltxindustries.registry.game.LTXIGameEvents.WEAPON_FIRED;
 import static net.minecraft.tags.GameEventTags.*;
@@ -31,6 +30,6 @@ class GameEventsTagsGen extends LimaTagsProvider.RegistryTags<GameEvent>
         buildTag(WARDEN_CAN_LISTEN).add(WEAPON_FIRED);
 
         buildTag(WEAPON_VIBRATIONS).add(WEAPON_FIRED, PROJECTILE_IMPACT);
-        buildTag(HANDHELD_EQUIPMENT).add(BLOCK_CHANGE, BLOCK_DESTROY, ITEM_INTERACT_START, ITEM_INTERACT_FINISH, SHEAR);
+        buildTag(TOOL_VIBRATIONS).add(BLOCK_CHANGE, BLOCK_DESTROY, ITEM_INTERACT_START, ITEM_INTERACT_FINISH, SHEAR);
     }
 }

@@ -1,0 +1,47 @@
+{
+  "display": {
+    "category": "armor",
+    "description": {
+      "translate": "upgrade.ltxi.armor_anti_vibration.desc"
+    },
+    "icon": {
+      "type": "composite",
+      "layers": [
+        "ltxi:silicone_lining",
+        {
+          "type": "sprite",
+          "height": 10,
+          "id": "ltxi:signal_overlay",
+          "tint": "#61c3cb",
+          "width": 11,
+          "x": 4,
+          "y": 5
+        }
+      ]
+    },
+    "title": {
+      "color": "#61C3CB",
+      "translate": "upgrade.ltxi.armor_anti_vibration"
+    },
+    "tooltips": [
+      {
+        "type": "static",
+        "tooltip": {
+          "color": "#61C3CB",
+          "translate": "upgrade.ltxi.armor_anti_vibration.tooltip0"
+        }
+      }
+    ]
+  },
+  "effects": {
+    "ltxi:suppress_vibrations": [
+      {
+        "slot": "armor",
+        "target": "#minecraft:vibrations"
+      }
+    ]
+  },
+  "users": {
+    "items": "ltxi:wonderland_feet"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "ltxi:fabricating",
   "energy_required": 100000,
-  "group": "upgrade/tool",
+  "group": "upgrade/equipment",
   "item_inputs": [
     {
       "ingredient": "ltxi:empty_upgrade_module"

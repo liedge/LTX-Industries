@@ -173,6 +173,7 @@ class ItemTagsGen extends LimaTagsProvider.ItemTags
         // Equipment-related tags
         buildTag(FREEZE_IMMUNE_WEARABLES).addTag(WONDERLAND_ARMOR);
         buildTag(ENERGY_UPGRADABLE_EQUIPMENT).addTags(WONDERLAND_ARMOR, TOOL_EQUIPMENT);
+        buildTag(HANDHELD_EQUIPMENT).addTags(TOOL_EQUIPMENT, WEAPON_EQUIPMENT);
 
         // Tag removals
         buildTag(TRIMMABLE_ARMOR).removeTag(WONDERLAND_ARMOR);

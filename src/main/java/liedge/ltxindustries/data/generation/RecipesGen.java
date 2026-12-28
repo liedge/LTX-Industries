@@ -562,52 +562,59 @@ class RecipesGen extends LimaRecipeProvider
         equipmentFabricating(WONDERLAND_LEGS, armorFabGroup + ".3", 20_000_000, armorBase);
         equipmentFabricating(WONDERLAND_FEET, armorFabGroup + ".4", 20_000_000, armorBase);
 
-        final String upgradeGroup = "upgrade/tool";
-        upgradeFabricating(upgradeGroup, EQUIPMENT_ENERGY_UPGRADE, 1, 100_000, builder -> builder
+        final String generalEquipmentUpgrades = "upgrade/equipment";
+        upgradeFabricating(generalEquipmentUpgrades, EQUIPMENT_ENERGY_UPGRADE, 1, 100_000, builder -> builder
                 .input(T2_CIRCUIT)
                 .input(TITANIUM_PLATES, 4)
                 .input(POLYMERS, 4)
                 .input(MEDIUM_VOLTAIC_CELL, 2));
-        upgradeFabricating(upgradeGroup, EQUIPMENT_ENERGY_UPGRADE, 2, 250_000, builder -> builder
+        upgradeFabricating(generalEquipmentUpgrades, EQUIPMENT_ENERGY_UPGRADE, 2, 250_000, builder -> builder
                 .input(T2_CIRCUIT, 2)
                 .input(TITANIUM_PLATES, 8)
                 .input(FLUOROPOLYMER, 8)
                 .input(SILICONE_RUBBER, 4)
                 .input(MEDIUM_VOLTAIC_CELL, 4));
-        upgradeFabricating(upgradeGroup, EQUIPMENT_ENERGY_UPGRADE, 3, 500_000, builder -> builder
+        upgradeFabricating(generalEquipmentUpgrades, EQUIPMENT_ENERGY_UPGRADE, 3, 500_000, builder -> builder
                 .input(T3_CIRCUIT, 2)
                 .input(TITANIUM_PLATES, 12)
                 .input(FLUOROPOLYMER, 12)
                 .input(SILICONE_RUBBER, 8)
                 .input(LARGE_VOLTAIC_CELL));
-        upgradeFabricating(upgradeGroup, EQUIPMENT_ENERGY_UPGRADE, 4, 1_000_000, builder -> builder
+        upgradeFabricating(generalEquipmentUpgrades, EQUIPMENT_ENERGY_UPGRADE, 4, 1_000_000, builder -> builder
                 .input(T4_CIRCUIT)
                 .input(TITANIUM_PLATES, 16)
                 .input(FLUOROPOLYMER, 16)
                 .input(SILICONE_RUBBER, 12)
                 .input(LARGE_VOLTAIC_CELL, 2));
-        upgradeFabricating(upgradeGroup, EPSILON_FISHING_LURE, 1, 100_000, builder -> builder
+
+        upgradeFabricating(generalEquipmentUpgrades, EQUIPMENT_ANTI_VIBRATION, 1, 500_000, builder -> builder
+                .input(T2_CIRCUIT, 2)
+                .input(POLYMER_SHEETS, 8)
+                .input(SILICONE_RUBBER, 12));
+
+        final String toolUpgrades = "upgrade/tool";
+        upgradeFabricating(toolUpgrades, EPSILON_FISHING_LURE, 1, 100_000, builder -> builder
                 .input(T1_CIRCUIT)
                 .input(STRINGS, 4)
                 .input(COD, 2));
-        upgradeFabricating(upgradeGroup, EPSILON_FISHING_LURE, 2, 250_000, builder -> builder
+        upgradeFabricating(toolUpgrades, EPSILON_FISHING_LURE, 2, 250_000, builder -> builder
                 .input(T1_CIRCUIT, 2)
                 .input(STRINGS, 8)
                 .input(COD, 4)
                 .input(SALMON, 2));
-        upgradeFabricating(upgradeGroup, EPSILON_FISHING_LURE, 3, 500_000, builder -> builder
+        upgradeFabricating(toolUpgrades, EPSILON_FISHING_LURE, 3, 500_000, builder -> builder
                 .input(T2_CIRCUIT, 2)
                 .input(TITANIUM_INGOTS, 2)
                 .input(STRINGS, 8)
                 .input(PUFFERFISH, 2));
-        upgradeFabricating(upgradeGroup, EPSILON_FISHING_LURE, 4, 1_000_000, builder -> builder
+        upgradeFabricating(toolUpgrades, EPSILON_FISHING_LURE, 4, 1_000_000, builder -> builder
                 .input(T3_CIRCUIT, 2)
                 .input(SLATESTEEL_INGOTS, 2)
                 .input(STRINGS, 4)
                 .input(CARBON_DUSTS, 12)
                 .input(LTX_LIME_PIGMENT, 6)
                 .input(GEMS_PRISMARINE, 2));
-        upgradeFabricating(upgradeGroup, EPSILON_FISHING_LURE, 5, 2_000_000, builder -> builder
+        upgradeFabricating(toolUpgrades, EPSILON_FISHING_LURE, 5, 2_000_000, builder -> builder
                 .input(T3_CIRCUIT, 4)
                 .input(SLATESTEEL_INGOTS, 4)
                 .input(POLYMER, 8)
@@ -615,22 +622,17 @@ class RecipesGen extends LimaRecipeProvider
                 .input(CARBON_DUSTS, 24)
                 .input(LTX_LIME_PIGMENT, 12)
                 .input(HEART_OF_THE_SEA));
-        upgradeFabricating(upgradeGroup, EPSILON_OMNI_DRILL, 1, 20_000_000, builder -> builder
+        upgradeFabricating(toolUpgrades, EPSILON_OMNI_DRILL, 1, 20_000_000, builder -> builder
                 .input(T4_CIRCUIT)
                 .input(TITANIUM_PLATES, 32)
                 .input(SLATESTEEL_GEARS, 4)
                 .input(TUNGSTEN_SLATESTEEL_INGOTS, 16)
                 .input(LASER_TECH_PART));
-        upgradeFabricating(upgradeGroup, ORE_VEIN_MINE, 1, 50_000, builder -> builder
+        upgradeFabricating(toolUpgrades, ORE_VEIN_MINE, 1, 50_000, builder -> builder
                 .input(T2_CIRCUIT)
                 .input(OPTICAL_TECH_PART)
                 .input(TITANIUM_GEARS, 2)
                 .input(SLATESTEEL_GEARS));
-        upgradeFabricating(upgradeGroup, TOOL_VIBRATION_CANCEL, 1, 500_000, builder -> builder
-                .input(T3_CIRCUIT, 2)
-                .input(FLUOROPOLYMER, 4)
-                .input(SILICONE_RUBBER, 8)
-                .input(SCULK_CHEMICAL, 4));
 
         UnaryOperator<FabricatingBuilder> directDrops = builder -> builder
                 .input(T3_CIRCUIT, 3)
@@ -638,7 +640,7 @@ class RecipesGen extends LimaRecipeProvider
                 .input(SLATESTEEL_INGOTS, 8)
                 .input(CHORUS_CHEMICAL, 8)
                 .input(ENDER_PEARLS, 8);
-        upgradeFabricating(upgradeGroup, EQUIPMENT_BLOCK_DROPS_CAPTURE, 1, 15_000_000, directDrops);
+        upgradeFabricating(toolUpgrades, EQUIPMENT_BLOCK_DROPS_CAPTURE, 1, 15_000_000, directDrops);
         upgradeFabricating("combat", NO_ANGER_ATTACKS, 1, 1_000_000, builder -> builder
                 .input(T4_CIRCUIT)
                 .input(NANO_LOGIC_CORE)
@@ -646,12 +648,6 @@ class RecipesGen extends LimaRecipeProvider
                 .input(SCULK_CHEMICAL, 8)
                 .input(DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.INVISIBILITY), POTION)));
         upgradeFabricating("combat", MOB_DROPS_CAPTURE, 1, 15_000_000, directDrops);
-
-        upgradeFabricating("eum/weapon", WEAPON_VIBRATION_CANCEL, 1, 500_000, builder -> builder
-                .input(T3_CIRCUIT, 2)
-                .input(FLUOROPOLYMER, 6)
-                .input(SILICONE_RUBBER, 16)
-                .input(SCULK_CHEMICAL, 8));
 
         final String enchantGroup = "upgrade/enchant";
         upgradeFabricating(enchantGroup, SILK_TOUCH_ENCHANTMENT, 1, 500_000, builder -> builder
@@ -827,6 +823,20 @@ class RecipesGen extends LimaRecipeProvider
                 .input(TITANIUM_GEARS, 2)
                 .input(TITANIUM_GLASS, 8)
                 .input(SODIUM_DUSTS, 16));
+
+        upgradeFabricating(armorGroup, PHANTOM_BLOCKER, 1, 5_000_000, builder -> builder
+                .input(T3_CIRCUIT)
+                .input(TITANIUM_PLATES, 8)
+                .input(OPTICAL_TECH_PART, 2)
+                .input(PHANTOM_MEMBRANE, 5)
+                .input(IMPULSE_TECH_PART));
+
+        upgradeFabricating(armorGroup, ARMOR_ANTI_VIBRATION, 1, 20_000_000, builder -> builder
+                .input(T4_CIRCUIT)
+                .input(LARGE_VOLTAIC_CELL)
+                .input(FLUOROPOLYMER_SHEET, 8)
+                .input(SILICONE_RUBBER, 12)
+                .input(SCULK_CHEMICAL, 16));
 
         upgradeFabricating(armorGroup, PASSIVE_SATURATION, 1, 100_000_000, builder -> builder
                 .input(T4_CIRCUIT)

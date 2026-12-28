@@ -1,0 +1,58 @@
+{
+  "display": {
+    "category": "equipment",
+    "description": {
+      "translate": "upgrade.ltxi.equipment_anti_vibration.desc"
+    },
+    "icon": {
+      "type": "composite",
+      "layers": [
+        "ltxi:silicone_lining",
+        {
+          "type": "sprite",
+          "height": 7,
+          "id": "ltxi:ring",
+          "tint": "#61c3cb",
+          "width": 7,
+          "x": 8,
+          "y": 8
+        }
+      ]
+    },
+    "title": {
+      "color": "#61C3CB",
+      "translate": "upgrade.ltxi.equipment_anti_vibration"
+    },
+    "tooltips": [
+      {
+        "type": "static",
+        "tooltip": {
+          "color": "#61C3CB",
+          "translate": "upgrade.ltxi.equipment_anti_vibration.tooltip0"
+        }
+      },
+      {
+        "type": "static",
+        "tooltip": {
+          "color": "#61C3CB",
+          "translate": "upgrade.ltxi.equipment_anti_vibration.tooltip1"
+        }
+      }
+    ]
+  },
+  "effects": {
+    "ltxi:suppress_vibrations": [
+      {
+        "slot": "mainhand",
+        "target": "#ltxi:weapon_vibrations"
+      },
+      {
+        "slot": "hand",
+        "target": "#ltxi:tool_vibrations"
+      }
+    ]
+  },
+  "users": {
+    "items": "#ltxi:equipment/handheld"
+  }
+}

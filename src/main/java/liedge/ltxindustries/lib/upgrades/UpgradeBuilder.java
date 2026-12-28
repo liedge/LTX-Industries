@@ -31,7 +31,7 @@ import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -187,7 +187,7 @@ public final class UpgradeBuilder implements BootstrapObjectBuilder<Upgrade>
         return withEffect(typeSupplier.get(), effect);
     }
 
-    public <T> UpgradeBuilder withConditionalEffect(DataComponentType<List<ConditionEffect<T>>> type, T effect, @Nullable LootItemCondition.Builder condition)
+    public <T> UpgradeBuilder withConditionalEffect(DataComponentType<List<ConditionEffect<T>>> type, T effect, LootItemCondition.@Nullable Builder condition)
     {
         getEffectsList(type).add(new ConditionEffect<>(effect, Optional.ofNullable(condition).map(LootItemCondition.Builder::build)));
         return this;
@@ -198,7 +198,7 @@ public final class UpgradeBuilder implements BootstrapObjectBuilder<Upgrade>
         return withConditionalEffect(type, effect, null);
     }
 
-    public <T> UpgradeBuilder withConditionalEffect(Supplier<? extends DataComponentType<List<ConditionEffect<T>>>> typeSupplier, T effect, @Nullable LootItemCondition.Builder condition)
+    public <T> UpgradeBuilder withConditionalEffect(Supplier<? extends DataComponentType<List<ConditionEffect<T>>>> typeSupplier, T effect, LootItemCondition.@Nullable Builder condition)
     {
         return withConditionalEffect(typeSupplier.get(), effect, condition);
     }
@@ -208,7 +208,7 @@ public final class UpgradeBuilder implements BootstrapObjectBuilder<Upgrade>
         return withConditionalEffect(typeSupplier, effect, null);
     }
 
-    public <T> UpgradeBuilder withTargetedEffect(DataComponentType<List<TargetableEffect<T>>> type, EffectTarget source, EffectTarget affected, T effect, @Nullable LootItemCondition.Builder condition)
+    public <T> UpgradeBuilder withTargetedEffect(DataComponentType<List<TargetableEffect<T>>> type, EffectTarget source, EffectTarget affected, T effect, LootItemCondition.@Nullable Builder condition)
     {
         getEffectsList(type).add(new TargetableEffect<>(source, affected, effect, Optional.ofNullable(condition).map(LootItemCondition.Builder::build)));
         return this;
@@ -219,7 +219,7 @@ public final class UpgradeBuilder implements BootstrapObjectBuilder<Upgrade>
         return withTargetedEffect(type, source, affected, effect, null);
     }
 
-    public <T> UpgradeBuilder withTargetedEffect(Supplier<? extends DataComponentType<List<TargetableEffect<T>>>> typeSupplier, EffectTarget source, EffectTarget affected, T effect, @Nullable LootItemCondition.Builder condition)
+    public <T> UpgradeBuilder withTargetedEffect(Supplier<? extends DataComponentType<List<TargetableEffect<T>>>> typeSupplier, EffectTarget source, EffectTarget affected, T effect, LootItemCondition.@Nullable Builder condition)
     {
         return withTargetedEffect(typeSupplier.get(), source, affected, effect, condition);
     }
@@ -255,7 +255,7 @@ public final class UpgradeBuilder implements BootstrapObjectBuilder<Upgrade>
         return withEffect(LTXIUpgradeEffectComponents.TARGET_CONDITIONS, builder.build());
     }
 
-    public UpgradeBuilder withConditionUnit(Supplier<? extends DataComponentType<List<ConditionEffect<Unit>>>> typeSupplier, LootItemCondition.Builder builder)
+    public UpgradeBuilder withConditionUnit(Supplier<? extends DataComponentType<List<ConditionEffect<Unit>>>> typeSupplier, LootItemCondition.@Nullable Builder builder)
     {
         return withConditionalEffect(typeSupplier, Unit.INSTANCE, builder);
     }

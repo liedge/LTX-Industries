@@ -35,6 +35,7 @@ public final class LTXIUpgradeUtil
     private LTXIUpgradeUtil() {}
 
     public static final EquipmentSlot[] ARMOR_SLOTS = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+    public static final EquipmentSlot[] HUMAN_ARMOR_HANDS = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
 
     public static double calculateValues(Collection<EffectRankPair<ValueOperation>> effects, LootContext context, double base, double initialValue)
     {

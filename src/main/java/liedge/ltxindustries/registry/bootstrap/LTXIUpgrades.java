@@ -38,6 +38,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.GameEventTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -116,16 +117,15 @@ public final class LTXIUpgrades
     // General equipment upgrades
     public static final ResourceKey<Upgrade> EQUIPMENT_ENERGY_UPGRADE = key("equipment_energy_upgrade");
     public static final ResourceKey<Upgrade> EQUIPMENT_BLOCK_DROPS_CAPTURE = key("equipment_block_drops_capture");
+    public static final ResourceKey<Upgrade> EQUIPMENT_ANTI_VIBRATION = key("equipment_anti_vibration");
 
     // Tool upgrades
     public static final ResourceKey<Upgrade> EPSILON_FISHING_LURE = key("epsilon_fishing_lure");
     public static final ResourceKey<Upgrade> EPSILON_OMNI_DRILL = key("epsilon_omni_drill");
     public static final ResourceKey<Upgrade> TREE_VEIN_MINE = key("tree_vein_mine");
     public static final ResourceKey<Upgrade> ORE_VEIN_MINE = key("ore_vein_mine");
-    public static final ResourceKey<Upgrade> TOOL_VIBRATION_CANCEL = key("tool_vibration_cancel");
 
     // Weapon upgrades
-    public static final ResourceKey<Upgrade> WEAPON_VIBRATION_CANCEL = key("weapon_vibration_cancel");
     public static final ResourceKey<Upgrade> INFINITE_AMMO = key("infinite_ammo");
     public static final ResourceKey<Upgrade> HANABI_SPEED_BOOST = key("hanabi_speed_boost");
 
@@ -135,6 +135,8 @@ public final class LTXIUpgrades
     public static final ResourceKey<Upgrade> ARMOR_DEFENSE = key("armor_defense");
     public static final ResourceKey<Upgrade> HEAD_EXPERIENCE_CAPTURE = key("head_experience_capture");
     public static final ResourceKey<Upgrade> BREATHING_UNIT = key("breathing_unit");
+    public static final ResourceKey<Upgrade> PHANTOM_BLOCKER = key("phantom_blocker");
+    public static final ResourceKey<Upgrade> ARMOR_ANTI_VIBRATION = key("armor_anti_vibration");
     public static final ResourceKey<Upgrade> PASSIVE_SATURATION = key("saturation");
     public static final ResourceKey<Upgrade> CREATIVE_FLIGHT = key("creative_flight");
 
@@ -302,10 +304,11 @@ public final class LTXIUpgrades
 
         Upgrade.builder(SERENITY_DEFAULT)
                 .forEquipment(LTXIItems.SERENITY)
-                .withEffect(SUPPRESS_VIBRATIONS, SuppressVibrations.mainHand(gameEvents.getOrThrow(LTXITags.GameEvents.WEAPON_VIBRATIONS)))
+                .withEffect(SUPPRESS_VIBRATIONS, SuppressVibrations.create(EquipmentSlotGroup.MAINHAND, gameEvents.getOrThrow(LTXITags.GameEvents.WEAPON_VIBRATIONS)))
                 .withEffect(EXTRA_DAMAGE_TAGS, DamageTypeTags.NO_ANGER)
                 .withEffect(EXTRA_DAMAGE_TAGS, DamageTypeTags.NO_KNOCKBACK)
                 .simpleTooltip()
+                .simpleTooltip(SCULK_CYAN)
                 .effectIcon(defaultModuleIcon(LTXIItems.SERENITY))
                 .category("default/weapon")
                 .register(context);
@@ -403,6 +406,16 @@ public final class LTXIUpgrades
                 .effectIcon(ItemIcon.of(LTXIItems.MEDIUM_VOLTAIC_CELL).add(plusOverlay(REM_BLUE)))
                 .category("equipment")
                 .register(context);
+        Upgrade.builder(EQUIPMENT_ANTI_VIBRATION)
+                .createDefaultTitle(SCULK_CYAN)
+                .forEquipment(items.getOrThrow(LTXITags.Items.HANDHELD_EQUIPMENT))
+                .withEffect(SUPPRESS_VIBRATIONS, SuppressVibrations.create(EquipmentSlotGroup.MAINHAND, gameEvents.getOrThrow(LTXITags.GameEvents.WEAPON_VIBRATIONS)))
+                .withEffect(SUPPRESS_VIBRATIONS, SuppressVibrations.create(EquipmentSlotGroup.HAND, gameEvents.getOrThrow(LTXITags.GameEvents.TOOL_VIBRATIONS)))
+                .effectIcon(SpriteIcon.create("silicone_lining").add(ring(SCULK_CYAN)))
+                .simpleTooltip(SCULK_CYAN)
+                .simpleTooltip(SCULK_CYAN)
+                .category("equipment")
+                .register(context);
 
         // Tool upgrades
         Upgrade.builder(EPSILON_FISHING_LURE)
@@ -436,12 +449,6 @@ public final class LTXIUpgrades
                 .effectIcon(ItemIcon.of(Items.GOLD_ORE).add(zigzagRightArrow(0xdeff70)))
                 .category("tools")
                 .register(context);
-        Upgrade.builder(TOOL_VIBRATION_CANCEL)
-                .forEquipment(items.getOrThrow(LTXITags.Items.TOOL_EQUIPMENT))
-                .withEffect(SUPPRESS_VIBRATIONS, SuppressVibrations.forSlot(EquipmentSlotGroup.HAND, gameEvents.getOrThrow(LTXITags.GameEvents.HANDHELD_EQUIPMENT)))
-                .effectIcon(redXOverlay(ItemIcon.of(Items.SCULK_SENSOR)))
-                .category("tools")
-                .register(context);
         Upgrade.builder(EQUIPMENT_BLOCK_DROPS_CAPTURE)
                 .forEquipment(miningTools)
                 .withEffect(CAPTURE_BLOCK_DROPS, CaptureLoot.blockDrops(anyItemHolderSet))
@@ -456,11 +463,6 @@ public final class LTXIUpgrades
                 .withEffect(WEAPON_RANGE, ValueOperation.of(LinearDouble.linearIncrement(0.5d), MathOperation.ADD))
                 .tooltip(TranslatableTooltip.create(LTXILangKeys.PROJECTILE_SPEED_UPGRADE, ValueComponent.of(LinearDouble.linearIncrement(0.5d), ValueFormat.SIGNED_FLAT_NUMBER, ValueSentiment.POSITIVE)))
                 .effectIcon(SpriteIcon.create("neutral_grenade_core").add(rightArrow(0xff9021)))
-                .register(context);
-        Upgrade.builder(WEAPON_VIBRATION_CANCEL)
-                .forEquipment(projectileWeapons)
-                .withEffect(SUPPRESS_VIBRATIONS, SuppressVibrations.mainHand(gameEvents.getOrThrow(LTXITags.GameEvents.WEAPON_VIBRATIONS)))
-                .effectIcon(redXOverlay(ItemIcon.of(Items.SCULK_SENSOR)))
                 .register(context);
 
         Upgrade.builder(INFINITE_AMMO)
@@ -505,6 +507,20 @@ public final class LTXIUpgrades
                 .forEquipment(LTXIItems.WONDERLAND_HEAD)
                 .withSpecialEffect(CAPTURE_MOB_EXPERIENCE, CaptureLoot.mobExperience())
                 .effectIcon(SpriteIcon.create("xp_orb").add(zigzagRightArrow(0xff00ff)))
+                .category("armor")
+                .register(context);
+        Upgrade.builder(PHANTOM_BLOCKER)
+                .forEquipment(LTXIItems.WONDERLAND_HEAD)
+                .withConditionUnit(BLOCK_PHANTOM_SPAWNS, null)
+                .effectIcon(ItemIcon.of(Items.PHANTOM_SPAWN_EGG).add(signalOverlay(HOSTILE_ORANGE)))
+                .category("armor")
+                .register(context);
+        Upgrade.builder(ARMOR_ANTI_VIBRATION)
+                .createDefaultTitle(SCULK_CYAN)
+                .forEquipment(LTXIItems.WONDERLAND_FEET)
+                .withEffect(SUPPRESS_VIBRATIONS, new SuppressVibrations(EquipmentSlotGroup.ARMOR, gameEvents.getOrThrow(GameEventTags.VIBRATIONS)))
+                .simpleTooltip(SCULK_CYAN)
+                .effectIcon(SpriteIcon.create("silicone_lining").add(signalOverlay(SCULK_CYAN)))
                 .category("armor")
                 .register(context);
         Upgrade.builder(BREATHING_UNIT)

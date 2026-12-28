@@ -145,6 +145,7 @@ public final class LTXITags
 
         // Equipment tags
         public static final TagKey<Item> EQUIPMENT_ITEMS = RESOURCES.itemTag("equipment");
+        public static final TagKey<Item> HANDHELD_EQUIPMENT = RESOURCES.itemTag("equipment/handheld");
         public static final TagKey<Item> ENERGY_UPGRADABLE_EQUIPMENT = RESOURCES.itemTag("equipment/energy_upgradable");
 
         public static final TagKey<Item> WONDERLAND_ARMOR = RESOURCES.itemTag("wonderland_armor");
@@ -254,7 +255,7 @@ public final class LTXITags
         private GameEvents() {}
 
         public static final TagKey<GameEvent> WEAPON_VIBRATIONS = tag("weapon_vibrations");
-        public static final TagKey<GameEvent> HANDHELD_EQUIPMENT = tag("handheld_equipment");
+        public static final TagKey<GameEvent> TOOL_VIBRATIONS = tag("tool_vibrations");
 
         private static TagKey<GameEvent> tag(String name)
         {

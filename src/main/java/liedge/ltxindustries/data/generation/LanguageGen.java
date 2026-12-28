@@ -317,6 +317,7 @@ class LanguageGen extends LimaLanguageProvider
         upgradeTooltip(LTXIUpgrades.EPSILON_MELEE_DEFAULT, 0, "%s bonus damage against unarmored targets");
         upgrade(LTXIUpgrades.SERENITY_DEFAULT, "Serenity Intrinsics", "Serenity's small lightfrags zip right through targets without a trace.");
         upgradeTooltip(LTXIUpgrades.SERENITY_DEFAULT, 0, "No anger and knockback on damage");
+        upgradeTooltip(LTXIUpgrades.SERENITY_DEFAULT, 1, "No sculk vibrations from firing weapon");
         upgrade(LTXIUpgrades.MIRAGE_DEFAULT, "Mirage Intrinsics", "Mirage's lightfrags pierce without physical impulse for efficient damage output levels.");
         upgradeTooltip(LTXIUpgrades.MIRAGE_DEFAULT, 0, "No knockback on damage");
         upgrade(LTXIUpgrades.AURORA_DEFAULT, "Aurora Intrinsics", "Aurora's combat precepts, specialized in fast assault and scout operations.");
@@ -334,6 +335,9 @@ class LanguageGen extends LimaLanguageProvider
         upgradeTooltip(LTXIUpgrades.FEET_DEFAULT, 0, "Immunity to hot floor damage.");
 
         upgrade(LTXIUpgrades.EQUIPMENT_ENERGY_UPGRADE, "Augmented Equipment Battery", "Maximize your equipment's field uptime with this upgraded battery.");
+        upgrade(LTXIUpgrades.EQUIPMENT_ANTI_VIBRATION, "Resonance-Tuned Lining", "Hybrid sound-dampening silicone lining that can conceal ordinary tool and weaponry signatures.");
+        upgradeTooltip(LTXIUpgrades.EQUIPMENT_ANTI_VIBRATION, 0, "No sculk vibrations from standard tool use");
+        upgradeTooltip(LTXIUpgrades.EQUIPMENT_ANTI_VIBRATION, 1, "No sculk vibrations from firing weapon & projectile impacts");
 
         upgrade(LTXIUpgrades.EPSILON_FISHING_LURE, "ε Anglers' Kit", "Upgraded lure for the ε-Series fishing rod. Attracts more valuable aquatic specimens faster than regular bait.");
         upgrade(LTXIUpgrades.EPSILON_OMNI_DRILL, "ε Cutter Rev.000", "Restored prototype ε mining tech with bypassed safeties. Makes modular mining tools effective against all material types.");
@@ -341,10 +345,8 @@ class LanguageGen extends LimaLanguageProvider
         upgradeTooltip(LTXIUpgrades.TREE_VEIN_MINE, 0, "Vein-mines trees, up to 256 logs. Does not use energy actions for additional blocks.");
         upgrade(LTXIUpgrades.ORE_VEIN_MINE, "Prospector Nanites", "A energy-saving mineral trace unit for the ε-Series Drill.");
         upgradeTooltip(LTXIUpgrades.ORE_VEIN_MINE, 0, "Vein-mines up to 64 ores using %s per additional block broken.");
-        upgrade(LTXIUpgrades.TOOL_VIBRATION_CANCEL, "Resonance-Tuned Servos", "Special lining on this tool's servos dampen vibrations from standard use.");
         upgrade(LTXIUpgrades.EQUIPMENT_BLOCK_DROPS_CAPTURE, "Mining Subspace Link", "Establishes a matter warp link capable of intercepting material harvesting products.");
 
-        upgrade(LTXIUpgrades.WEAPON_VIBRATION_CANCEL, "Echo Suppressor", "Augments weapons and projectiles with an anti-resonance field, erasing vibration signatures");
         upgrade(LTXIUpgrades.INFINITE_AMMO, "//ERR~MAG-Z!!-NE//∞", "Ignore the laws of physics with this never-ending ammo source. Try not to cause a mass extinction event.");
         upgrade(LTXIUpgrades.HANABI_SPEED_BOOST, "Hanabi Launch Boost", "Increases the velocity of the Hanabi grenades.");
 
@@ -354,6 +356,9 @@ class LanguageGen extends LimaLanguageProvider
         upgradeTooltip(LTXIUpgrades.ARMOR_DEFENSE, 0, "%s non-void damage reduction (%s)");
         upgrade(LTXIUpgrades.HEAD_EXPERIENCE_CAPTURE, "Neural Training Link", "AL/1C's neural processor can parse combat experience in real-time without user input.");
         upgrade(LTXIUpgrades.BREATHING_UNIT, "Atmospheric Regulator", "Allows indefinite operation underwater for the user.");
+        upgrade(LTXIUpgrades.PHANTOM_BLOCKER, "Nocturnal Signature Scrambler", "Special issue radar expansion for the Wonderland head. Detects and intercepts Phantom spawns in real time.");
+        upgrade(LTXIUpgrades.ARMOR_ANTI_VIBRATION, "AL/1C Echo Engine", "An experimental acoustic dampening module made possible by the para-causal properties of Echo Serum and AL/1C's highly polymorphic systems.");
+        upgradeTooltip(LTXIUpgrades.ARMOR_ANTI_VIBRATION, 0, "Suppresses all of user's sculk vibrations");
         upgrade(LTXIUpgrades.PASSIVE_SATURATION, "Metabolic Synthesizer", "Injects a stable mix of nutrients required for healthy function.");
         upgrade(LTXIUpgrades.CREATIVE_FLIGHT, "Fantasia Rulebook", italicName("One of the %s project's most successful experiments. Allows the user to exist outside the laws of gravity.", "Wonderland"));
 
@@ -547,7 +552,6 @@ class LanguageGen extends LimaLanguageProvider
         add(ATTRIBUTE_SCALED_DAMAGE_UPGRADE, "%s of target's %s as extra damage");
 
         add(MINIMUM_MACHINE_SPEED_EFFECT, "Minimum speed: %s ticks");
-        add(SUPPRESS_VIBRATIONS_EFFECT, "Suppresses %s sculk vibrations");
         add(CAPTURE_BLOCK_DROPS_EFFECT, "Captures %s block drops to your inventory");
         add(CAPTURE_MOB_DROPS_EFFECT, "Captures mob drops to your inventory");
         add(CAPTURE_MOB_EXPERIENCE_EFFECT, "Captures mob experience from both your and your turrets' mob kills");
@@ -631,8 +635,6 @@ class LanguageGen extends LimaLanguageProvider
 
         // Named tags
         add(LTXITags.Items.WRENCH_BREAKABLE, "wrench-breakable");
-        add(LTXITags.GameEvents.WEAPON_VIBRATIONS, "weaponry");
-        add(LTXITags.GameEvents.HANDHELD_EQUIPMENT, "handheld tool");
 
         // Key mapping
         add(LTXIKeyMappings.KEY_CATEGORY.id().toLanguageKey("key.category"), "LTX Industries");
