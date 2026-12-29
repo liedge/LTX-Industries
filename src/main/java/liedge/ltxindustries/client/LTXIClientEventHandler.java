@@ -104,9 +104,35 @@ public final class LTXIClientEventHandler
     }
 
     @SubscribeEvent
-    public static void onClientTick(final ClientTickEvent.Pre event)
+    private static void onClientPostTick(final ClientTickEvent.Post event)
     {
         LTXIClientResources.INSTANCE.getShieldRenderer().tickRenderer();
+
+        // Handle reload key input
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player != null && !player.isSpectator())
+        {
+            ItemStack heldItem = player.getMainHandItem();
+
+            // Reload
+            if (heldItem.getItem() instanceof WeaponItem weaponItem && LTXIKeyMappings.consumeClicks(LTXIKeyMappings.RELOAD_KEY))
+            {
+                ClientExtendedInput.of(player).startReload(player, heldItem, weaponItem);
+            }
+
+            // Mode switching
+            if (heldItem.getItem() instanceof ScrollModeSwitchItem modeItem)
+            {
+                if (LTXIKeyMappings.consumeClicks(LTXIKeyMappings.MODE_FORWARD_KEY))
+                {
+                    switchItemMode(player, modeItem, true);
+                }
+                else if (LTXIKeyMappings.consumeClicks(LTXIKeyMappings.MODE_REVERSE_KEY))
+                {
+                    switchItemMode(player, modeItem, false);
+                }
+            }
+        }
     }
 
     @SubscribeEvent
@@ -127,35 +153,13 @@ public final class LTXIClientEventHandler
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null && !player.isSpectator() && player.input.keyPresses.shift())
         {
-            ItemStack heldItem = player.getMainHandItem();
             double deltaY = event.getScrollDeltaY();
-            if (heldItem.getItem() instanceof ScrollModeSwitchItem item && deltaY != 0)
+            if (player.getMainHandItem().getItem() instanceof ScrollModeSwitchItem item && deltaY != 0)
             {
-                TickTimer cooldown = ClientExtendedInput.of(player).getModeSwitchTimer();
-                if (cooldown.getTimerState() == TickTimer.State.STOPPED)
-                {
-                    boolean forward = LTXIClientConfig.INVERT_MODE_SWITCH_SCROLL.getAsBoolean() ? deltaY > 0 : deltaY < 0;
-                    ClientPacketDistributor.sendToServer(new ServerboundItemModeSwitchPacket(player.getInventory().getSelectedSlot(), forward));
-                    player.playSound(LTXISounds.EQUIPMENT_MODE_SWITCH.get(), 1f, 1f);
-                    cooldown.startTimer(item.getSwitchCooldown());
-                }
+                boolean forward = LTXIClientConfig.INVERT_MODE_SWITCH_SCROLL.getAsBoolean() ? deltaY > 0 : deltaY < 0;
+                switchItemMode(player, item, forward);
 
                 event.setCanceled(true);
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void onKeyInput(final InputEvent.Key event)
-    {
-        // Handle reload key input
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (LTXIKeyMappings.RELOAD_KEY.consumeClick() && player != null && !player.isSpectator())
-        {
-            ItemStack heldItem = player.getMainHandItem();
-            if (heldItem.getItem() instanceof WeaponItem weaponItem)
-            {
-                ClientExtendedInput.of(player).startReload(player, heldItem, weaponItem);
             }
         }
     }
@@ -286,6 +290,19 @@ public final class LTXIClientEventHandler
             {
                 components.add(Either.left(LTXILangKeys.SHIFT_HOVER_HINT.translate().withStyle(ChatFormatting.DARK_GRAY)));
             }
+        }
+    }
+
+    // util
+
+    private static void switchItemMode(Player player, ScrollModeSwitchItem item, boolean forward)
+    {
+        TickTimer cooldown = ClientExtendedInput.of(player).getModeSwitchTimer();
+        if (cooldown.getTimerState() == TickTimer.State.STOPPED)
+        {
+            ClientPacketDistributor.sendToServer(new ServerboundItemModeSwitchPacket(player.getInventory().getSelectedSlot(), forward));
+            player.playSound(LTXISounds.EQUIPMENT_MODE_SWITCH.get(), 1f, 1f);
+            cooldown.startTimer(item.getSwitchCooldown());
         }
     }
 }

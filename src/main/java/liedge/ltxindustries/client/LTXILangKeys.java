@@ -11,6 +11,11 @@ public final class LTXILangKeys
     public static final String UPGRADE_EFFECT_PREFIX = "upgrade_effect";
     public static final String ITEM_LORE_PREFIX = "item_lore";
 
+    // Key mappings
+    public static final String KEYMAP_RELOAD = keyMapping("reload_weapon");
+    public static final String KEYMAP_MODE_FORWARD = keyMapping("mode_forward");
+    public static final String KEYMAP_MODE_REVERSE = keyMapping("mode_reverse");
+
     // GUI keys
     public static final Translatable GUI_APPLY = gui("apply");
     public static final Translatable GUI_RESET = gui("reset");
@@ -162,5 +167,10 @@ public final class LTXILangKeys
     public static Translatable upgradeEffect(String key)
     {
         return prefixKey(UPGRADE_EFFECT_PREFIX, key);
+    }
+
+    private static String keyMapping(String name)
+    {
+        return RESOURCES.translationKey("key.{}", name);
     }
 }

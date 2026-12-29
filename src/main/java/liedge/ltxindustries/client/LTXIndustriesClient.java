@@ -283,7 +283,10 @@ public class LTXIndustriesClient
         @SubscribeEvent
         public void registerKeyMappings(final RegisterKeyMappingsEvent event)
         {
+            event.registerCategory(LTXIKeyMappings.KEY_CATEGORY);
             event.register(LTXIKeyMappings.RELOAD_KEY);
+            event.register(LTXIKeyMappings.MODE_FORWARD_KEY);
+            event.register(LTXIKeyMappings.MODE_REVERSE_KEY);
         }
 
         @SubscribeEvent

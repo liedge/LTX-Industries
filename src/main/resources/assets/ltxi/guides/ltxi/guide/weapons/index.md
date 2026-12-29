@@ -12,10 +12,12 @@ The perfected combination of efficient, sleek beauty and lethality. All of our w
 
 ## Controls
 
-- **Left Click**: Fire weapon.
-- **Right Click**: Focus reticle, if applicable.
-- **<KeyBind id="key.ltxi.reload_weapon" />** key: Reload weapon.
-- **SHIFT+Scroll Wheel up/down**: Switch equipment mode, if applicable.
+- **<KeyBind id="key.attack" />**: Fire weapon.
+- **<KeyBind id="key.use" />**: Focus reticle, if applicable.
+- **<KeyBind id="key.ltxi.reload_weapon" />**: Reload weapon.
+- **<KeyBind id="key.ltxi.mode_forward" />**: Cycle mode forward, if applicable
+- **<KeyBind id="key.ltxi.mode_reverse" />**: Cycle mode backward, if applicable
+- **SHIFT + Scroll Wheel up/down**: Cycle equipment mode backward/forward, if applicable. Direction can be inverted in client config.
 
 ## LightFrags
 

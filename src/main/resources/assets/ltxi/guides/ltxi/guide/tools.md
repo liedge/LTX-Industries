@@ -26,8 +26,15 @@ and are [upgradable](fundamentals/upgrade_system.md).
 <UpgradeEntry id="tree_vein_mine" />
 </Row>
 
-The Drill, Shovel, Axe and Hoe are designated *modular mining tools*. Switching equipment mode cycles through the 5
-available base mining speeds:
+The Drill, Shovel, Axe, and Hoe are modular mining tools. As such, their mining speeds can be adjusted on the fly.
+
+**Controls**:
+
+- **<KeyBind id="key.ltxi.mode_forward" />**: Cycle speed forward, if applicable
+- **<KeyBind id="key.ltxi.mode_reverse" />**: Cycle speed backward, if applicable
+- **SHIFT + Scroll Wheel up/down**: Cycle speed backward/forward, if applicable. Direction can be inverted in client config.
+
+**Available mining speeds**:
 
 - **Off**: Block breaking disabled, including in creative mode.
 - **Slow**: 3.0

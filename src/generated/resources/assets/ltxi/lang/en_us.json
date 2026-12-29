@@ -372,6 +372,8 @@
   "jei.ltxi.ml.waterlog": "Machine must be waterlogged",
   "jei.ltxi.turbine_fuels": "Turbine Fuels",
   "key.category.ltxi.controls": "LTX Industries",
+  "key.ltxi.mode_forward": "Cycle Item Mode (Forward)",
+  "key.ltxi.mode_reverse": "Cycle Item Mode (Reverse)",
   "key.ltxi.reload_weapon": "Reload Weapon",
   "light_channel.ltxi.energy": "Energy light channel",
   "light_channel.ltxi.primary": "Primary light channel",

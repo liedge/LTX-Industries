@@ -101,7 +101,7 @@ public class HanabiItem extends SemiAutoWeaponItem implements ScrollModeSwitchIt
     @Override
     public int getSwitchCooldown()
     {
-        return 6;
+        return 4;
     }
 
     @Override
