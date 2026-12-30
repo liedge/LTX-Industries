@@ -45,7 +45,7 @@ public final class LTXIKeyMappings
             @Override
             public boolean conflicts(IKeyConflictContext other)
             {
-                return this == other;
+                return this == other || other == KeyConflictContext.IN_GAME;
             }
         };
     }

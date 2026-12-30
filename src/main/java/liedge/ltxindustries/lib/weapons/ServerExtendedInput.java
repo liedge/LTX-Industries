@@ -47,14 +47,14 @@ public final class ServerExtendedInput extends LTXIExtendedInput
     {
         if (duration > 1)
         {
-            PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new ClientboundTriggerTimerPacket(weaponItem, duration));
+            LimaCoreObjects.cast(ServerPlayer.class, player).connection.send(new ClientboundTriggerTimerPacket(weaponItem, duration));
         }
     }
 
     @Override
     protected void onTriggerTimerEnd(Player player, WeaponItem weaponItem)
     {
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, new ClientboundTriggerTimerPacket(weaponItem, 0));
+        LimaCoreObjects.cast(ServerPlayer.class, player).connection.send(new ClientboundTriggerTimerPacket(weaponItem, 0));
     }
 
     @Override
